@@ -1,0 +1,422 @@
+/*
+ * 后台各列表页共用的样式：
+ * - 页面容器、筛选栏（配合 AdminFilterBar 组件）
+ * - 表格面板、表格头部（标题 + 汇总信息）、底部分页
+ * - 表格里常用的小标签（.admin-pill）、ID / 时间等单元格文字
+ *
+ * 注意：这里的类名都以 admin- 开头，避免和前台页面的样式冲突。
+ */
+@import '../../styles/mixins.less';
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ---------- 筛选栏 ----------
+.admin-filter-panel {
+  .cf-panel();
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 16px;
+}
+
+.admin-filters {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+
+.admin-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 160px;
+  min-width: 0;
+
+  &.is-wide {
+    width: 250px;
+  }
+
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-select,
+  .ant-picker {
+    width: 100%;
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    font-size: 13px;
+  }
+}
+
+.admin-filter-label {
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.admin-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+// ---------- 表格面板 ----------
+.admin-table-panel {
+  .cf-panel();
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+
+.admin-table-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.admin-table-heading {
+  .cf-section-title();
+  font-size: 15px;
+}
+
+.admin-table-desc {
+  margin: 4px 0 0 14px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.admin-summary {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+
+  b {
+    color: var(--orange-2);
+    font-size: 15px;
+    margin: 0 2px;
+  }
+
+  .admin-summary-all {
+    margin-left: 4px;
+    color: var(--text-3);
+
+    b,
+    .num {
+      color: var(--text-2);
+      font-size: 12px;
+      margin: 0 2px;
+    }
+  }
+}
+
+.admin-table {
+  .ant-table {
+    background: transparent;
+  }
+
+  .ant-table-thead > tr > th {
+    background: rgba(124, 158, 255, 0.08);
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody > tr > td {
+    font-size: 13px;
+    border-bottom: 1px solid rgba(124, 158, 255, 0.08);
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    background: rgba(255, 122, 26, 0.06) !important;
+  }
+
+  .ant-table-tbody > tr > td {
+    white-space: nowrap;
+  }
+}
+
+.admin-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.admin-total-text {
+  font-size: 12px;
+  color: var(--text-2);
+
+  b {
+    color: var(--orange-2);
+    font-size: 14px;
+    margin: 0 2px;
+  }
+}
+
+// ---------- 单元格常用文字 ----------
+.admin-id {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.admin-time {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.admin-username {
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.admin-muted {
+  color: var(--text-3);
+}
+
+.admin-strong {
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.admin-num {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.admin-num-orange {
+  color: var(--orange-2);
+  font-weight: 700;
+}
+
+.admin-num-cyan {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.admin-num-gold {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.admin-num-purple {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.admin-num-green {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.admin-num-red {
+  color: var(--red);
+  font-weight: 700;
+}
+
+// 数字后面的单位（QB / CF点 / 件 / 次 ...）：小号灰字，不抢数字的风头
+.admin-unit {
+  margin-left: 3px;
+  font-style: normal;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.admin-user-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-cell-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// “中奖次数 / 总次数”这种成对数字：前一个金色，后一个白色，斜杠和单位灰色
+.admin-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+
+  b {
+    font-size: 14px;
+
+    &.is-win {
+      color: var(--gold);
+    }
+
+    &.is-total {
+      color: var(--text-1);
+    }
+  }
+
+  .admin-pair-sep {
+    color: var(--text-3);
+  }
+
+  em {
+    margin-left: 1px;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+}
+
+// 用户信息页：密码列（默认圆点遮住，点“显示”后变成橙色明文）
+.users-password-text {
+  display: inline-block;
+  min-width: 76px;
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 2px;
+
+  &.is-visible {
+    color: var(--orange-2);
+    letter-spacing: 0.3px;
+  }
+}
+
+// ---------- 小标签 ----------
+.admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: rgba(124, 158, 255, 0.08);
+  border: 1px solid var(--line);
+
+  // 永久武器 / 大奖类：金色
+  &.is-win {
+    color: var(--gold);
+    background: rgba(255, 197, 61, 0.14);
+    border-color: rgba(255, 197, 61, 0.34);
+  }
+
+  // 超级大奖：金色渐变实底
+  &.is-gold {
+    color: #1a1206;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffe08a, #ffc53d);
+    border-color: transparent;
+  }
+
+  // CF点 / 积分等数值类：青色
+  &.is-cf {
+    color: var(--cyan);
+    background: rgba(58, 214, 255, 0.12);
+    border-color: rgba(58, 214, 255, 0.3);
+  }
+
+  // QB 奖励类：橙色
+  &.is-fire {
+    color: var(--orange-2);
+    background: rgba(255, 122, 26, 0.12);
+    border-color: rgba(255, 122, 26, 0.3);
+  }
+
+  // 卡牌编号：蓝紫色
+  &.is-card {
+    color: #c7d5ff;
+    background: rgba(124, 158, 255, 0.12);
+    border-color: var(--line-strong);
+  }
+
+  // 公告标记：红色
+  &.is-gonggao {
+    color: #ffb3ba;
+    background: rgba(255, 93, 108, 0.16);
+    border-color: rgba(255, 93, 108, 0.36);
+  }
+
+  // 允许：绿色
+  &.is-permit {
+    color: var(--green);
+    background: rgba(61, 220, 151, 0.12);
+    border-color: rgba(61, 220, 151, 0.32);
+  }
+
+  // 禁止：红色
+  &.is-forbid {
+    color: var(--red);
+    background: rgba(255, 93, 108, 0.14);
+    border-color: rgba(255, 93, 108, 0.34);
+  }
+
+  // 折扣：原价灰 / 9折蓝 / 8折橙色渐变
+  &.is-zhe10 {
+    color: var(--text-2);
+    background: rgba(124, 158, 255, 0.08);
+    border-color: var(--line);
+  }
+
+  &.is-zhe9 {
+    color: #7aa2ff;
+    background: rgba(122, 162, 255, 0.14);
+    border-color: rgba(122, 162, 255, 0.36);
+  }
+
+  &.is-zhe8 {
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff9a2e, #f24a12);
+    border-color: transparent;
+  }
+}
+
+.admin-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+// ---------- 响应式 ----------
+@media (max-width: 760px) {
+  .admin-filter-item {
+    width: 100%;
+  }
+
+  .admin-filters {
+    width: 100%;
+  }
+
+  .admin-filter-actions {
+    width: 100%;
+
+    .ant-btn {
+      flex: 1;
+    }
+  }
+
+  .admin-table-panel {
+    padding: 12px 10px 12px;
+  }
+}

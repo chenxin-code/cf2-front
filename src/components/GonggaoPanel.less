@@ -1,0 +1,73 @@
+@import '../styles/mixins.less';
+
+.gonggao-panel {
+  .cf-panel();
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  .gonggao-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .gonggao-title {
+    .cf-section-title();
+    font-size: 15px;
+    color: var(--gold);
+
+    &::before {
+      background: linear-gradient(180deg, #ffe08a, var(--gold));
+    }
+  }
+
+  .gonggao-count {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .gonggao-list {
+    max-height: 286px;
+    overflow-y: auto;
+    margin-right: -6px;
+    padding-right: 6px;
+  }
+
+  .gonggao-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 2px;
+    border-bottom: 1px dashed rgba(124, 158, 255, 0.12);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .gonggao-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gonggao-time {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .gonggao-empty {
+    padding: 22px 0 26px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+}

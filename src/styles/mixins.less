@@ -1,0 +1,52 @@
+/*
+ * 通用样式片段（Less 混入）：
+ * 其它 .less 文件用 `@import '../../styles/mixins.less';` 引入后，
+ * 写 `.cf-panel();` 就等价于把面板的背景、边框、圆角、阴影全部复制过来。
+ * 用括号定义的 mixin 只有被调用时才会输出 CSS，不会产生重复代码。
+ */
+
+// 半透明毛玻璃面板
+.cf-panel() {
+  background: linear-gradient(180deg, rgba(22, 33, 60, 0.82), rgba(14, 22, 42, 0.84));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+// 面板里的小标题（左侧带一根橙色竖条）
+.cf-section-title() {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-1);
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--orange-2), var(--orange));
+  }
+}
+
+// 主按钮渐变（用于自定义按钮）
+.cf-orange-gradient() {
+  background: linear-gradient(135deg, #ff9a2e 0%, #ff6a1a 55%, #f24a12 100%);
+}
+
+// 小号圆角标签
+.cf-pill() {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}

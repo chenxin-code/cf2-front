@@ -1,0 +1,70 @@
+@import '../styles/mixins.less';
+
+.asset-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.asset-chip {
+  // 每张小卡片：顶部一条彩色细线 + 标签 + 大数字
+  position: relative;
+  padding: 12px 14px 11px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(24, 36, 66, 0.86), rgba(13, 21, 41, 0.86));
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--tone);
+    opacity: 0.9;
+  }
+
+  &:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+
+  .asset-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-2);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .asset-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--tone);
+    word-break: break-all;
+
+    em {
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+  }
+
+  // 不同色调只改 --tone 变量
+  &.tone-qb { --tone: var(--orange-2); color: var(--orange-2); }
+  &.tone-cfdian { --tone: var(--cyan); }
+  &.tone-gold { --tone: var(--gold); }
+  &.tone-green { --tone: var(--green); }
+  &.tone-purple { --tone: var(--purple); }
+  &.tone-red { --tone: var(--red); }
+  &.tone-blue { --tone: #7aa2ff; }
+}

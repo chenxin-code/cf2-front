@@ -1,0 +1,136 @@
+@import '../../styles/mixins.less';
+
+.dash-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ---------- 统计分组面板 ----------
+.dash-group {
+  .cf-panel();
+  padding: 16px 18px 18px;
+}
+
+.dash-group-title {
+  .cf-section-title();
+  font-size: 15px;
+}
+
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dash-card {
+  // 默认颜色（每种色调只需覆盖 --tone 和 --tone-bg 两个变量）
+  --tone: var(--cyan);
+  --tone-bg: rgba(58, 214, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(8, 14, 28, 0.55);
+  border: 1px solid var(--line);
+  transition: transform 0.18s, border-color 0.18s;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+  }
+
+  &.tone-cyan {
+    --tone: var(--cyan);
+    --tone-bg: rgba(58, 214, 255, 0.12);
+  }
+
+  &.tone-blue {
+    --tone: #7aa2ff;
+    --tone-bg: rgba(122, 162, 255, 0.14);
+  }
+
+  &.tone-orange {
+    --tone: var(--orange-2);
+    --tone-bg: rgba(255, 122, 26, 0.14);
+  }
+
+  &.tone-gold {
+    --tone: var(--gold);
+    --tone-bg: rgba(255, 197, 61, 0.14);
+  }
+
+  &.tone-purple {
+    --tone: var(--purple);
+    --tone-bg: rgba(167, 139, 250, 0.14);
+  }
+
+  &.tone-green {
+    --tone: var(--green);
+    --tone-bg: rgba(61, 220, 151, 0.12);
+  }
+}
+
+.dash-card-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 20px;
+  color: var(--tone);
+  background: var(--tone-bg);
+  border: 1px solid var(--tone-bg);
+}
+
+.dash-card-info {
+  min-width: 0;
+}
+
+.dash-card-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--tone);
+
+  em {
+    font-style: normal;
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-3);
+  }
+}
+
+.dash-card-label {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-2);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+// ---------- 最新中奖面板 ----------
+.dash-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .dash-group {
+    padding: 14px 12px 14px;
+  }
+
+  .dash-cards {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}

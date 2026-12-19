@@ -1,0 +1,19 @@
+# Node 依赖目录（体积很大，不进版本库）
+node_modules/
+
+# 构建产物
+dist/
+
+# 本地环境变量
+.env.local
+.env.*.local
+
+# 日志
+*.log
+npm-debug.log*
+
+# IDE / 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

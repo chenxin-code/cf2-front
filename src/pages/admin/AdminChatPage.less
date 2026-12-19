@@ -1,0 +1,72 @@
+@import '../../styles/mixins.less';
+
+.admin-chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 16px;
+  align-items: start;
+}
+
+// 后台聊天列表比前台更高一些，充分利用后台的宽屏空间
+.chat-list.admin-chat-list {
+  height: 62vh;
+  min-height: 420px;
+}
+
+.admin-chat-side-card {
+  .cf-panel();
+  padding: 16px 16px 14px;
+}
+
+.admin-chat-side-title {
+  .cf-section-title();
+  font-size: 15px;
+}
+
+.admin-chat-tips {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 8px 0 8px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-2);
+    border-bottom: 1px dashed rgba(124, 158, 255, 0.12);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 16px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(255, 122, 26, 0.8);
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .admin-chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-list.admin-chat-list {
+    height: 52vh;
+    min-height: 340px;
+  }
+}

@@ -1,0 +1,144 @@
+/*
+ * 全局样式：只放“所有页面都会用到”的东西
+ * 1. CSS 变量（主题色、圆角、字号等，换肤只改这里）
+ * 2. 基础重置（去掉浏览器默认边距）
+ * 3. body 背景（深色战术风 + 橙色/青色光晕 + 网格纹理）
+ * 4. 少量通用布局工具类（.page-wrap、.num）
+ *
+ * 组件自己的样式都写在组件旁边的 .less 文件里，不要往这里堆。
+ */
+
+:root {
+  /* 背景与面板 */
+  --bg-0: #060a15;
+  --bg-1: #0a1122;
+  --panel: rgba(17, 26, 48, 0.78);
+  --panel-solid: #111a30;
+  --panel-2: #16213c;
+
+  /* 边框线条 */
+  --line: rgba(124, 158, 255, 0.16);
+  --line-strong: rgba(124, 158, 255, 0.3);
+
+  /* 文字 */
+  --text-1: #eaf1ff;
+  --text-2: #9fb0d3;
+  --text-3: #6f81a6;
+
+  /* 主题强调色 */
+  --orange: #ff7a1a;
+  --orange-2: #ffb347;
+  --cyan: #3ad6ff;
+  --green: #3ddc97;
+  --gold: #ffc53d;
+  --red: #ff5d6c;
+  --purple: #a78bfa;
+
+  /* 圆角 */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* 数字字体：优先用 Windows 自带的等宽感字体，看起来更像游戏数值 */
+  --font-num: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-1);
+  font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  background:
+    radial-gradient(1100px 620px at 88% -12%, rgba(255, 122, 26, 0.18), transparent 62%),
+    radial-gradient(900px 640px at -12% 18%, rgba(58, 214, 255, 0.13), transparent 56%),
+    linear-gradient(180deg, #070c19 0%, #0a1122 46%, #070b16 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 全屏网格纹理：用两条 repeating-linear-gradient 画出淡淡的格子，增加战术地图的感觉 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(124, 158, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 158, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: var(--orange-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--orange);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 通用工具类 ---------- */
+
+/* 页面内容容器：限制最大宽度并居中 */
+.page-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+@media (max-width: 640px) {
+  .page-wrap {
+    padding: 18px 14px 44px;
+  }
+}
+
+/* 数字统一用等宽感字体，方便对齐金额 */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 158, 255, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 158, 255, 0.42);
+}

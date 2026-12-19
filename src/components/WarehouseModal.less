@@ -1,0 +1,101 @@
+@import '../styles/mixins.less';
+
+.warehouse-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  .warehouse-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-1);
+
+    &::before {
+      content: '';
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--orange-2), var(--orange));
+    }
+
+    .warehouse-section-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+  }
+
+  .warehouse-empty {
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-3);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .warehouse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 8px;
+  }
+
+  .warehouse-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(12, 20, 39, 0.7);
+    min-width: 0;
+
+    .warehouse-name {
+      font-size: 13px;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .warehouse-count {
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-3);
+    }
+
+    &.is-owned {
+      border-color: rgba(255, 122, 26, 0.5);
+      background: linear-gradient(135deg, rgba(255, 122, 26, 0.16), rgba(255, 179, 71, 0.06));
+
+      .warehouse-name {
+        color: var(--text-1);
+      }
+
+      .warehouse-count {
+        color: var(--orange-2);
+      }
+    }
+
+    &.is-zero {
+      opacity: 0.55;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .warehouse-body {
+    .warehouse-grid {
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    }
+  }
+}
