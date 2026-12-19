@@ -81,7 +81,7 @@ cf2-front/
 
 ### 1. 先把后端跑起来
 
-后端工程在 `D:/web/cf2-back`，需要本机 MySQL80 的 `cf` 库正常运行。启动命令见它的 `README.md`，简单说：
+后端工程在 `D:/web/cf2-back`，需要本机 MySQL80 的 `cf2` 库正常运行。启动命令见它的 `README.md`，简单说：
 
 ```bash
 cd D:/web/cf2-back
@@ -107,7 +107,7 @@ npm run build      # 产物输出到 dist/ 目录（静态文件，交给 Nginx 
 npm run preview    # 本地预览打包结果
 ```
 
-本地测试账号（来自本机 `cf` 库）：
+本地测试账号（来自本机 `cf2` 库）：
 
 | 身份 | 账号 | 密码 | 入口 |
 |---|---|---|---|

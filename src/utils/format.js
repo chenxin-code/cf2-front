@@ -35,7 +35,7 @@ export function formatDate(seconds) {
 
 /**
  * 解析头像地址：
- * 老数据库里默认头像存的是 "/Statics/head/moren.png"，而新前端把图片放在 /images 下，
+ * 数据库里默认头像存的是 "/Statics/head/moren.png"，而新前端把图片放在 /images 下，
  * 所以这里统一做一次“翻译”。管理员上传的新头像本来就是 /api/files/head/xxx.png，原样返回。
  */
 export function resolveAvatar(head) {
@@ -48,7 +48,7 @@ export function resolveAvatar(head) {
 
 /**
  * 解析商城商品图片地址：
- * 数据库 cf_goods.logo 存的是老路径 "/Statics/image/shop_image/xxx.png"，
+ * 数据库 cf2_goods.logo 存的是老路径 "/Statics/image/shop_image/xxx.png"，
  * 新前端图片放在 public/images/shop/ 下，所以把前缀替换掉。
  */
 export function resolveGoodsImage(logo) {

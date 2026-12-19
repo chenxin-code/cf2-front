@@ -3,7 +3,7 @@
  *
  * 功能：
  * 1. 按 用户名（模糊）、用户ID、是否有王者武器（k_count 是否大于 0）筛选，分页每页 10 条
- * 2. 点“查看游戏仓库”弹窗，把该用户的 cf_depot 整行数据（CF点 + 45 种道具数量）展示出来
+ * 2. 点“查看游戏仓库”弹窗，把该用户的 cf2_depot 整行数据（CF点 + 45 种道具数量）展示出来
  *    （弹窗是共用的 WarehouseModal 组件，和前台“我的游戏仓库”是同一个）
  */
 import { useCallback, useEffect, useState } from 'react'

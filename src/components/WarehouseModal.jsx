@@ -1,11 +1,11 @@
 /*
- * 游戏仓库弹窗：把 cf_depot 这一整行数据（CF点 + 45 种道具数量）展示出来。
+ * 游戏仓库弹窗：把 cf2_depot 这一整行数据（CF点 + 45 种道具数量）展示出来。
  * 首页、商城、占卜、刮刮乐、生财宝箱、聊天室（点别人头像）、后台仓库页都会用它。
  *
  * props：
  *   open    是否显示
  *   onClose 关闭回调
- *   depot   仓库对象（cf_depot 的一行）；没加载完时传 null 也没关系
+ *   depot   仓库对象（cf2_depot 的一行）；没加载完时传 null 也没关系
  *   title   弹窗标题
  */
 import { Modal } from 'antd'

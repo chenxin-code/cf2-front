@@ -100,7 +100,7 @@ const GONGGAO_FILTER = { field: 'is_gonggao', label: '是否公告', type: 'sele
 // ---------- 9 种记录的配置 ----------
 
 export const ADMIN_RECORDS = {
-  // 1. 商城购买记录（表 cf_goods_buy）
+  // 1. 商城购买记录（表 cf2_goods_buy）
   goodsBuy: {
     title: '商城购买记录',
     subtitle: '用户在游戏商城的每一笔购买（QB 或 CF点 支付）',
@@ -123,7 +123,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 2. 占卜购买记录（表 cf_zhanbu_goumai）
+  // 2. 占卜购买记录（表 cf2_zhanbu_goumai）
   zhanbuGoumai: {
     title: '占卜购买记录',
     subtitle: '用户花费 QB 购买占卜球的流水',
@@ -144,7 +144,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 3. 占卜翻牌记录（表 cf_zhanbu_fanpai）
+  // 3. 占卜翻牌记录（表 cf2_zhanbu_fanpai）
   zhanbuFanpai: {
     title: '占卜翻牌记录',
     subtitle: '每次翻牌的结果、翻开的卡牌和选择的占卜目标',
@@ -201,7 +201,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 4. 刮刮乐充值记录（表 cf_guaguale_chongzhi）
+  // 4. 刮刮乐充值记录（表 cf2_guaguale_chongzhi）
   guagualeChongzhi: {
     title: '刮刮乐充值记录',
     subtitle: '用户花费 QB 充值 CF点 并领取刮刮卡的流水',
@@ -228,7 +228,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 5. 刮刮乐刮卡记录（表 cf_guaguale_guaka）
+  // 5. 刮刮乐刮卡记录（表 cf2_guaguale_guaka）
   guagualeGuaka: {
     title: '刮刮乐刮卡记录',
     subtitle: '用户每次刮卡的结果和所选的武器',
@@ -258,7 +258,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 6. 刮刮乐兑换记录（表 cf_guaguale_duihuan）
+  // 6. 刮刮乐兑换记录（表 cf2_guaguale_duihuan）
   guagualeDuihuan: {
     title: '刮刮乐兑换记录',
     subtitle: '用户用积分兑换永久武器的记录',
@@ -296,7 +296,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 7. 生财宝箱购买记录（表 cf_shengcaibaoxiang_goumai）
+  // 7. 生财宝箱购买记录（表 cf2_shengcaibaoxiang_goumai）
   baoxiangGoumai: {
     title: '生财宝箱购买记录',
     subtitle: '用户花费 QB 购买宝箱钥匙的流水',
@@ -317,7 +317,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 8. 生财宝箱开箱记录（表 cf_shengcaibaoxiang_kaixiang）
+  // 8. 生财宝箱开箱记录（表 cf2_shengcaibaoxiang_kaixiang）
   baoxiangKaixiang: {
     title: '生财宝箱开箱记录',
     subtitle: '用户每次开箱获得的 CF点 奖励（66600 / 88800 CF点 为超级大奖）',
@@ -345,7 +345,7 @@ export const ADMIN_RECORDS = {
     ],
   },
 
-  // 9. 点赞记录（表 cf_dianzan）
+  // 9. 点赞记录（表 cf2_dianzan）
   dianzan: {
     title: '点赞记录',
     subtitle: '用户每次点赞获得的随机 QB 奖励（首次点赞固定 100QB）',
