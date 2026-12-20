@@ -97,7 +97,7 @@ export default function HomePage() {
 
   const dispatch = useDispatch()
   const { message } = App.useApp()
-  // Redux 里的用户信息（点赞后也会同步更新，保证顶部导航的 QB 余额跟着变）
+  // Redux 里的用户信息（点赞后也会同步更新，保证顶部导航余额和 CDKEY 兑换页的数字都跟着变）
   const reduxUser = useSelector((state) => state.auth.user)
 
   // 拉取首页数据（silent 为 true 时失败不弹提示，用于后台静默同步）
@@ -105,9 +105,15 @@ export default function HomePage() {
     try {
       const res = await api.getHomeIndex()
       setHome(res.data)
-      // 同步最新余额到 Redux，顶部导航的 QB / CF点 跟着刷新（比如在别的标签页刚花过钱或领过奖励）
+      // 同步最新用户数据到 Redux，顶部导航余额和 CDKEY 兑换页的“累计获得QB”跟着刷新（比如在别的标签页刚点过赞或花过钱）
       if (res.data?.user?.qb !== undefined) {
-        dispatch(patchUser({ qb: res.data.user.qb, cfdian: res.data.depot?.cfdian }))
+        const u = res.data.user
+        dispatch(patchUser({
+          qb: u.qb,
+          leijihuode_qb: u.leijihuode_qb,
+          dianzancount: u.dianzancount,
+          cfdian: res.data.depot?.cfdian,
+        }))
       }
       // 按服务器记录的上次点赞时间恢复冷却倒计时：刚点过赞就刷新/重进页面，按钮照样要等满 60 秒
       const last = toNumber(res.data?.user?.lastdianzantime)
@@ -146,23 +152,27 @@ export default function HomePage() {
       message.success(tip)
       setCooldown(DIANZAN_COOLDOWN) // 点赞成功，进入 60 秒冷却
 
+      // 首页本地数据和 Redux 用同一组新值，保证两处“累计获得QB”一致
+      const curUser = home?.user || {}
+      const nextLeijiQb = toNumber(curUser.leijihuode_qb) + toNumber(qbGained)
+      const nextDianzanCount = toNumber(curUser.dianzancount) + 1
+
       // 更新页面本地数据：QB、累计获得QB、点赞次数、全站点赞总数
       setHome((prev) => {
         if (!prev) return prev
-        const user = prev.user || {}
         return {
           ...prev,
           user: {
-            ...user,
+            ...(prev.user || {}),
             qb,
-            leijihuode_qb: toNumber(user.leijihuode_qb) + toNumber(qbGained),
-            dianzancount: toNumber(user.dianzancount) + 1,
+            leijihuode_qb: nextLeijiQb,
+            dianzancount: nextDianzanCount,
           },
           totalDianzanCount: toNumber(prev.totalDianzanCount) + 1,
         }
       })
-      // 同步到 Redux，顶部导航的 QB 余额立刻更新
-      dispatch(patchUser({ qb }))
+      // 同步到 Redux：顶部导航的 QB 余额、CDKEY 兑换页的累计获得QB 立刻更新
+      dispatch(patchUser({ qb, leijihuode_qb: nextLeijiQb, dianzancount: nextDianzanCount }))
     } catch (error) {
       // 例如“每分钟只能点赞1次!”“对不起 你没有点赞权限...”
       message.error(error.message)
