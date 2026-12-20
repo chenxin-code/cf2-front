@@ -5,7 +5,7 @@
  * props：
  *   items     公告数组（每条带 username、head 和对应的结果字段/时间字段）
  *   timeField 时间字段名，例如 'fanpaitime'
- *   formatText 函数：把一条公告转成展示文字，例如 (item) => "恭喜用户xx获得了火麒麟"
+ *   formatText 函数：把一条公告转成展示文字，例如 (item) => "恭喜用户xx获得了AK47-火麒麟"
  *   title     面板标题，默认“中奖公告”
  */
 import { formatTime } from '../utils/format'

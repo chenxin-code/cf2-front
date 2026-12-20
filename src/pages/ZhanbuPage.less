@@ -131,17 +131,17 @@
   }
 }
 
-// 武器图片是白底老图，放在浅色小卡片里更像一张“藏品卡”
+// 武器图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
 .zhanbu-weapon-media {
   display: block;
-  aspect-ratio: 1 / 1;
-  background: linear-gradient(180deg, #f7f9ff, #dfe6f5);
+  aspect-ratio: 675 / 300;
+  background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
@@ -275,6 +275,13 @@
     height: 100%;
     object-fit: cover;
     background: #eef2fb;
+  }
+
+  // 武器牌：透明底横图，完整放进竖版卡面（CF点牌是竖版整图，仍铺满裁切）
+  &.is-weapon img {
+    object-fit: contain;
+    padding: 12px 6px;
+    background: radial-gradient(120% 85% at 50% 48%, #1a2a4a, #0a1224 76%);
   }
 }
 

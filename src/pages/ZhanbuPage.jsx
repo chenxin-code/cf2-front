@@ -308,7 +308,7 @@ export default function ZhanbuPage() {
                   {revealed ? (
                     // 已翻开：展示牌面（武器牌或 CF点牌）
                     <span
-                      className="zhanbu-card-front"
+                      className={`zhanbu-card-front is-${card.type}`}
                       style={{ animationDelay: `${index * 0.16}s` }}
                     >
                       <img src={card.image} alt={card.type === 'weapon' ? card.name : `${card.amount}CF点`} />
