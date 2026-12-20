@@ -42,14 +42,14 @@ const ENTRIES = [
   {
     to: '/shop',
     name: '游戏商城',
-    desc: '用 QB 或 CF点 购买永久武器',
+    desc: '用 QB 或 CF点 购买武器',
     icon: <ShopOutlined />,
     tone: 'orange',
   },
   {
     to: '/zhanbu',
     name: '占卜翻牌',
-    desc: '十连占卜球更划算，翻牌赢永久英雄级',
+    desc: '十连占卜球更划算，翻牌赢英雄级武器',
     icon: <ExperimentOutlined />,
     tone: 'cyan',
   },

@@ -4,8 +4,8 @@
  * 玩法流程（中奖概率和结果全部由后端判定）：
  * 1. 充值：10QB = 1000CF点 + 1 张刮刮卡；100QB = 10000CF点 + 11 张刮刮卡
  * 2. 选择一把武器，点击“刮一刮”（每次消耗 1 张刮刮卡）：
- *    - 有机会直接刮中该武器（永久），发到游戏仓库，并按规则额外送积分
- *    - 没中武器也有机会获得 1~200 积分（攒积分可以兑换永久武器）
+ *    - 有机会直接刮中该武器，发到游戏仓库，并按规则额外送积分
+ *    - 没中武器也有机会获得 1~200 积分（攒积分可以直接兑换武器）
  * 3. 积分兑换：死神 98 分 / 无影 98 分 / 天龙 80 分 / 屠龙 60 分 / 修罗 50 分；
  *    王者之心不可兑换，只能刮卡产出
  * 4. 右侧有中奖公告，底部可查看充值 / 刮卡 / 兑换三种记录
@@ -117,7 +117,7 @@ export default function GuagualePage() {
       } else {
         message.info(d.resultText)
       }
-      loadGonggao() // 刮出高分或永久武器会上公告
+      loadGonggao() // 刮出高分或武器会上公告
     } catch (error) {
       // 例如“刮刮卡数量不足!”
       message.error(error.message)
@@ -126,7 +126,7 @@ export default function GuagualePage() {
     }
   }
 
-  // 积分兑换永久武器
+  // 积分兑换武器
   const handleExchange = (weapon) => {
     if (!weapon.canExchange) return
     const jifen = toNumber(data?.guaguale?.jifen)
@@ -135,7 +135,7 @@ export default function GuagualePage() {
       return
     }
     modal.confirm({
-      title: `确定要用${weapon.exchangeCost}积分兑换${weapon.name}(永久)吗?`,
+      title: `确定要用${weapon.exchangeCost}积分兑换${weapon.name}吗?`,
       okText: '确认兑换',
       cancelText: '再想想',
       onOk: async () => {
@@ -211,7 +211,9 @@ export default function GuagualePage() {
       dataIndex: 'guaka',
       render: (value) => {
         const text = String(value)
-        const type = text.includes('永久') ? 'is-win' : text === '无' ? 'is-none' : 'is-jifen'
+        // 刮卡记录以武器名开头的（如“死神”“死神+10积分”）就是刮中了武器
+        const isWin = weapons.some((w) => text.startsWith(w.name))
+        const type = isWin ? 'is-win' : text === '无' ? 'is-none' : 'is-jifen'
         return <span className={`gl-record-tag ${type}`}>{text}</span>
       },
     },
@@ -257,7 +259,7 @@ export default function GuagualePage() {
       <PageHeader
         icon={<SmileOutlined />}
         title="刮刮乐"
-        subtitle="充值送 CF点 和刮刮卡 · 选一把武器开刮，赢永久武器和积分"
+        subtitle="充值送 CF点 和刮刮卡 · 选一把武器开刮，赢武器和积分"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
@@ -283,7 +285,7 @@ export default function GuagualePage() {
               <span className="gl-step-no num">01</span>
               <div className="gl-step-text">
                 <h3>选择要刮的武器</h3>
-                <p>每把武器刮中永久版的概率不同，选一把你最喜欢的开刮吧</p>
+                <p>每把武器刮中的概率不同，选一把你最喜欢的开刮吧</p>
               </div>
             </div>
 
@@ -331,15 +333,15 @@ export default function GuagualePage() {
                   alt={currentWeapon?.name}
                   className={scratching ? 'is-scratching' : ''}
                 />
-                <span className="gl-scratch-preview-name">{currentWeapon?.name}（永久）</span>
+                <span className="gl-scratch-preview-name">{currentWeapon?.name}</span>
               </div>
               <div className="gl-scratch-info">
                 <div className="gl-scratch-title">
                   {currentWeapon?.name} · 最高可得 <b className="num">{currentWeapon?.bigJifen}</b> 分额外积分
                 </div>
                 <p className="gl-scratch-desc">
-                  刮中 <b>{currentWeapon?.name}（永久）</b> 直接发往游戏仓库；没刮中也有机会获得 1~200 积分，
-                  攒够积分可以在下方直接兑换永久武器。
+                  刮中 <b>{currentWeapon?.name}</b> 直接发往游戏仓库；没刮中也有机会获得 1~200 积分，
+                  攒够积分可以在下方直接兑换武器。
                 </p>
 
                 {scratchResult ? (
@@ -382,7 +384,7 @@ export default function GuagualePage() {
                 <div className="gl-result-body">
                   <div className="gl-result-title">
                     {scratchResult.weaponWin
-                      ? '恭喜刮中永久武器！'
+                      ? '恭喜刮中武器！'
                       : toNumber(scratchResult.jifenGained) > 0
                         ? '恭喜获得积分！'
                         : '很遗憾，什么都没刮到'}
@@ -391,7 +393,7 @@ export default function GuagualePage() {
                   <div className="gl-result-chips">
                     {scratchResult.weaponWin ? (
                       <span className="gl-result-chip is-weapon">
-                        <TrophyOutlined /> {scratchResult.weaponName}（永久）
+                        <TrophyOutlined /> {scratchResult.weaponName}
                       </span>
                     ) : null}
                     {toNumber(scratchResult.jifenGained) > 0 ? (
@@ -409,9 +411,9 @@ export default function GuagualePage() {
           <section className="gl-exchange-panel">
             <div className="gl-exchange-head">
               <div>
-                <h2 className="gl-section-title">积分兑换永久武器</h2>
+                <h2 className="gl-section-title">积分兑换武器</h2>
                 <p className="gl-exchange-sub">
-                  用刮卡攒下的积分直接兑换永久武器 · 当前积分{' '}
+                  用刮卡攒下的积分直接兑换武器 · 当前积分{' '}
                   <b className="num">{jifen}</b> 分
                 </p>
               </div>
@@ -429,7 +431,7 @@ export default function GuagualePage() {
                     <div className="gl-exchange-media">
                       <img src={weapon.image} alt={weapon.name} loading="lazy" />
                     </div>
-                    <div className="gl-exchange-name">{weapon.name}（永久）</div>
+                    <div className="gl-exchange-name">{weapon.name}</div>
                     {can ? (
                       <div className={`gl-exchange-cost ${afford ? '' : 'is-short'}`}>
                         需要 <b className="num">{weapon.exchangeCost}</b> 积分

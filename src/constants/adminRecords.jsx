@@ -60,16 +60,19 @@ function renderZhekou(value) {
   return <span className="admin-pill is-zhe10">原价</span>
 }
 
-/** 占卜翻牌结果：带“永久”的是中奖武器（金色），否则是 CF点奖励（青色） */
+/** 占卜翻牌结果：带“CF点”的是安慰奖（青色），否则是中奖武器名（金色） */
 function renderFanpai(value) {
   const text = String(value)
-  return <span className={`admin-pill ${text.includes('永久') ? 'is-win' : 'is-cf'}`}>{text}</span>
+  return <span className={`admin-pill ${text.includes('CF点') ? 'is-cf' : 'is-win'}`}>{text}</span>
 }
 
-/** 刮刮乐刮卡结果：永久武器（金色）/ “无”（灰色）/ 积分（青色） */
+/** 刮刮乐武器名（用来判断刮卡结果是不是中了武器） */
+const GUA_WEAPONS = ['死神', '无影', '天龙', '屠龙', '修罗', '王者之心']
+
+/** 刮刮乐刮卡结果：以武器名开头的是中奖（金色）/ “无”（灰色）/ 其余积分（青色） */
 function renderGuaka(value) {
   const text = String(value)
-  if (text.includes('永久')) return <span className="admin-pill is-win">{text}</span>
+  if (GUA_WEAPONS.some((name) => text.startsWith(name))) return <span className="admin-pill is-win">{text}</span>
   if (text === '无') return <span className="admin-muted">无</span>
   return <span className="admin-pill is-cf">{text}</span>
 }
@@ -183,13 +186,13 @@ export const ADMIN_RECORDS = {
         type: 'select',
         options: [
           '全部',
-          '火麒麟（永久）',
-          '黑武士（永久）',
-          '雷神（永久）',
-          '黑龙（永久）',
-          '黑骑士（永久）',
-          '极光（永久）',
-          '毁灭（永久）',
+          '火麒麟',
+          '黑武士',
+          '雷神',
+          '黑龙',
+          '黑骑士',
+          '极光',
+          '毁灭',
           '100CF点',
           '200CF点',
           '300CF点',
@@ -286,7 +289,7 @@ export const ADMIN_RECORDS = {
   // 6. 刮刮乐兑换记录（表 cf2_guaguale_duihuan）
   guagualeDuihuan: {
     title: '刮刮乐兑换记录',
-    subtitle: '用户用积分兑换永久武器的记录',
+    subtitle: '用户用积分兑换武器的记录',
     filters: [
       ID_FILTER,
       USERNAME_FILTER,
@@ -298,11 +301,11 @@ export const ADMIN_RECORDS = {
         wide: true,
         options: [
           '全部',
-          '使用98积分兑换了死神（永久）',
-          '使用98积分兑换了无影（永久）',
-          '使用80积分兑换了天龙（永久）',
-          '使用60积分兑换了屠龙（永久）',
-          '使用50积分兑换了修罗（永久）',
+          '使用98积分兑换了死神',
+          '使用98积分兑换了无影',
+          '使用80积分兑换了天龙',
+          '使用60积分兑换了屠龙',
+          '使用50积分兑换了修罗',
         ],
       },
       { field: 'duihuantime1', label: '兑换开始日期', type: 'date' },

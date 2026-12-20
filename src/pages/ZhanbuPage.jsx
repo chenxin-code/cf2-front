@@ -3,9 +3,9 @@
  *
  * 玩法说明（规则全部由后端判定，前端只负责展示）：
  * 1. 先花 QB 购买占卜球：10QB = 1 个，100QB = 11 个（多送 1 个）
- * 2. 在 7 把永久武器里选一个作为“占卜目标”
+ * 2. 在 7 把武器里选一个作为“占卜目标”
  * 3. 在 3 张卡牌里选一张翻开（每次消耗 1 个占卜球）：
- *    - 翻开的就是目标武器 → 中奖！武器（永久）直接发到游戏仓库
+ *    - 翻开的就是目标武器 → 中奖！目标武器直接发到游戏仓库
  *    - 没翻到 → 得到 100~700 CF点 安慰奖，同时可以看到目标武器藏在另外哪张牌里
  * 4. 页面上的中奖公告、我的翻牌记录、购买记录都会实时更新
  */
@@ -174,7 +174,8 @@ export default function ZhanbuPage() {
       title: '翻牌结果',
       dataIndex: 'fanpai',
       render: (value) => (
-        <span className={`zb-record-tag ${String(value).includes('永久') ? 'is-win' : 'is-cfdian'}`}>
+        // 翻牌结果里带“CF点”的是安慰奖，其余（武器名）就是中奖
+        <span className={`zb-record-tag ${String(value).includes('CF点') ? 'is-cfdian' : 'is-win'}`}>
           {value}
         </span>
       ),
@@ -217,7 +218,7 @@ export default function ZhanbuPage() {
       <PageHeader
         icon={<ExperimentOutlined />}
         title="斯沃特的占卜牌"
-        subtitle="选一把心仪的永久武器，再翻一张牌 · 猜中即得永久武器，没中也有 CF点 拿"
+        subtitle="选一把心仪的武器，再翻一张牌 · 猜中即可带走，没中也有 CF点 拿"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
@@ -242,11 +243,11 @@ export default function ZhanbuPage() {
             <span className="zhanbu-step-no num">01</span>
             <div className="zhanbu-step-text">
               <h3>选择占卜目标</h3>
-              <p>挑一把你最想要的永久武器，翻牌翻中它就能带回家</p>
+              <p>挑一把你最想要的武器，翻牌翻中它就能带回家</p>
             </div>
             {currentWeapon ? (
               <span className="zhanbu-step-current">
-                目标：<b>{currentWeapon.name}（永久）</b>
+                目标：<b>{currentWeapon.name}</b>
               </span>
             ) : null}
           </div>
@@ -312,7 +313,7 @@ export default function ZhanbuPage() {
                     >
                       <img src={card.image} alt={card.type === 'weapon' ? card.name : `${card.amount}CF点`} />
                       <span className={`zhanbu-card-label ${card.type === 'weapon' ? 'is-weapon' : 'is-cfdian'}`}>
-                        {card.type === 'weapon' ? `${card.name}（永久）` : `${card.amount} CF点`}
+                        {card.type === 'weapon' ? card.name : `${card.amount} CF点`}
                       </span>
                       {isChosen ? <span className="zhanbu-card-badge is-chosen">你翻的</span> : null}
                       {isWeaponCard && result.win ? (
@@ -375,7 +376,7 @@ export default function ZhanbuPage() {
                     : '请先选择一张卡牌'}
               </Button>
               <span className="zhanbu-actions-tip">
-                提示：每次翻牌最多获得 1 把永久武器或 100~700 CF点
+                提示：每次翻牌最多获得 1 把武器或 100~700 CF点
               </span>
             </div>
           )}

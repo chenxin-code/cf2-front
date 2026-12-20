@@ -405,7 +405,7 @@ export default function GoodsPage() {
               { max: 30, message: '商品名称不能超过 30 个字' },
             ]}
           >
-            <Input placeholder="例如：火麒麟（永久）" maxLength={30} showCount />
+            <Input placeholder="例如：火麒麟" maxLength={30} showCount />
           </Form.Item>
 
           <div className="goods-form-row">

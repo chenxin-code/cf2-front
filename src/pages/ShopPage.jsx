@@ -158,7 +158,7 @@ export default function ShopPage() {
       <PageHeader
         icon={<ShopOutlined />}
         title="游戏商城"
-        subtitle="用 QB 或 CF点 把心仪的永久武器带回家"
+        subtitle="用 QB 或 CF点 把心仪的武器带回家"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
