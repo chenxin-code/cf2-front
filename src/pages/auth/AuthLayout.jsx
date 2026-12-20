@@ -6,9 +6,9 @@
 import {
   CommentOutlined,
   ShopOutlined,
-  ThunderboltOutlined,
   TrophyOutlined,
 } from '@ant-design/icons'
+import QbIcon from '../../components/QbIcon'
 import './AuthLayout.less'
 
 export default function AuthLayout({ badge, title, subtitle, children }) {
@@ -31,8 +31,10 @@ export default function AuthLayout({ badge, title, subtitle, children }) {
           </p>
           <ul className="auth-features">
             <li>
-              <ThunderboltOutlined />
-              <span>点赞领 QB，首赞必得 100 QB</span>
+              <QbIcon />
+              <span>
+                点赞领 <QbIcon className="auth-feature-coin" />，首赞必得 100 QB
+              </span>
             </li>
             <li>
               <ShopOutlined />

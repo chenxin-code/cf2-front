@@ -24,7 +24,6 @@ import {
   RightOutlined,
   ShopOutlined,
   SmileOutlined,
-  ThunderboltFilled,
   UserOutlined,
 } from '@ant-design/icons'
 import { api } from '../api'
@@ -35,6 +34,8 @@ import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
 import UserAvatar from '../components/UserAvatar'
+import QbIcon from '../components/QbIcon'
+import HeartIcon from '../components/HeartIcon'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './HomePage.less'
@@ -104,6 +105,10 @@ export default function HomePage() {
     try {
       const res = await api.getHomeIndex()
       setHome(res.data)
+      // 同步最新余额到 Redux，顶部导航的 QB / CF点 跟着刷新（比如在别的标签页刚花过钱或领过奖励）
+      if (res.data?.user?.qb !== undefined) {
+        dispatch(patchUser({ qb: res.data.user.qb, cfdian: res.data.depot?.cfdian }))
+      }
       // 按服务器记录的上次点赞时间恢复冷却倒计时：刚点过赞就刷新/重进页面，按钮照样要等满 60 秒
       const last = toNumber(res.data?.user?.lastdianzantime)
       const now = toNumber(res.data?.serverTime) || Math.floor(Date.now() / 1000)
@@ -114,7 +119,7 @@ export default function HomePage() {
     } finally {
       setLoading(false)
     }
-  }, [message])
+  }, [dispatch, message])
 
   // 页面打开时加载一次
   useEffect(() => {
@@ -187,7 +192,12 @@ export default function HomePage() {
 
   // 点赞按钮文案：请求中 / 冷却倒计时 / 正常可点
   const cooling = cooldown > 0
-  let likeText = '点赞领 QB'
+  // “点赞领”后面的 QB 用金币 logo 图标展示
+  let likeText = (
+    <>
+      点赞领 <QbIcon className="like-btn-text-icon" />
+    </>
+  )
   let likeSub = '每分钟可点 1 次'
   if (liking) {
     likeText = '点赞中...'
@@ -271,7 +281,7 @@ export default function HomePage() {
               onClick={handleDianzan}
               disabled={liking || cooling}
             >
-              <ThunderboltFilled className="like-btn-icon" />
+              <HeartIcon className="like-btn-icon" />
               <span className="like-btn-text">{likeText}</span>
               <span className="like-btn-sub">{likeSub}</span>
             </button>

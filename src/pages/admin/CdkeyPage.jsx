@@ -14,9 +14,9 @@ import {
   CheckCircleFilled,
   CopyOutlined,
   KeyOutlined,
-  ThunderboltFilled,
 } from '@ant-design/icons'
 import { api } from '../../api'
+import QbIcon from '../../components/QbIcon'
 import './AdminPages.less'
 import './CdkeyPage.less'
 
@@ -142,7 +142,7 @@ export default function AdminCdkeyPage() {
             </div>
             <div className="cd-admin-result-meta">
               <span className="cd-admin-result-chip">
-                <ThunderboltFilled /> <b className="num">{latest.qb}</b> QB
+                <QbIcon /> <b className="num">{latest.qb}</b> QB
               </span>
               <span>已以站长身份发送到聊天室 · 先到先得，手慢无</span>
             </div>

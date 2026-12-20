@@ -1,6 +1,6 @@
 /*
  * 前台用户页面的整体布局：
- *   ┌──────────────── 顶部导航（品牌 + 导航菜单 + QB余额 + 头像下拉）────────────────┐
+ *   ┌───────────── 顶部导航（品牌 + 导航菜单 + QB/CF点余额 + 头像下拉）─────────────┐
  *   │                         <Outlet /> 当前页面内容                              │
  *   └──────────────────────────── 页脚 ─────────────────────────────────────────────┘
  *
@@ -15,10 +15,11 @@ import {
   KeyOutlined,
   LogoutOutlined,
   PictureOutlined,
-  ThunderboltFilled,
 } from '@ant-design/icons'
 import { logoutUser } from '../store/authSlice'
 import UserAvatar from '../components/UserAvatar'
+import QbIcon from '../components/QbIcon'
+import CfIcon from '../components/CfIcon'
 import './UserLayout.less'
 
 // 顶部导航菜单配置：end: true 表示只有完全匹配 "/" 时才高亮（否则所有页面都会把首页高亮）
@@ -92,11 +93,16 @@ export default function UserLayout() {
           </nav>
 
           <div className="user-header-right">
-            {/* QB 余额：来自 Redux 里的用户信息 */}
+            {/* QB / CF点 余额：来自 Redux 里的用户信息 */}
             <span className="qb-chip num" title="我的QB">
-              <ThunderboltFilled />
+              <QbIcon />
               <span>{user?.qb ?? 0}</span>
               <em>QB</em>
+            </span>
+            <span className="cfdian-chip num" title="我的CF点">
+              <CfIcon />
+              <span>{user?.cfdian ?? 0}</span>
+              <em>CF点</em>
             </span>
 
             {/* 头像 + 用户名，点击弹出下拉菜单（设置头像 / 修改密码 / 退出登录） */}

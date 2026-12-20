@@ -18,7 +18,6 @@ import {
   DatabaseOutlined,
   HistoryOutlined,
   ShopOutlined,
-  ThunderboltFilled,
 } from '@ant-design/icons'
 import { api } from '../api'
 import { patchUser } from '../store/authSlice'
@@ -27,6 +26,8 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import QbIcon from '../components/QbIcon'
+import CfIcon from '../components/CfIcon'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './ShopPage.less'
@@ -65,9 +66,9 @@ export default function ShopPage() {
     try {
       const res = await api.getShop()
       setData(res.data)
-      // 同步最新的 QB 到 Redux，顶部导航的余额跟着变
+      // 同步最新的 QB / CF点 到 Redux，顶部导航的余额跟着变
       if (res.data?.myQb !== undefined) {
-        dispatch(patchUser({ qb: res.data.myQb }))
+        dispatch(patchUser({ qb: res.data.myQb, cfdian: res.data.myCfdian }))
       }
     } catch (error) {
       message.error(error.message)
@@ -222,7 +223,7 @@ export default function ShopPage() {
                     <div className="goods-price is-qb">
                       <span className="goods-price-label">QB 价</span>
                       <span className="goods-price-now num">
-                        <ThunderboltFilled /> {payQb}
+                        <QbIcon /> {payQb}
                         <em>QB</em>
                       </span>
                       {discounted ? <s className="goods-price-old num">{originalQb} QB</s> : null}
@@ -230,7 +231,7 @@ export default function ShopPage() {
                     <div className="goods-price is-cfdian">
                       <span className="goods-price-label">CF点 价</span>
                       <span className="goods-price-now num">
-                        {payCfdian}
+                        <CfIcon /> {payCfdian}
                         <em>CF点</em>
                       </span>
                       {discounted ? <s className="goods-price-old num">{originalCfdian} CF点</s> : null}
@@ -252,7 +253,7 @@ export default function ShopPage() {
                     <Button
                       type="primary"
                       block
-                      icon={<ThunderboltFilled />}
+                      icon={<QbIcon />}
                       disabled={soldOut}
                       loading={buyingKey === qbKey}
                       onClick={() => handleBuy(goods, 'qb')}
@@ -262,6 +263,7 @@ export default function ShopPage() {
                     <Button
                       block
                       className="goods-btn-cfdian"
+                      icon={<CfIcon />}
                       disabled={soldOut}
                       loading={buyingKey === cfdianKey}
                       onClick={() => handleBuy(goods, 'cfdian')}

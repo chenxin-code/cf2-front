@@ -20,7 +20,6 @@ import {
   ReloadOutlined,
   SmileOutlined,
   StarOutlined,
-  ThunderboltFilled,
   TrophyOutlined,
 } from '@ant-design/icons'
 import { api } from '../api'
@@ -30,6 +29,8 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import QbIcon from '../components/QbIcon'
+import CfIcon from '../components/CfIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
@@ -56,7 +57,7 @@ export default function GuagualePage() {
       const res = await api.getGuaguale()
       setData(res.data)
       setSelectedWeapon((prev) => prev || res.data.weapons?.[0]?.key || '')
-      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb }))
+      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb, cfdian: res.data.myCfdian }))
     } catch (error) {
       message.error(error.message)
     } finally {
@@ -111,7 +112,7 @@ export default function GuagualePage() {
       setScratchResult(d)
       // 用后端返回的最新数据刷新统计条
       setData((prev) => (prev ? { ...prev, guaguale: d.guaguale, myQb: d.myQb, myCfdian: d.myCfdian } : prev))
-      dispatch(patchUser({ qb: d.myQb }))
+      dispatch(patchUser({ qb: d.myQb, cfdian: d.myCfdian }))
       if (d.weaponWin || d.jifenGained > 0) {
         message.success(d.resultText)
       } else {
@@ -467,10 +468,11 @@ export default function GuagualePage() {
                     <b className="num">1</b> 张刮刮卡
                   </div>
                   <div className="gl-buy-sub">
-                    送 <b className="num">1000</b> CF点
+                    <CfIcon />
+                    <span>送 <b className="num">1000</b> CF点</span>
                   </div>
                   <div className="gl-buy-price">
-                    <ThunderboltFilled /> <b className="num">10</b> QB
+                    <QbIcon /> <b className="num">10</b> QB
                   </div>
                 </div>
                 <Button
@@ -490,10 +492,11 @@ export default function GuagualePage() {
                     <b className="num">11</b> 张刮刮卡
                   </div>
                   <div className="gl-buy-sub">
-                    送 <b className="num">10000</b> CF点
+                    <CfIcon />
+                    <span>送 <b className="num">10000</b> CF点</span>
                   </div>
                   <div className="gl-buy-price">
-                    <ThunderboltFilled /> <b className="num">100</b> QB
+                    <QbIcon /> <b className="num">100</b> QB
                   </div>
                 </div>
                 <Button

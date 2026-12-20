@@ -19,7 +19,6 @@ import {
   ExperimentOutlined,
   HistoryOutlined,
   ReloadOutlined,
-  ThunderboltFilled,
   TrophyOutlined,
 } from '@ant-design/icons'
 import { api } from '../api'
@@ -29,6 +28,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import QbIcon from '../components/QbIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
@@ -56,8 +56,8 @@ export default function ZhanbuPage() {
       setData(res.data)
       // 首次加载时默认选中第一把武器
       setSelectedWeapon((prev) => prev || res.data.weapons?.[0]?.key || '')
-      // 同步最新 QB 到顶部导航
-      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb }))
+      // 同步最新 QB / CF点 到顶部导航
+      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb, cfdian: res.data.myCfdian }))
     } catch (error) {
       message.error(error.message)
     } finally {
@@ -112,7 +112,7 @@ export default function ZhanbuPage() {
       setResult(d) // 展示三张牌的结果
       // 用后端返回的最新数据刷新统计条
       setData((prev) => (prev ? { ...prev, zhanbu: d.zhanbu, myQb: d.myQb, myCfdian: d.myCfdian } : prev))
-      dispatch(patchUser({ qb: d.myQb }))
+      dispatch(patchUser({ qb: d.myQb, cfdian: d.myCfdian }))
       if (d.win) {
         message.success(d.tishi)
         loadGonggao() // 中奖后刷新公告，自己可能上榜
@@ -393,7 +393,7 @@ export default function ZhanbuPage() {
                     <b className="num">1</b> <span>个占卜球</span>
                   </div>
                   <div className="zhanbu-buy-price">
-                    <ThunderboltFilled /> <b className="num">10</b> QB
+                    <QbIcon /> <b className="num">10</b> QB
                   </div>
                 </div>
                 <Button
@@ -413,7 +413,7 @@ export default function ZhanbuPage() {
                     <b className="num">11</b> <span>个占卜球</span>
                   </div>
                   <div className="zhanbu-buy-price">
-                    <ThunderboltFilled /> <b className="num">100</b> QB
+                    <QbIcon /> <b className="num">100</b> QB
                   </div>
                 </div>
                 <Button

@@ -101,7 +101,9 @@
       font-size: 13.5px;
       color: #dbe6ff;
 
-      .anticon {
+      // 只给 li 的直接子图标套圆角底框，避免影响正文里内联的 QB 金币
+      > .anticon,
+      > .qb-icon {
         width: 30px;
         height: 30px;
         display: inline-flex;
@@ -113,6 +115,16 @@
         background: rgba(255, 122, 26, 0.16);
         border: 1px solid rgba(255, 122, 26, 0.3);
         flex-shrink: 0;
+      }
+
+      // QB 金币：画在 30×30 的圆角底框里，留 6px 内边距让金币居中
+      > .qb-icon {
+        padding: 6px;
+      }
+
+      // 正文里的 QB 金币（“点赞领 [金币]”）
+      .auth-feature-coin {
+        font-size: 15px;
       }
     }
   }

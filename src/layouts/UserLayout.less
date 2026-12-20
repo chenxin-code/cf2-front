@@ -106,7 +106,9 @@
     flex-shrink: 0;
   }
 
-  .qb-chip {
+  // 顶部余额徽章：QB 橙色 / CF点 青色，形状一致只换配色
+  .qb-chip,
+  .cfdian-chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -114,9 +116,6 @@
     border-radius: 999px;
     font-weight: 700;
     font-size: 15px;
-    color: var(--orange-2);
-    background: rgba(255, 122, 26, 0.12);
-    border: 1px solid rgba(255, 122, 26, 0.3);
 
     em {
       font-style: normal;
@@ -124,6 +123,18 @@
       font-weight: 500;
       color: var(--text-3);
     }
+  }
+
+  .qb-chip {
+    color: var(--orange-2);
+    background: rgba(255, 122, 26, 0.12);
+    border: 1px solid rgba(255, 122, 26, 0.3);
+  }
+
+  .cfdian-chip {
+    color: var(--cyan);
+    background: rgba(58, 214, 255, 0.1);
+    border: 1px solid rgba(58, 214, 255, 0.28);
   }
 
   .user-trigger {

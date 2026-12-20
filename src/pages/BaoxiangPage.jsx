@@ -28,6 +28,8 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import QbIcon from '../components/QbIcon'
+import CfIcon from '../components/CfIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
@@ -71,7 +73,7 @@ export default function BaoxiangPage() {
     try {
       const res = await api.getBaoxiang()
       setData(res.data)
-      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb }))
+      if (res.data?.myQb !== undefined) dispatch(patchUser({ qb: res.data.myQb, cfdian: res.data.myCfdian }))
     } catch (error) {
       message.error(error.message)
     } finally {
@@ -126,7 +128,7 @@ export default function BaoxiangPage() {
       setOpenResult(d)
       // 用后端返回的最新数据刷新统计条
       setData((prev) => (prev ? { ...prev, baoxiang: d.baoxiang, myQb: d.myQb, myCfdian: d.myCfdian } : prev))
-      dispatch(patchUser({ qb: d.myQb }))
+      dispatch(patchUser({ qb: d.myQb, cfdian: d.myCfdian }))
       if (d.jackpot) {
         message.success(`超级大奖！${d.resultText}`)
       } else {
@@ -312,7 +314,7 @@ export default function BaoxiangPage() {
                 </div>
                 <div className="bx-result-chips">
                   <span className="bx-result-chip">
-                    <ThunderboltFilled /> +{toNumber(openResult.cfdian)} CF点
+                    <CfIcon /> +{toNumber(openResult.cfdian)} CF点
                   </span>
                   {isJackpot ? (
                     <span className="bx-result-chip is-jackpot">
@@ -337,7 +339,7 @@ export default function BaoxiangPage() {
                   </div>
                   <div className="bx-buy-sub">可开宝箱 1 次</div>
                   <div className="bx-buy-price">
-                    <ThunderboltFilled /> <b className="num">10</b> QB
+                    <QbIcon /> <b className="num">10</b> QB
                   </div>
                 </div>
                 <Button
@@ -358,7 +360,7 @@ export default function BaoxiangPage() {
                   </div>
                   <div className="bx-buy-sub">可开宝箱 11 次</div>
                   <div className="bx-buy-price">
-                    <ThunderboltFilled /> <b className="num">100</b> QB
+                    <QbIcon /> <b className="num">100</b> QB
                   </div>
                 </div>
                 <Button
