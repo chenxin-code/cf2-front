@@ -48,15 +48,11 @@ export function resolveAvatar(head) {
 
 /**
  * 解析商城商品图片地址：
- * 数据库 cf2_goods.logo 存的是老路径 "/Statics/image/shop_image/xxx.png"，
- * 新前端图片放在 public/images/shop/ 下，所以把前缀替换掉。
+ * 数据库 cf2_goods.logo 存的就是图片链接（http(s):// 外链或 /images/... 站内路径），直接用；
+ * 没填时用“已下架”占位图兜底。
  */
 export function resolveGoodsImage(logo) {
-  if (!logo) return '/images/shop/yixiajia.png'
-  if (logo.indexOf('/Statics/image/shop_image/') === 0) {
-    return '/images/shop/' + logo.substring('/Statics/image/shop_image/'.length)
-  }
-  return logo
+  return logo || '/images/shop/yixiajia.png'
 }
 
 /** 安全地把任意值转成数字（取不到就当 0），用于金额、数量展示 */

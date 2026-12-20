@@ -6,7 +6,7 @@
  *    点赞规则：首赞固定 +100QB，之后每分钟可点一次、随机 +10~100QB
  * 2. 资产统计条：我的QB / 我的CF点 / 累计获得QB / 已点赞次数 / 全站点赞总数
  * 3. 首页公告（后台“公告设置”里可以改）
- * 4. 我的游戏仓库概览（武器、英雄级 V、王者 K、角色数量），点“查看完整仓库”弹出 45 种道具明细
+ * 4. 我的游戏仓库概览（道具种类、道具总件数），点“查看完整仓库”弹出已拥有的道具明细
  * 5. 活动快捷入口：商城、占卜翻牌、刮刮乐、生财宝箱、聊天室
  */
 import { useCallback, useEffect, useState } from 'react'
@@ -42,7 +42,7 @@ const ENTRIES = [
   {
     to: '/shop',
     name: '游戏商城',
-    desc: '用 QB 或 CF点 购买永久武器与角色',
+    desc: '用 QB 或 CF点 购买永久武器',
     icon: <ShopOutlined />,
     tone: 'orange',
   },
@@ -254,20 +254,12 @@ export default function HomePage() {
 
         <div className="home-depot-stats">
           <div className="home-depot-stat tone-blue">
-            <span className="home-depot-label">武器总数</span>
-            <span className="home-depot-value num">{toNumber(depot.count)}</span>
+            <span className="home-depot-label">道具种类</span>
+            <span className="home-depot-value num">{toNumber(depot.kinds)}</span>
           </div>
           <div className="home-depot-stat tone-gold">
-            <span className="home-depot-label">英雄级 V</span>
-            <span className="home-depot-value num">{toNumber(depot.v_count)}</span>
-          </div>
-          <div className="home-depot-stat tone-purple">
-            <span className="home-depot-label">王者 K</span>
-            <span className="home-depot-value num">{toNumber(depot.k_count)}</span>
-          </div>
-          <div className="home-depot-stat tone-green">
-            <span className="home-depot-label">角色</span>
-            <span className="home-depot-value num">{toNumber(depot.juese_count)}</span>
+            <span className="home-depot-label">道具总数</span>
+            <span className="home-depot-value num">{toNumber(depot.total)}</span>
           </div>
         </div>
 

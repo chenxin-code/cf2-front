@@ -158,7 +158,7 @@ export default function ShopPage() {
       <PageHeader
         icon={<ShopOutlined />}
         title="游戏商城"
-        subtitle="用 QB 或 CF点 把心仪的永久武器、角色带回家"
+        subtitle="用 QB 或 CF点 把心仪的永久武器带回家"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
@@ -175,7 +175,7 @@ export default function ShopPage() {
 
       <AssetBar items={assetItems} />
 
-      {/* 商品永远不会为空，但加个兜底提示 */}
+      {/* 后台还没添加商品时的空状态 */}
       {goodsList.length === 0 ? (
         <div className="shop-empty">商城里暂时没有商品</div>
       ) : (

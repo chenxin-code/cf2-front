@@ -128,7 +128,7 @@ export const api = {
   adminUsers: (params) => get('/admin/users', params),
   /** 切换用户权限开关 { userid, field: 'loginroot' | 'dianzanroot' | 'chatroot' } */
   adminToggleRoot: (userid, field) => post('/admin/users/toggle', { userid, field }),
-  /** 仓库列表（筛选：username、userid、is_k、page） */
+  /** 仓库列表（筛选：username、userid、item、page） */
   adminDepots: (params) => get('/admin/depots', params),
   /** 某个用户的完整仓库 */
   adminDepot: (userid) => get(`/admin/depots/${userid}`),
@@ -140,8 +140,14 @@ export const api = {
   adminBaoxiang: (params) => get('/admin/baoxiang', params),
 
   // ===================== 后台管理：商品 =====================
-  /** 商品列表 */
-  adminGoods: () => get('/admin/goods'),
+  /** 商品列表（params 可带筛选：keyword 按商品名称模糊搜索） */
+  adminGoods: (params) => get('/admin/goods', params),
+  /** 新增商品 { goodsname, qb, cfdian, zhekou, desc, logo, number } */
+  adminCreateGoods: (data) => post('/admin/goods/create', data),
+  /** 编辑商品 { goodsid, goodsname, qb, cfdian, zhekou, desc, logo, number } */
+  adminUpdateGoods: (data) => post('/admin/goods/update', data),
+  /** 删除商品 { goodsid } */
+  adminDeleteGoods: (goodsid) => post('/admin/goods/delete', { goodsid }),
   /** 修改商品折扣 { goodsid, zhekou: 8 | 9 | 10 } */
   adminUpdateZhekou: (goodsid, zhekou) => post('/admin/goods/zhekou', { goodsid, zhekou }),
   /** 进货 { goodsid, x } */

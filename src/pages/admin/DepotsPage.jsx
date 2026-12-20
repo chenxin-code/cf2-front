@@ -2,12 +2,13 @@
  * 后台 - 仓库信息页。
  *
  * 功能：
- * 1. 按 用户名（模糊）、用户ID、是否有王者武器（k_count 是否大于 0）筛选，分页每页 10 条
- * 2. 点“查看游戏仓库”弹窗，把该用户的 cf2_depot 整行数据（CF点 + 45 种道具数量）展示出来
+ * 1. 按 用户名（模糊）、用户ID（精确）、道具名称（模糊，筛选拥有该道具的用户）筛选，分页每页 10 条
+ * 2. 列表展示每个用户的 CF点、道具种类数、道具总件数
+ * 3. 点“查看游戏仓库”弹窗，展示该用户拥有的道具明细
  *    （弹窗是共用的 WarehouseModal 组件，和前台“我的游戏仓库”是同一个）
  */
 import { useCallback, useEffect, useState } from 'react'
-import { App, Button, Input, Pagination, Select, Spin, Table } from 'antd'
+import { App, Button, Input, Pagination, Spin, Table } from 'antd'
 import { DatabaseOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import WarehouseModal from '../../components/WarehouseModal'
@@ -16,8 +17,7 @@ import './AdminPages.less'
 
 const EMPTY_RESULT = { list: [], total: 0, page: 1, pageSize: 10, totalPages: 0 }
 
-const INITIAL_FILTERS = { username: '', userid: '', is_k: '全部' }
-const IS_K_OPTIONS = ['全部', '有王者', '无王者'].map((v) => ({ label: v, value: v }))
+const INITIAL_FILTERS = { username: '', userid: '', item: '' }
 
 export default function DepotsPage() {
   const [filters, setFilters] = useState(INITIAL_FILTERS)
@@ -71,10 +71,6 @@ export default function DepotsPage() {
     }
   }
 
-  const numCell = (tone) => (value) => (
-    <span className={`num ${tone}`}>{value ?? 0}</span>
-  )
-
   const columns = [
     { title: '用户ID', dataIndex: 'userid', render: (v) => <span className="admin-num num">{v}</span> },
     { title: '用户名', dataIndex: 'username', render: (v) => <span className="admin-username">{v}</span> },
@@ -89,18 +85,25 @@ export default function DepotsPage() {
       ),
     },
     {
-      title: '武器总数',
-      dataIndex: 'count',
+      title: '道具种类',
+      dataIndex: 'kinds',
       render: (v) => (
-        <span className="num admin-num">
+        <span className="num admin-num-gold">
+          {v ?? 0}
+          <span className="admin-unit">种</span>
+        </span>
+      ),
+    },
+    {
+      title: '道具总数',
+      dataIndex: 'total',
+      render: (v) => (
+        <span className="num admin-num-purple">
           {v ?? 0}
           <span className="admin-unit">件</span>
         </span>
       ),
     },
-    { title: '角色数量', dataIndex: 'juese_count', render: numCell('admin-num-green') },
-    { title: '英雄级 V', dataIndex: 'v_count', render: numCell('admin-num-gold') },
-    { title: '王者 K', dataIndex: 'k_count', render: numCell('admin-num-purple') },
     {
       title: '操作',
       key: 'action',
@@ -137,11 +140,12 @@ export default function DepotsPage() {
             onChange={(event) => setFilterValue('userid', event.target.value)}
           />
         </FilterItem>
-        <FilterItem label="王者武器">
-          <Select
-            value={filters.is_k}
-            options={IS_K_OPTIONS}
-            onChange={(value) => setFilterValue('is_k', value)}
+        <FilterItem label="道具名称">
+          <Input
+            value={filters.item}
+            placeholder="模糊搜索"
+            allowClear
+            onChange={(event) => setFilterValue('item', event.target.value)}
           />
         </FilterItem>
       </AdminFilterBar>

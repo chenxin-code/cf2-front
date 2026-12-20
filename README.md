@@ -46,7 +46,6 @@ cf2-front/
    │   ├─ RecordsModal.jsx         我的记录弹窗（带标签页 + 分页）
    │   └─ CaptchaInput.jsx         验证码输入框（输入框 + 图片点击刷新）
    ├─ constants/
-   │   ├─ weapons.js               45 种仓库道具的字段名与中文名对照
    │   └─ adminRecords.jsx         后台 11 种流水记录的筛选条件、表格列配置
    ├─ utils/format.js              时间戳格式化、图片地址转换等小工具
    └─ pages/
@@ -65,7 +64,7 @@ cf2-front/
          ├─ ZhanbuUsersPage.jsx    占卜信息
          ├─ GuagualeUsersPage.jsx  刮刮乐信息
          ├─ BaoxiangUsersPage.jsx  生财宝箱信息
-         ├─ GoodsPage.jsx          商品信息（改折扣、进货）
+         ├─ GoodsPage.jsx          商品信息（商品增删改查、改折扣、进货）
          ├─ CdkeyPage.jsx (+.less) 生成 CDKEY（选面额，生成后自动发聊天室）
          ├─ RecordsPage.jsx        11 种流水记录通用页（配合 constants/adminRecords.jsx）
          ├─ NoticesPage.jsx        公告设置
@@ -148,11 +147,11 @@ npm run preview    # 本地预览打包结果
 |---|---|---|
 | `/admin` | 控制台 | 统计数字 + 三张最新中奖公告 |
 | `/admin/users` | 用户信息 | 筛选、查看密码、切换登录/点赞/聊天权限 |
-| `/admin/depots` | 仓库信息 | 筛选有/无王者、查看任意用户仓库 |
+| `/admin/depots` | 仓库信息 | 筛选用户名 / 用户ID / 道具名称，查看任意用户仓库（CF点、道具种类、道具总件数） |
 | `/admin/zhanbu` | 占卜信息 | 占卜球、中奖次数、累计消费 |
 | `/admin/guaguale` | 刮刮乐信息 | 积分、刮刮卡、刮卡次数、累计花费 |
 | `/admin/baoxiang` | 生财宝箱信息 | 钥匙、中奖/开箱次数、累计消费、累计获得 CF点 |
-| `/admin/goods` | 商品信息 | 调整折扣（原价/9折/8折）、进货、库存与上下架状态 |
+| `/admin/goods` | 商品信息 | 商品增删改查（名称、QB/CF点 价格、折扣、库存、图片链接、描述，可按名称搜索；商品名称随便起，购买后按商品名称原样发到买家仓库）、调整折扣、进货、上下架状态 |
 | `/admin/cdkey` | 生成CDKEY | 选择面额（100~1000QB，100 的整数倍）生成，自动以站长身份发到聊天室，可一键复制 |
 | `/admin/goods/buy` | 商城购买记录 | 流水查询（11 种记录页之一） |
 | `/admin/zhanbu/goumai` `/admin/zhanbu/fanpai` | 占卜购买 / 翻牌记录 | 同上 |
