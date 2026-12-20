@@ -18,7 +18,9 @@ import {
   DashboardOutlined,
   DatabaseOutlined,
   GiftOutlined,
+  HistoryOutlined,
   HomeOutlined,
+  KeyOutlined,
   LoginOutlined,
   LogoutOutlined,
   NotificationOutlined,
@@ -56,6 +58,16 @@ const MENU_ITEMS = [
     children: [
       { key: '/admin/goods', icon: <ShopOutlined />, label: '商品信息' },
       { key: '/admin/goods/buy', icon: <UnorderedListOutlined />, label: '商城购买记录' },
+    ],
+  },
+  {
+    key: 'grp-cdkey',
+    type: 'group',
+    label: 'CDKEY管理',
+    children: [
+      { key: '/admin/cdkey', icon: <KeyOutlined />, label: '生成CDKEY' },
+      { key: '/admin/cdkey/records', icon: <UnorderedListOutlined />, label: 'CDKEY生成记录' },
+      { key: '/admin/cdkey/redeem', icon: <HistoryOutlined />, label: 'CDKEY兑换记录' },
     ],
   },
   {

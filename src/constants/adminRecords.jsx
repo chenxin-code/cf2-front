@@ -1,7 +1,7 @@
 /*
- * 后台 9 种“流水记录”页面的配置表。
+ * 后台 11 种“流水记录”页面的配置表。
  *
- * 这 9 个页面（商城购买、占卜购买/翻牌、刮刮乐充值/刮卡/兑换、宝箱购买/开箱、点赞）
+ * 这些页面（商城购买、占卜购买/翻牌、刮刮乐充值/刮卡/兑换、宝箱购买/开箱、点赞、CDKEY生成/兑换）
  * 长相几乎一模一样：顶部一排筛选条件 + 一张分页表格。
  * 所以只写一个通用页面组件 RecordsPage，差异部分（筛选项、表格列、文字颜色）全部写在这张配置表里。
  *
@@ -90,12 +90,37 @@ function renderDianzan(value) {
   return <span className={`admin-pill ${text.startsWith('首赞') ? 'is-gold' : 'is-fire'}`}>{text}</span>
 }
 
+/** CDKEY 字符串：等宽加粗 */
+function renderCdkey(value) {
+  return <span className="admin-cdkey num">{value}</span>
+}
+
+/** 面额：橙色数字 + 灰色 QB 单位 */
+function renderQb(value) {
+  return (
+    <span className="num admin-num-orange">
+      {value}
+      <span className="admin-unit">QB</span>
+    </span>
+  )
+}
+
+/** CDKEY 兑换状态：兑换时间有值 → 已兑换（绿色），没有 → 未兑换（灰色） */
+function renderCdkeyStatus(value) {
+  return value ? (
+    <span className="admin-pill is-permit">已兑换</span>
+  ) : (
+    <span className="admin-pill">未兑换</span>
+  )
+}
+
 // ---------- 几个反复出现的筛选项 ----------
 
 const ID_FILTER = { field: 'id', label: '记录ID', placeholder: '精确匹配' }
 const USERNAME_FILTER = { field: 'username', label: '用户名', placeholder: '模糊搜索' }
 const USERID_FILTER = { field: 'userid', label: '用户ID', placeholder: '精确匹配' }
 const GONGGAO_FILTER = { field: 'is_gonggao', label: '是否公告', type: 'select', options: ['全部', '公告', '不公告'] }
+const CDKEY_QB_OPTIONS = ['全部', '100QB', '200QB', '300QB', '400QB', '500QB', '600QB', '700QB', '800QB', '900QB', '1000QB']
 
 // ---------- 9 种记录的配置 ----------
 
@@ -368,6 +393,66 @@ export const ADMIN_RECORDS = {
       { title: '用户名', dataIndex: 'username', render: renderUsername },
       { title: '点赞结果', dataIndex: 'dianzan', render: renderDianzan },
       { title: '点赞时间', dataIndex: 'dianzantime', render: renderTime },
+    ],
+  },
+
+  // 10. CDKEY生成记录（表 cf2_cdkey 整张表：生成时插入一行，兑换后填上兑换人和兑换时间）
+  cdkeyGenerate: {
+    title: 'CDKEY生成记录',
+    subtitle: '所有生成过的 CDKEY（含未兑换 / 已兑换状态和兑换人）',
+    filters: [
+      ID_FILTER,
+      { field: 'cdkey', label: 'CDKEY', placeholder: '模糊搜索' },
+      { field: 'qb', label: '面额', type: 'select', options: CDKEY_QB_OPTIONS },
+      { field: 'status', label: '兑换状态', type: 'select', options: ['全部', '未兑换', '已兑换'] },
+      USERNAME_FILTER,
+      { field: 'generatetime1', label: '生成开始日期', type: 'date' },
+      { field: 'generatetime2', label: '生成结束日期', type: 'date' },
+    ],
+    columns: [
+      { title: 'ID', dataIndex: 'id', render: renderId },
+      { title: 'CDKEY', dataIndex: 'cdkey', render: renderCdkey },
+      { title: '面额', dataIndex: 'qb', render: renderQb },
+      { title: '兑换状态', dataIndex: 'redeemtime', render: renderCdkeyStatus },
+      {
+        title: '兑换用户ID',
+        dataIndex: 'userid',
+        render: (value) => (value == null ? <span className="admin-muted">—</span> : renderUserid(value)),
+      },
+      {
+        title: '兑换用户名',
+        dataIndex: 'username',
+        render: (value) => (value ? renderUsername(value) : <span className="admin-muted">—</span>),
+      },
+      { title: '生成时间', dataIndex: 'generatetime', render: renderTime },
+      {
+        title: '兑换时间',
+        dataIndex: 'redeemtime',
+        render: (value) => (value ? renderTime(value) : <span className="admin-muted">—</span>),
+      },
+    ],
+  },
+
+  // 11. CDKEY兑换记录（表 cf2_cdkey 中已经被兑换的那些行）
+  cdkeyRedeem: {
+    title: 'CDKEY兑换记录',
+    subtitle: '被用户兑换成功的 CDKEY（每枚只能兑换一次）',
+    filters: [
+      ID_FILTER,
+      { field: 'cdkey', label: 'CDKEY', placeholder: '模糊搜索' },
+      { field: 'qb', label: '面额', type: 'select', options: CDKEY_QB_OPTIONS },
+      USERNAME_FILTER,
+      USERID_FILTER,
+      { field: 'redeemtime1', label: '兑换开始日期', type: 'date' },
+      { field: 'redeemtime2', label: '兑换结束日期', type: 'date' },
+    ],
+    columns: [
+      { title: 'ID', dataIndex: 'id', render: renderId },
+      { title: 'CDKEY', dataIndex: 'cdkey', render: renderCdkey },
+      { title: '面额', dataIndex: 'qb', render: renderQb },
+      { title: '用户ID', dataIndex: 'userid', render: renderUserid },
+      { title: '用户名', dataIndex: 'username', render: renderUsername },
+      { title: '兑换时间', dataIndex: 'redeemtime', render: renderTime },
     ],
   },
 }

@@ -47,7 +47,7 @@ cf2-front/
    │   └─ CaptchaInput.jsx         验证码输入框（输入框 + 图片点击刷新）
    ├─ constants/
    │   ├─ weapons.js               45 种仓库道具的字段名与中文名对照
-   │   └─ adminRecords.jsx         后台 9 种流水记录的筛选条件、表格列配置
+   │   └─ adminRecords.jsx         后台 11 种流水记录的筛选条件、表格列配置
    ├─ utils/format.js              时间戳格式化、图片地址转换等小工具
    └─ pages/
       ├─ auth/                     登录 / 注册 / 管理员登录 / 改密码 / 设置头像
@@ -56,6 +56,7 @@ cf2-front/
       ├─ ZhanbuPage.jsx            占卜翻牌
       ├─ GuagualePage.jsx          刮刮乐
       ├─ BaoxiangPage.jsx          生财宝箱
+      ├─ CdkeyPage.jsx             CDKEY 兑换（输入 CDKEY + 验证码兑换 QB）
       ├─ ChatPage.jsx              聊天室
       └─ admin/                    后台管理页面
          ├─ DashboardPage.jsx      控制台（数据概览）
@@ -65,7 +66,8 @@ cf2-front/
          ├─ GuagualeUsersPage.jsx  刮刮乐信息
          ├─ BaoxiangUsersPage.jsx  生财宝箱信息
          ├─ GoodsPage.jsx          商品信息（改折扣、进货）
-         ├─ RecordsPage.jsx        9 种流水记录通用页（配合 constants/adminRecords.jsx）
+         ├─ CdkeyPage.jsx (+.less) 生成 CDKEY（选面额，生成后自动发聊天室）
+         ├─ RecordsPage.jsx        11 种流水记录通用页（配合 constants/adminRecords.jsx）
          ├─ NoticesPage.jsx        公告设置
          ├─ AdminChatPage.jsx      站长聊天室
          ├─ AdminFilterBar.jsx     后台筛选栏小组件
@@ -127,6 +129,7 @@ npm run preview    # 本地预览打包结果
 | `/zhanbu` | 占卜翻牌 | 买占卜球、选武器翻牌（3 张卡）、仓库、我的翻牌 / 购买记录、中奖公告 |
 | `/guaguale` | 刮刮乐 | 充值得 CF点 + 刮刮卡、刮卡、积分兑换永久武器、三类记录、中奖公告 |
 | `/shengcaibaoxiang` | 生财宝箱 | 买钥匙、开宝箱得 CF点（最高 88800）、开箱记录、购买记录、中奖公告 |
+| `/cdkey` | CDKEY兑换 | 输入站长在聊天室发放的 CDKEY + 图形验证码兑换 QB；每枚只能兑换一次，先到先得 |
 | `/chat` | 聊天室 | 公共聊天（每 2 秒轮询新消息）、发言、点别人头像看 TA 的仓库 |
 | `/account/password` | 修改密码 | 原密码 + 新密码 + 验证码 |
 | `/account/avatar` | 设置头像 | 选择图片上传，后端裁剪成正方形头像 |
@@ -150,15 +153,17 @@ npm run preview    # 本地预览打包结果
 | `/admin/guaguale` | 刮刮乐信息 | 积分、刮刮卡、刮卡次数、累计花费 |
 | `/admin/baoxiang` | 生财宝箱信息 | 钥匙、中奖/开箱次数、累计消费、累计获得 CF点 |
 | `/admin/goods` | 商品信息 | 调整折扣（原价/9折/8折）、进货、库存与上下架状态 |
-| `/admin/goods/buy` | 商城购买记录 | 流水查询（9 种记录页之一） |
+| `/admin/cdkey` | 生成CDKEY | 选择面额（100~1000QB，100 的整数倍）生成，自动以站长身份发到聊天室，可一键复制 |
+| `/admin/goods/buy` | 商城购买记录 | 流水查询（11 种记录页之一） |
 | `/admin/zhanbu/goumai` `/admin/zhanbu/fanpai` | 占卜购买 / 翻牌记录 | 同上 |
-| `/admin/guaguale/chongzhi` `/guaguale/guaka` `/guaguale/duihuan` | 刮刮乐充值 / 刮卡 / 兑换记录 | 同上 |
+| `/admin/guaguale/chongzhi` `/admin/guaguale/guaka` `/admin/guaguale/duihuan` | 刮刮乐充值 / 刮卡 / 兑换记录 | 同上 |
 | `/admin/baoxiang/goumai` `/admin/baoxiang/kaixiang` | 宝箱购买 / 开箱记录 | 同上 |
 | `/admin/dianzan` | 点赞记录 | 同上 |
+| `/admin/cdkey/records` `/admin/cdkey/redeem` | CDKEY生成 / 兑换记录 | 同上（生成记录能看每枚 CDKEY 未兑换 / 已兑换状态和兑换人） |
 | `/admin/notices` | 公告设置 | 修改 7 条公告/说明，保存后前台立刻生效 |
 | `/admin/chat` | 站长聊天室 | 以站长身份发言、看消息、点用户头像看仓库 |
 
-> 9 种流水记录页共用 `RecordsPage.jsx`，每种记录的筛选项和表格列都在 `src/constants/adminRecords.jsx` 里配置。
+> 11 种流水记录页共用 `RecordsPage.jsx`，每种记录的筛选项和表格列都在 `src/constants/adminRecords.jsx` 里配置。
 
 ---
 

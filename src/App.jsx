@@ -27,6 +27,7 @@ import ShopPage from './pages/ShopPage'
 import ZhanbuPage from './pages/ZhanbuPage'
 import GuagualePage from './pages/GuagualePage'
 import BaoxiangPage from './pages/BaoxiangPage'
+import CdkeyPage from './pages/CdkeyPage'
 
 // 后台管理页面
 import DashboardPage from './pages/admin/DashboardPage'
@@ -36,6 +37,7 @@ import ZhanbuUsersPage from './pages/admin/ZhanbuUsersPage'
 import GuagualeUsersPage from './pages/admin/GuagualeUsersPage'
 import BaoxiangUsersPage from './pages/admin/BaoxiangUsersPage'
 import GoodsPage from './pages/admin/GoodsPage'
+import AdminCdkeyPage from './pages/admin/CdkeyPage'
 import RecordsPage from './pages/admin/RecordsPage'
 import AdminChatPage from './pages/admin/AdminChatPage'
 import NoticesPage from './pages/admin/NoticesPage'
@@ -61,6 +63,7 @@ export default function App() {
         <Route path="/zhanbu" element={<ZhanbuPage />} />
         <Route path="/guaguale" element={<GuagualePage />} />
         <Route path="/shengcaibaoxiang" element={<BaoxiangPage />} />
+        <Route path="/cdkey" element={<CdkeyPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/account/password" element={<PasswordPage />} />
         <Route path="/account/avatar" element={<AvatarPage />} />
@@ -81,9 +84,10 @@ export default function App() {
         <Route path="/admin/guaguale" element={<GuagualeUsersPage />} />
         <Route path="/admin/baoxiang" element={<BaoxiangUsersPage />} />
         <Route path="/admin/goods" element={<GoodsPage />} />
+        <Route path="/admin/cdkey" element={<AdminCdkeyPage />} />
 
         {/*
-          9 种流水记录共用同一个页面组件 RecordsPage，
+          各类流水记录共用同一个页面组件 RecordsPage，
           只是传入的 type 不同（去 constants/adminRecords.js 里查每种记录对应的配置）。
           key={type} 是为了让切换不同类型时组件彻底重新挂载，避免残留上一页的筛选条件和数据。
         */}
@@ -96,6 +100,8 @@ export default function App() {
         <Route path="/admin/baoxiang/goumai" element={<RecordsPage key="baoxiangGoumai" type="baoxiangGoumai" />} />
         <Route path="/admin/baoxiang/kaixiang" element={<RecordsPage key="baoxiangKaixiang" type="baoxiangKaixiang" />} />
         <Route path="/admin/dianzan" element={<RecordsPage key="dianzan" type="dianzan" />} />
+        <Route path="/admin/cdkey/records" element={<RecordsPage key="cdkeyGenerate" type="cdkeyGenerate" />} />
+        <Route path="/admin/cdkey/redeem" element={<RecordsPage key="cdkeyRedeem" type="cdkeyRedeem" />} />
 
         <Route path="/admin/notices" element={<NoticesPage />} />
         <Route path="/admin/chat" element={<AdminChatPage />} />

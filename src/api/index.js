@@ -109,6 +109,10 @@ export const api = {
   /** 宝箱中奖公告 */
   getBaoxiangGonggao: () => get('/baoxiang/gonggao'),
 
+  // ===================== CDKEY 兑换 =====================
+  /** 凭 CDKEY 兑换 QB { cdkey, yzm }（需要登录 + 图形验证码） */
+  redeemCdkey: (data) => post('/cdkey/redeem', data),
+
   // ===================== 后台管理：登录 =====================
   /** 管理员登录 { managername, password, yzm } */
   adminLogin: (data) => post('/admin/login', data),
@@ -145,11 +149,16 @@ export const api = {
   /** 查询商品名称（进货前确认用） */
   adminGoodsName: (goodsid) => get('/admin/goods/name', { goodsid }),
 
+  // ===================== 后台管理：CDKEY =====================
+  /** 生成一枚 CDKEY { qb }（面额 100~1000，100 的整数倍；生成后自动以站长身份发到聊天室） */
+  adminGenerateCdkey: (qb) => post('/admin/cdkey/generate', { qb }),
+
   // ===================== 后台管理：各类记录 =====================
   /**
-   * 9 种记录的分页查询。
+   * 各类流水记录的分页查询（共 11 种）。
    * @param {string} type   记录类型：goodsBuy / zhanbuGoumai / zhanbuFanpai / guagualeChongzhi /
-   *                        guagualeGuaka / guagualeDuihuan / baoxiangGoumai / baoxiangKaixiang / dianzan
+   *                        guagualeGuaka / guagualeDuihuan / baoxiangGoumai / baoxiangKaixiang / dianzan /
+   *                        cdkeyGenerate / cdkeyRedeem
    * @param {object} params 筛选条件 + page，例如 { username: '张', page: 1 }
    */
   adminRecords: (type, params) => get(`/admin/records/${type}`, params),

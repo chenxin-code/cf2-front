@@ -28,6 +28,7 @@ const NAV_ITEMS = [
   { to: '/zhanbu', label: '占卜翻牌' },
   { to: '/guaguale', label: '刮刮乐' },
   { to: '/shengcaibaoxiang', label: '生财宝箱' },
+  { to: '/cdkey', label: 'CDKEY兑换' },
   { to: '/chat', label: '聊天室' },
 ]
 

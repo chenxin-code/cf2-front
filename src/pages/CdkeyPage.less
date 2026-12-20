@@ -1,0 +1,175 @@
+@import '../styles/mixins.less';
+
+.cd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// ---------- 兑换主面板 ----------
+.cd-stage {
+  .cf-panel();
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 26px 26px;
+}
+
+.cd-stage-head {
+  margin-bottom: 16px;
+}
+
+.cd-section-title {
+  .cf-section-title();
+}
+
+.cd-stage-sub {
+  margin: 6px 0 0 14px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.cd-form {
+  .ant-form-item {
+    margin-bottom: 18px;
+  }
+
+  // CDKEY 输入框：等宽字体 + 自动大写，看起来就像一串兑换码
+  .cd-key-input {
+    font-family: var(--font-num);
+
+    input {
+      font-family: var(--font-num);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.cd-submit {
+  height: 46px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+// ---------- 兑换成功结果 ----------
+.cd-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(61, 220, 151, 0.14), rgba(255, 197, 61, 0.05));
+  border: 1px solid rgba(61, 220, 151, 0.4);
+  animation: cd-result-in 0.25s ease-out;
+}
+
+@keyframes cd-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cd-result-icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 24px;
+  color: var(--green);
+  background: rgba(61, 220, 151, 0.14);
+  border: 1px solid rgba(61, 220, 151, 0.36);
+}
+
+.cd-result-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cd-result-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--green);
+}
+
+.cd-result-text {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-1);
+
+  b {
+    margin: 0 2px;
+    font-size: 19px;
+
+    em {
+      margin-left: 2px;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+  }
+
+  .cd-result-gain {
+    color: var(--gold);
+  }
+
+  .cd-result-balance {
+    color: var(--text-1);
+  }
+}
+
+.cd-result-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+}
+
+.cd-result-key {
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--orange-2);
+  background: rgba(255, 122, 26, 0.12);
+  border: 1px solid rgba(255, 122, 26, 0.3);
+}
+
+.cd-result-note {
+  font-size: 12px;
+  color: var(--text-3);
+
+  .anticon {
+    margin-right: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cd-stage {
+    padding: 18px 16px 20px;
+  }
+
+  .cd-stage-sub {
+    margin-left: 0;
+  }
+
+  .cd-form .cd-key-input input {
+    letter-spacing: 0.8px;
+  }
+}
