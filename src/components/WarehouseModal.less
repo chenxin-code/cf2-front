@@ -41,57 +41,81 @@
     border-radius: var(--radius-md);
   }
 
+  // 一行 3 个道具格子
   .warehouse-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .warehouse-tile {
+  // 每件道具一张卡片：深色底 + 武器横图 + 底部名称
+  .warehouse-card {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(8, 14, 28, 0.55);
+    transition: transform 0.18s, border-color 0.18s;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+  }
+
+  // 道具图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
+  .warehouse-media {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 675 / 300;
     border-radius: 10px;
-    border: 1px solid var(--line);
-    background: rgba(12, 20, 39, 0.7);
-    min-width: 0;
+    overflow: hidden;
+    background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
 
-    .warehouse-name {
-      font-size: 13px;
-      color: var(--text-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
+  }
 
-    .warehouse-count {
-      flex-shrink: 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-3);
-    }
+  // 没有图片的道具（比如后台直接改库塞进去的）用文字占位
+  .warehouse-noimg {
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-2);
+    text-align: center;
+    word-break: break-all;
+  }
 
-    &.is-owned {
-      border-color: rgba(255, 122, 26, 0.5);
-      background: linear-gradient(135deg, rgba(255, 122, 26, 0.16), rgba(255, 179, 71, 0.06));
-
-      .warehouse-name {
-        color: var(--text-1);
-      }
-
-      .warehouse-count {
-        color: var(--orange-2);
-      }
-    }
+  .warehouse-name {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-1);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
 @media (max-width: 640px) {
   .warehouse-body {
     .warehouse-grid {
-      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 8px;
+    }
+
+    .warehouse-card {
+      padding: 8px;
+    }
+
+    .warehouse-name {
+      font-size: 12px;
     }
   }
 }
