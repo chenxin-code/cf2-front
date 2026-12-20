@@ -6,7 +6,7 @@
  * 2. 选择一把武器，点击“刮一刮”（每次消耗 1 张刮刮卡）：
  *    - 有机会直接刮中该武器，发到游戏仓库，并按规则额外送积分
  *    - 没中武器也有机会获得 1~200 积分（攒积分可以直接兑换武器）
- * 3. 积分兑换：死神 98 分 / 无影 98 分 / 天龙 80 分 / 屠龙 60 分 / 修罗 50 分；
+ * 3. 积分兑换：M4A1-死神 98 分 / AK47-无影 98 分 / AWM-天龙 80 分 / 屠龙 60 分 / 沙鹰-修罗 50 分；
  *    王者之心不可兑换，只能刮卡产出
  * 4. 右侧有中奖公告，底部可查看充值 / 刮卡 / 兑换三种记录
  */
@@ -211,7 +211,7 @@ export default function GuagualePage() {
       dataIndex: 'guaka',
       render: (value) => {
         const text = String(value)
-        // 刮卡记录以武器名开头的（如“死神”“死神+10积分”）就是刮中了武器
+        // 刮卡记录以武器名开头的（如“M4A1-死神”“M4A1-死神+10积分”）就是刮中了武器
         const isWin = weapons.some((w) => text.startsWith(w.name))
         const type = isWin ? 'is-win' : text === '无' ? 'is-none' : 'is-jifen'
         return <span className={`gl-record-tag ${type}`}>{text}</span>

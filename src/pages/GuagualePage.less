@@ -122,17 +122,17 @@
   }
 }
 
-// 武器图片大部分是浅色底的老图，统一放在浅色小方框里
+// 武器图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
 .gl-weapon-media {
   display: block;
-  aspect-ratio: 1 / 1;
-  background: linear-gradient(180deg, #f7f9ff, #dfe6f5);
+  aspect-ratio: 675 / 300;
+  background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
@@ -180,18 +180,19 @@
 }
 
 .gl-scratch-preview {
-  position: relative;
   flex-shrink: 0;
-  width: 150px;
+  width: 220px;
   border-radius: 12px;
   overflow: hidden;
-  background: #eef2fb;
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
   box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.9);
 
   img {
+    display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    aspect-ratio: 675 / 300;
+    object-fit: contain;
     transition: filter 0.2s;
 
     &.is-scratching {
@@ -215,16 +216,14 @@
 }
 
 .gl-scratch-preview-name {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 16px 6px 6px;
+  display: block;
+  padding: 7px 8px 8px;
+  border-top: 1px solid var(--line);
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(180deg, transparent, rgba(4, 8, 18, 0.86));
+  color: var(--orange-2);
+  background: rgba(4, 8, 18, 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -401,7 +400,7 @@
 
 .gl-exchange-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: 12px;
 }
 
@@ -433,16 +432,16 @@
 }
 
 .gl-exchange-media {
-  width: 88px;
-  height: 88px;
+  width: 100%;
+  aspect-ratio: 675 / 300;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(180deg, #f7f9ff, #dfe6f5);
+  background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
@@ -686,7 +685,6 @@
   }
 
   .gl-scratch-preview {
-    width: 132px;
     margin: 0 auto;
   }
 
@@ -698,6 +696,10 @@
 
   .gl-exchange-panel {
     padding: 16px 14px 18px;
+  }
+
+  .gl-exchange-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .gl-exchange-sub {

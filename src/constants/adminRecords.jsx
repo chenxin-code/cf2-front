@@ -67,7 +67,7 @@ function renderFanpai(value) {
 }
 
 /** 刮刮乐武器名（用来判断刮卡结果是不是中了武器） */
-const GUA_WEAPONS = ['死神', '无影', '天龙', '屠龙', '修罗', '王者之心']
+const GUA_WEAPONS = ['M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '王者之心']
 
 /** 刮刮乐刮卡结果：以武器名开头的是中奖（金色）/ “无”（灰色）/ 其余积分（青色） */
 function renderGuaka(value) {
@@ -278,7 +278,7 @@ export const ADMIN_RECORDS = {
         field: 'guakaobj',
         label: '刮的武器',
         type: 'select',
-        options: ['全部', '死神', '无影', '天龙', '屠龙', '修罗', '王者之心'],
+        options: ['全部', 'M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '王者之心'],
       },
       GONGGAO_FILTER,
       { field: 'guakatime1', label: '刮卡开始日期', type: 'date' },
@@ -310,11 +310,11 @@ export const ADMIN_RECORDS = {
         wide: true,
         options: [
           '全部',
-          '使用98积分兑换了死神',
-          '使用98积分兑换了无影',
-          '使用80积分兑换了天龙',
+          '使用98积分兑换了M4A1-死神',
+          '使用98积分兑换了AK47-无影',
+          '使用80积分兑换了AWM-天龙',
           '使用60积分兑换了屠龙',
-          '使用50积分兑换了修罗',
+          '使用50积分兑换了沙鹰-修罗',
         ],
       },
       { field: 'duihuantime1', label: '兑换开始日期', type: 'date' },
