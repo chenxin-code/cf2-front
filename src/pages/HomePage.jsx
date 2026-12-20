@@ -4,12 +4,14 @@
  * 页面上展示和能做的事：
  * 1. 欢迎区 + 站长公告 + 大大的“点赞领 QB”按钮
  *    点赞规则：首赞固定 +100QB，之后每分钟可点一次、随机 +10~100QB
+ *    点完一次按钮会进入 60 秒冷却倒计时（冷却中不能点），刷新页面也会按上次点赞时间继续倒计时，
+ *    防止连点器狂点（后端 UserService.dianzan 也有同样的 60 秒校验兜底）
  * 2. 资产统计条：我的QB / 我的CF点 / 累计获得QB / 已点赞次数 / 全站点赞总数
  * 3. 首页公告（后台“公告设置”里可以改）
  * 4. 我的游戏仓库概览（道具种类、道具总件数），点“查看完整仓库”弹出已拥有的道具明细
  * 5. 活动快捷入口：商城、占卜翻牌、刮刮乐、生财宝箱、聊天室
  */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { App, Button, Tooltip } from 'antd'
@@ -36,6 +38,9 @@ import UserAvatar from '../components/UserAvatar'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './HomePage.less'
+
+// 两次点赞的最小间隔（秒），和后端 UserService.dianzan 里的 60 秒校验保持一致
+const DIANZAN_COOLDOWN = 60
 
 // 活动快捷入口配置：路径、名称、描述、图标（样式颜色用 className 区分）
 const ENTRIES = [
@@ -81,21 +86,31 @@ export default function HomePage() {
   const [home, setHome] = useState(null)
   const [loading, setLoading] = useState(true)
   const [liking, setLiking] = useState(false)
+  // 点赞冷却剩余秒数：> 0 时按钮禁用并显示倒计时，冷却中点击不会发请求
+  const [cooldown, setCooldown] = useState(0)
   const [warehouseOpen, setWarehouseOpen] = useState(false)
   const [recordsOpen, setRecordsOpen] = useState(false)
+
+  // 用 ref 同步记下“请求进行中”：state 要等重新渲染才生效，ref 能挡住同一瞬间的连续点击
+  const likingRef = useRef(false)
 
   const dispatch = useDispatch()
   const { message } = App.useApp()
   // Redux 里的用户信息（点赞后也会同步更新，保证顶部导航的 QB 余额跟着变）
   const reduxUser = useSelector((state) => state.auth.user)
 
-  // 拉取首页数据
-  const loadHome = useCallback(async () => {
+  // 拉取首页数据（silent 为 true 时失败不弹提示，用于后台静默同步）
+  const loadHome = useCallback(async (silent = false) => {
     try {
       const res = await api.getHomeIndex()
       setHome(res.data)
+      // 按服务器记录的上次点赞时间恢复冷却倒计时：刚点过赞就刷新/重进页面，按钮照样要等满 60 秒
+      const last = toNumber(res.data?.user?.lastdianzantime)
+      const now = toNumber(res.data?.serverTime) || Math.floor(Date.now() / 1000)
+      const left = last > 0 ? DIANZAN_COOLDOWN - (now - last) : 0
+      setCooldown(left > 0 ? Math.ceil(left) : 0)
     } catch (error) {
-      message.error(error.message)
+      if (!silent) message.error(error.message)
     } finally {
       setLoading(false)
     }
@@ -106,14 +121,25 @@ export default function HomePage() {
     loadHome()
   }, [loadHome])
 
+  // 冷却倒计时：每秒减 1，减到 0 后定时器自动停掉、按钮恢复可点
+  useEffect(() => {
+    if (cooldown <= 0) return undefined
+    const timer = setTimeout(() => setCooldown(cooldown - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [cooldown])
+
   // 点击“点赞领 QB”
   const handleDianzan = async () => {
+    // 冷却中或上一次请求还没回来，直接忽略（连点器点得再快也只会发一次请求）
+    if (likingRef.current || cooldown > 0) return
+    likingRef.current = true
     setLiking(true)
     try {
       const res = await api.dianzan()
       // res.data = { message: '点赞成功!获得xxqb', qbGained: 本次获得, qb: 最新余额 }
       const { message: tip, qbGained, qb } = res.data
       message.success(tip)
+      setCooldown(DIANZAN_COOLDOWN) // 点赞成功，进入 60 秒冷却
 
       // 更新页面本地数据：QB、累计获得QB、点赞次数、全站点赞总数
       setHome((prev) => {
@@ -135,7 +161,10 @@ export default function HomePage() {
     } catch (error) {
       // 例如“每分钟只能点赞1次!”“对不起 你没有点赞权限...”
       message.error(error.message)
+      // 后端判定还没满 60 秒（比如在别的标签页刚点过）：静默重拉首页数据，按服务器记录恢复倒计时
+      loadHome(true)
     } finally {
+      likingRef.current = false
       setLiking(false)
     }
   }
@@ -155,6 +184,18 @@ export default function HomePage() {
 
   const user = home.user || {}
   const depot = home.depot || {}
+
+  // 点赞按钮文案：请求中 / 冷却倒计时 / 正常可点
+  const cooling = cooldown > 0
+  let likeText = '点赞领 QB'
+  let likeSub = '每分钟可点 1 次'
+  if (liking) {
+    likeText = '点赞中...'
+  } else if (cooling) {
+    likeText = '冷却中'
+    likeSub = `${cooldown} 秒后可再点赞`
+  }
+
   const assetItems = [
     { label: '我的QB', value: toNumber(user.qb), unit: 'QB', tone: 'qb' },
     { label: '我的CF点', value: toNumber(depot.cfdian), unit: 'CF点', tone: 'cfdian' },
@@ -217,16 +258,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Tooltip title="首赞必得 100 QB，之后每分钟可点赞 1 次，随机 +10~100 QB">
+          <Tooltip
+            title={
+              cooling
+                ? `每分钟只能点赞 1 次，${cooldown} 秒后可再点赞`
+                : '首赞必得 100 QB，之后每分钟可点赞 1 次，随机 +10~100 QB'
+            }
+          >
             <button
               type="button"
-              className="like-btn"
+              className={`like-btn ${cooling ? 'is-cooling' : ''}`}
               onClick={handleDianzan}
-              disabled={liking}
+              disabled={liking || cooling}
             >
               <ThunderboltFilled className="like-btn-icon" />
-              <span className="like-btn-text">{liking ? '点赞中...' : '点赞领 QB'}</span>
-              <span className="like-btn-sub">每分钟可点 1 次</span>
+              <span className="like-btn-text">{likeText}</span>
+              <span className="like-btn-sub">{likeSub}</span>
             </button>
           </Tooltip>
         </div>
