@@ -1,9 +1,8 @@
 /*
  * 管理员登录页：进入后台管理系统的入口。
  *
- * 和普通用户登录流程几乎一样，区别是：
- *   - 账号字段叫 managername（管理员账号，老项目的站长是 cx）
- *   - 调用的是 /api/admin/login
+ * 后台只有站长一个人使用，所以不需要账号，只要输入密码即可：
+ *   - 调用的是 /api/admin/login，body 只有 { password }
  *   - 成功后把管理员信息存进 Redux 的 admin（dispatch(setAdmin)），跳到 /admin 控制台
  * 管理员和普通用户的登录态是分开保存的（后端 session 里是两个不同的 key），
  * 同一个浏览器可以同时登录前台用户和后台管理员。
@@ -12,7 +11,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { App, Button, Form, Input } from 'antd'
-import { LockOutlined, UserOutlined } from '@ant-design/icons'
+import { LockOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import { setAdmin } from '../../store/authSlice'
 import AuthLayout from './AuthLayout'
@@ -37,7 +36,7 @@ export default function AdminLoginPage() {
     try {
       const res = await api.adminLogin(values)
       message.success(res.message)
-      dispatch(setAdmin(res.data)) // data = { managerid, managername }
+      dispatch(setAdmin(res.data)) // data = { name: '站长' }
       const from = location.state?.from?.pathname || '/admin'
       navigate(from, { replace: true })
     } catch (error) {
@@ -56,18 +55,6 @@ export default function AdminLoginPage() {
         requiredMark={false}
         onFinish={handleFinish}
       >
-        <Form.Item
-          name="managername"
-          rules={[{ required: true, whitespace: true, message: '请输入管理员账号' }]}
-        >
-          <Input
-            prefix={<UserOutlined />}
-            placeholder="管理员账号"
-            maxLength={40}
-            autoComplete="username"
-          />
-        </Form.Item>
-
         <Form.Item
           name="password"
           rules={[{ required: true, whitespace: true, message: '请输入密码' }]}
@@ -90,7 +77,7 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="auth-links">
-        <span className="auth-tip">管理员账号与普通用户账号相互独立</span>
+        <span className="auth-tip">后台登录与普通用户登录相互独立</span>
         <Link to="/">回到前台首页 &gt;</Link>
       </div>
     </AuthLayout>

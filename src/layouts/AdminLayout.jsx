@@ -159,7 +159,7 @@ export default function AdminLayout() {
           <div className="admin-page-title">{pageTitle}</div>
           <div className="admin-header-right">
             <span className="admin-user">
-              <LoginOutlined /> {admin?.managername || '管理员'}
+              <LoginOutlined /> {admin?.name || '站长'}
             </span>
             <Button type="text" icon={<HomeOutlined />} onClick={() => navigate('/')}>
               前台首页

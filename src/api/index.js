@@ -127,7 +127,7 @@ export const api = {
   redeemCdkey: (data) => post('/cdkey/redeem', data),
 
   // ===================== 后台管理：登录 =====================
-  /** 管理员登录 { managername, password } */
+  /** 管理员登录 { password } */
   adminLogin: (data) => post('/admin/login', data),
   /** 管理员注销 */
   adminLogout: () => post('/admin/logout'),
