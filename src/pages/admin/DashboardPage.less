@@ -120,9 +120,16 @@
 // ---------- 最新中奖面板 ----------
 .dash-recent-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   align-items: start;
+}
+
+// 中屏一行放 4 张太挤，改成 2×2
+@media (max-width: 1365px) {
+  .dash-recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -132,5 +139,9 @@
 
   .dash-cards {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .dash-recent-grid {
+    grid-template-columns: 1fr;
   }
 }

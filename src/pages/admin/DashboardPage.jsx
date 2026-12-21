@@ -2,8 +2,8 @@
  * 后台 - 控制台（数据概览）首页。
  *
  * 数据来自 GET /api/admin/dashboard，分三块展示：
- * 1. 三组统计数字：基础数据（用户/仓库道具/商品）、互动数据（点赞/聊天/购买）、活动数据（占卜/刮刮乐/宝箱）
- * 2. 三张“最新中奖”公告面板（复用前台的 GonggaoPanel 组件，各展示最近 5 条全站公告）
+ * 1. 三组统计数字：基础数据（用户/仓库道具/商品）、互动数据（点赞/聊天/购买）、活动数据（占卜/刮刮乐/宝箱/轮回）
+ * 2. 四张“最新中奖”公告面板（复用前台的 GonggaoPanel 组件，各展示最近 5 条全站公告）
  */
 import { useCallback, useEffect, useState } from 'react'
 import { App } from 'antd'
@@ -17,6 +17,7 @@ import {
   ShoppingCartOutlined,
   SmileOutlined,
   StarOutlined,
+  SyncOutlined,
   TeamOutlined,
   TrophyOutlined,
 } from '@ant-design/icons'
@@ -57,11 +58,12 @@ const STAT_GROUPS = [
       { key: 'zhanbuWinCount', label: '占卜中奖', icon: <TrophyOutlined />, tone: 'gold', unit: '次' },
       { key: 'guagualeGuakaCount', label: '刮刮乐刮卡', icon: <SmileOutlined />, tone: 'green', unit: '次' },
       { key: 'baoxiangKaixiangCount', label: '宝箱开箱', icon: <GiftOutlined />, tone: 'purple', unit: '次' },
+      { key: 'lunhuiChoujiangCount', label: '轮回抽奖', icon: <SyncOutlined />, tone: 'orange', unit: '次' },
     ],
   },
 ]
 
-// 三张“最新中奖”面板的配置：字段名、时间字段、文字格式都和前台中奖公告保持一致
+// 四张“最新中奖”面板的配置：字段名、时间字段、文字格式都和前台中奖公告保持一致
 const RECENT_PANELS = [
   {
     key: 'recentZhanbuGonggao',
@@ -80,6 +82,12 @@ const RECENT_PANELS = [
     title: '最新宝箱中奖',
     timeField: 'kaixiangtime',
     formatText: (item) => `恭喜用户「${item.username}」开出了${item.kaixiang}`,
+  },
+  {
+    key: 'recentLunhuiGonggao',
+    title: '最新轮回中奖',
+    timeField: 'choujiangtime',
+    formatText: (item) => `恭喜用户「${item.username}」抽中了${item.prize}`,
   },
 ]
 
