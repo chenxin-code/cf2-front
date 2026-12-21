@@ -27,6 +27,7 @@ import ShopPage from './pages/ShopPage'
 import ZhanbuPage from './pages/ZhanbuPage'
 import GuagualePage from './pages/GuagualePage'
 import BaoxiangPage from './pages/BaoxiangPage'
+import LunhuiPage from './pages/LunhuiPage'
 import CdkeyPage from './pages/CdkeyPage'
 
 // 后台管理页面
@@ -36,6 +37,7 @@ import DepotsPage from './pages/admin/DepotsPage'
 import ZhanbuUsersPage from './pages/admin/ZhanbuUsersPage'
 import GuagualeUsersPage from './pages/admin/GuagualeUsersPage'
 import BaoxiangUsersPage from './pages/admin/BaoxiangUsersPage'
+import LunhuiUsersPage from './pages/admin/LunhuiUsersPage'
 import GoodsPage from './pages/admin/GoodsPage'
 import AdminCdkeyPage from './pages/admin/CdkeyPage'
 import RecordsPage from './pages/admin/RecordsPage'
@@ -63,6 +65,7 @@ export default function App() {
         <Route path="/zhanbu" element={<ZhanbuPage />} />
         <Route path="/guaguale" element={<GuagualePage />} />
         <Route path="/shengcaibaoxiang" element={<BaoxiangPage />} />
+        <Route path="/lunhui" element={<LunhuiPage />} />
         <Route path="/cdkey" element={<CdkeyPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/account/password" element={<PasswordPage />} />
@@ -83,6 +86,7 @@ export default function App() {
         <Route path="/admin/zhanbu" element={<ZhanbuUsersPage />} />
         <Route path="/admin/guaguale" element={<GuagualeUsersPage />} />
         <Route path="/admin/baoxiang" element={<BaoxiangUsersPage />} />
+        <Route path="/admin/lunhui" element={<LunhuiUsersPage />} />
         <Route path="/admin/goods" element={<GoodsPage />} />
         <Route path="/admin/cdkey" element={<AdminCdkeyPage />} />
 
@@ -99,6 +103,8 @@ export default function App() {
         <Route path="/admin/guaguale/duihuan" element={<RecordsPage key="guagualeDuihuan" type="guagualeDuihuan" />} />
         <Route path="/admin/baoxiang/goumai" element={<RecordsPage key="baoxiangGoumai" type="baoxiangGoumai" />} />
         <Route path="/admin/baoxiang/kaixiang" element={<RecordsPage key="baoxiangKaixiang" type="baoxiangKaixiang" />} />
+        <Route path="/admin/lunhui/goumai" element={<RecordsPage key="lunhuiGoumai" type="lunhuiGoumai" />} />
+        <Route path="/admin/lunhui/choujiang" element={<RecordsPage key="lunhuiChoujiang" type="lunhuiChoujiang" />} />
         <Route path="/admin/dianzan" element={<RecordsPage key="dianzan" type="dianzan" />} />
         <Route path="/admin/cdkey/records" element={<RecordsPage key="cdkeyGenerate" type="cdkeyGenerate" />} />
         <Route path="/admin/cdkey/redeem" element={<RecordsPage key="cdkeyRedeem" type="cdkeyRedeem" />} />

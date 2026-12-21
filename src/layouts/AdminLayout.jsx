@@ -28,6 +28,7 @@ import {
   ShopOutlined,
   SmileOutlined,
   StarOutlined,
+  SyncOutlined,
   TeamOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons'
@@ -49,6 +50,7 @@ const MENU_ITEMS = [
       { key: '/admin/zhanbu', icon: <PieChartOutlined />, label: '占卜信息' },
       { key: '/admin/guaguale', icon: <SmileOutlined />, label: '刮刮乐信息' },
       { key: '/admin/baoxiang', icon: <GiftOutlined />, label: '生财宝箱信息' },
+      { key: '/admin/lunhui', icon: <SyncOutlined />, label: '轮回抽奖信息' },
     ],
   },
   {
@@ -82,6 +84,8 @@ const MENU_ITEMS = [
       { key: '/admin/guaguale/duihuan', label: '刮刮乐兑换记录' },
       { key: '/admin/baoxiang/goumai', label: '生财宝箱购买记录' },
       { key: '/admin/baoxiang/kaixiang', label: '生财宝箱开箱记录' },
+      { key: '/admin/lunhui/goumai', label: '轮回抽奖购买记录' },
+      { key: '/admin/lunhui/choujiang', label: '轮回抽奖中奖记录' },
     ],
   },
   {

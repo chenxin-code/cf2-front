@@ -109,6 +109,22 @@ export const api = {
   /** 宝箱中奖公告 */
   getBaoxiangGonggao: () => get('/baoxiang/gonggao'),
 
+  // ===================== 轮回抽奖 =====================
+  /** 轮回抽奖页面初始化数据（奖池、钥匙、消耗表、公告） */
+  getLunhui: () => get('/lunhui'),
+  /** 购买钥匙 { qb: 10 | 100 } */
+  buyLunhui: (qb) => post('/lunhui/buy', { qb }),
+  /** 自选格选武器 { slot: 1 | 2, pickId: 武器ID } */
+  pickLunhui: (slot, pickId) => post('/lunhui/pick', { slot, pickId }),
+  /** 抽奖（消耗钥匙，奖品由后端直接存入游戏仓库） */
+  drawLunhui: () => post('/lunhui/draw'),
+  /** 12 格全部抽完后开启新一轮 */
+  resetLunhui: () => post('/lunhui/reset'),
+  /** 我的购买钥匙记录 */
+  getLunhuiGoumai: (page = 1) => get('/lunhui/records/goumai', { page }),
+  /** 我的轮回中奖记录 */
+  getLunhuiChoujiang: (page = 1) => get('/lunhui/records/choujiang', { page }),
+
   // ===================== CDKEY 兑换 =====================
   /** 凭 CDKEY 兑换 QB { cdkey, yzm }（需要登录 + 图形验证码） */
   redeemCdkey: (data) => post('/cdkey/redeem', data),
@@ -138,6 +154,8 @@ export const api = {
   adminGuaguale: (params) => get('/admin/guaguale', params),
   /** 生财宝箱用户数据（筛选：username、userid、is_zhongjiang、page） */
   adminBaoxiang: (params) => get('/admin/baoxiang', params),
+  /** 轮回抽奖用户数据（筛选：username、userid、status=进行中|已抽完、page） */
+  adminLunhui: (params) => get('/admin/lunhui', params),
 
   // ===================== 后台管理：商品 =====================
   /** 商品列表（params 可带筛选：keyword 按商品名称模糊搜索） */
@@ -161,10 +179,10 @@ export const api = {
 
   // ===================== 后台管理：各类记录 =====================
   /**
-   * 各类流水记录的分页查询（共 11 种）。
+   * 各类流水记录的分页查询（共 13 种）。
    * @param {string} type   记录类型：goodsBuy / zhanbuGoumai / zhanbuFanpai / guagualeChongzhi /
-   *                        guagualeGuaka / guagualeDuihuan / baoxiangGoumai / baoxiangKaixiang / dianzan /
-   *                        cdkeyGenerate / cdkeyRedeem
+   *                        guagualeGuaka / guagualeDuihuan / baoxiangGoumai / baoxiangKaixiang /
+   *                        lunhuiGoumai / lunhuiChoujiang / dianzan / cdkeyGenerate / cdkeyRedeem
    * @param {object} params 筛选条件 + page，例如 { username: '张', page: 1 }
    */
   adminRecords: (type, params) => get(`/admin/records/${type}`, params),

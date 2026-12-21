@@ -1,7 +1,7 @@
 /*
- * 后台 11 种“流水记录”页面的配置表。
+ * 后台 13 种“流水记录”页面的配置表。
  *
- * 这些页面（商城购买、占卜购买/翻牌、刮刮乐充值/刮卡/兑换、宝箱购买/开箱、点赞、CDKEY生成/兑换）
+ * 这些页面（商城购买、占卜购买/翻牌、刮刮乐充值/刮卡/兑换、宝箱购买/开箱、轮回抽奖购买/中奖、点赞、CDKEY生成/兑换）
  * 长相几乎一模一样：顶部一排筛选条件 + 一张分页表格。
  * 所以只写一个通用页面组件 RecordsPage，差异部分（筛选项、表格列、文字颜色）全部写在这张配置表里。
  *
@@ -117,6 +117,22 @@ function renderCdkeyStatus(value) {
   )
 }
 
+/** 轮回抽奖奖品：带“×”的是点券类道具（青色），其余是武器（金色） */
+function renderLunhuiPrize(value) {
+  const text = String(value)
+  return <span className={`admin-pill ${text.includes('×') ? 'is-cf' : 'is-gold'}`}>{text}</span>
+}
+
+/** 钥匙数量：金色数字 + 灰色“把”单位 */
+function renderYaoshi(value) {
+  return (
+    <span className="num admin-num-gold">
+      {value ?? 0}
+      <span className="admin-unit">把</span>
+    </span>
+  )
+}
+
 // ---------- 几个反复出现的筛选项 ----------
 
 const ID_FILTER = { field: 'id', label: '记录ID', placeholder: '精确匹配' }
@@ -125,7 +141,7 @@ const USERID_FILTER = { field: 'userid', label: '用户ID', placeholder: '精确
 const GONGGAO_FILTER = { field: 'is_gonggao', label: '是否公告', type: 'select', options: ['全部', '公告', '不公告'] }
 const CDKEY_QB_OPTIONS = ['全部', '100QB', '200QB', '300QB', '400QB', '500QB', '600QB', '700QB', '800QB', '900QB', '1000QB']
 
-// ---------- 9 种记录的配置 ----------
+// ---------- 13 种记录的配置 ----------
 
 export const ADMIN_RECORDS = {
   // 1. 商城购买记录（表 cf2_goods_buy）
@@ -465,6 +481,49 @@ export const ADMIN_RECORDS = {
       { title: '用户ID', dataIndex: 'userid', render: renderUserid },
       { title: '用户名', dataIndex: 'username', render: renderUsername },
       { title: '兑换时间', dataIndex: 'redeemtime', render: renderTime },
+    ],
+  },
+
+  // 12. 轮回抽奖购买记录（表 cf2_lunhui_goumai）
+  lunhuiGoumai: {
+    title: '轮回抽奖购买记录',
+    subtitle: '用户花费 QB 购买轮回钥匙的流水',
+    filters: [
+      ID_FILTER,
+      USERNAME_FILTER,
+      USERID_FILTER,
+      { field: 'goumai', label: '购买内容', placeholder: '模糊搜索' },
+      { field: 'goumaitime1', label: '购买开始日期', type: 'date' },
+      { field: 'goumaitime2', label: '购买结束日期', type: 'date' },
+    ],
+    columns: [
+      { title: 'ID', dataIndex: 'id', render: renderId },
+      { title: '用户ID', dataIndex: 'userid', render: renderUserid },
+      { title: '用户名', dataIndex: 'username', render: renderUsername },
+      { title: '购买内容', dataIndex: 'goumai' },
+      { title: '购买时间', dataIndex: 'goumaitime', render: renderTime },
+    ],
+  },
+
+  // 13. 轮回抽奖中奖记录（表 cf2_lunhui_choujiang）
+  lunhuiChoujiang: {
+    title: '轮回抽奖中奖记录',
+    subtitle: '用户每次抽奖抽中的奖品和消耗的钥匙数量（奖品自动存入游戏仓库）',
+    filters: [
+      ID_FILTER,
+      USERNAME_FILTER,
+      USERID_FILTER,
+      { field: 'prize', label: '抽中奖品', placeholder: '模糊搜索' },
+      { field: 'choujiangtime1', label: '抽奖开始日期', type: 'date' },
+      { field: 'choujiangtime2', label: '抽奖结束日期', type: 'date' },
+    ],
+    columns: [
+      { title: 'ID', dataIndex: 'id', render: renderId },
+      { title: '用户ID', dataIndex: 'userid', render: renderUserid },
+      { title: '用户名', dataIndex: 'username', render: renderUsername },
+      { title: '抽中奖品', dataIndex: 'prize', render: renderLunhuiPrize },
+      { title: '消耗钥匙', dataIndex: 'cost', render: renderYaoshi },
+      { title: '抽奖时间', dataIndex: 'choujiangtime', render: renderTime },
     ],
   },
 }

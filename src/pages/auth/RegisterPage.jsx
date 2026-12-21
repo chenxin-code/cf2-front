@@ -169,7 +169,7 @@ export default function RegisterPage() {
       </div>
 
       <div className="auth-links">
-        <span className="auth-tip">注册即送初始仓库、占卜、刮刮乐、宝箱数据</span>
+        <span className="auth-tip">注册即送初始仓库、占卜、刮刮乐、宝箱、轮回抽奖数据</span>
         <Link to="/admin/login">管理员入口 &gt;</Link>
       </div>
     </AuthLayout>

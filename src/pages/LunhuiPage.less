@@ -1,0 +1,808 @@
+@import '../styles/mixins.less';
+
+.lh-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lh-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+// ---------- 主舞台：4×4 奖池棋盘 ----------
+.lh-stage {
+  .cf-panel();
+  padding: 20px 22px 24px;
+  min-width: 0;
+}
+
+.lh-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.lh-step-no {
+  flex-shrink: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffd08a, #ff7a1a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lh-step-text {
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-1);
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-3);
+
+    b {
+      color: var(--orange-2);
+      font-size: 14px;
+      margin: 0 2px;
+    }
+  }
+}
+
+.lh-board-scroll {
+  margin-top: 16px;
+}
+
+.lh-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+// 单个奖品格：上面图片 + 名字 + 底部概率/自选按钮
+.lh-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 148px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(20, 31, 56, 0.92), rgba(11, 18, 35, 0.94));
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s, filter 0.2s;
+
+  // 自选格：王者武器金色、传说武器紫色
+  &.is-royal {
+    border-color: rgba(255, 197, 61, 0.42);
+    background: linear-gradient(180deg, rgba(56, 43, 18, 0.62), rgba(11, 18, 35, 0.94));
+    box-shadow: 0 0 24px -14px rgba(255, 197, 61, 0.85);
+
+    .lh-cell-name {
+      color: var(--gold);
+    }
+
+    .lh-cell-pic.is-empty {
+      color: var(--gold);
+      background: rgba(255, 197, 61, 0.08);
+      border-color: rgba(255, 197, 61, 0.34);
+    }
+  }
+
+  &.is-legend {
+    border-color: rgba(167, 139, 250, 0.44);
+    background: linear-gradient(180deg, rgba(42, 31, 78, 0.62), rgba(11, 18, 35, 0.94));
+    box-shadow: 0 0 24px -14px rgba(167, 139, 250, 0.85);
+
+    .lh-cell-name {
+      color: #c4b0ff;
+    }
+
+    .lh-cell-pic.is-empty {
+      color: var(--purple);
+      background: rgba(167, 139, 250, 0.1);
+      border-color: rgba(167, 139, 250, 0.38);
+    }
+  }
+
+  // 跑马灯当前亮起的格子
+  &.is-active {
+    transform: translateY(-2px);
+    border-color: var(--orange-2);
+    box-shadow: 0 0 0 1px rgba(255, 179, 71, 0.55), 0 0 28px -6px rgba(255, 122, 26, 0.8);
+    background: linear-gradient(180deg, rgba(74, 42, 18, 0.85), rgba(20, 20, 34, 0.95));
+
+    .lh-cell-name {
+      color: #fff;
+    }
+
+    .lh-cell-stamp {
+      color: var(--text-2);
+    }
+  }
+
+  // 本次抽中的格子
+  &.is-win {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(255, 197, 61, 0.7), 0 0 36px -4px rgba(255, 197, 61, 0.85);
+    background: linear-gradient(180deg, rgba(86, 60, 16, 0.9), rgba(24, 20, 30, 0.95));
+    animation: lh-win-pop 0.5s ease;
+
+    .lh-cell-name {
+      color: #fff;
+    }
+
+    .lh-cell-stamp {
+      color: #1a1206;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffe08a, #ffc53d);
+      border-color: transparent;
+    }
+  }
+
+  // 已经出池（已抽中）的格子压暗
+  &.is-drawn {
+    opacity: 0.48;
+    filter: saturate(0.5);
+
+    .lh-cell-pic {
+      filter: grayscale(0.5) brightness(0.85);
+    }
+  }
+}
+
+.lh-cell-inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 8px 8px;
+  border-radius: inherit;
+  overflow: hidden;
+  text-align: center;
+}
+
+.lh-cell-pic {
+  width: 100%;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+
+  &.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: var(--text-3);
+    background: rgba(124, 158, 255, 0.05);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    font-style: normal;
+  }
+}
+
+.lh-cell-name {
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lh-cell-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 24px;
+  margin-top: auto;
+}
+
+.lh-cell-odds {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.lh-cell-stamp {
+  .cf-pill();
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  background: rgba(124, 158, 255, 0.08);
+  border: 1px dashed var(--line-strong);
+}
+
+.lh-picker {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  color: var(--orange-2);
+  background: rgba(255, 122, 26, 0.12);
+  border: 1px solid rgba(255, 122, 26, 0.36);
+  transition: background 0.18s, border-color 0.18s;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 122, 26, 0.24);
+    border-color: var(--orange-2);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// 中奖瞬间的爆闪外圈
+.lh-burst {
+  position: absolute;
+  inset: -4px;
+  z-index: 2;
+  border-radius: 16px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 28px rgba(255, 197, 61, 0.7);
+  pointer-events: none;
+  animation: lh-burst 0.65s ease-out forwards;
+}
+
+@keyframes lh-burst {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes lh-win-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// ---------- 棋盘中央：抽奖核心区（占内部 2×2 格） ----------
+.lh-core {
+  position: relative;
+  grid-row: 2 / 4;
+  grid-column: 2 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 122, 26, 0.2), transparent 64%),
+    linear-gradient(180deg, rgba(15, 24, 46, 0.9), rgba(8, 14, 28, 0.94));
+  border: 1px solid var(--line);
+
+  // 一圈淡淡的虚线环，增加“轮盘”的氛围
+  &::before {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 122, 26, 0.28);
+    pointer-events: none;
+  }
+}
+
+.lh-core-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.lh-core-cost {
+  font-size: 13px;
+  color: var(--text-2);
+
+  b {
+    margin: 0 2px;
+    font-size: 19px;
+    line-height: 1;
+    color: var(--orange-2);
+  }
+}
+
+.lh-draw-btn {
+  .cf-orange-gradient();
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  height: 58px;
+  padding: 0 34px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(120, 30, 0, 0.4);
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.16), 0 18px 34px -14px rgba(255, 106, 26, 0.9);
+  transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 5px rgba(255, 122, 26, 0.2), 0 22px 38px -14px rgba(255, 106, 26, 0.95);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.55) brightness(0.78);
+    box-shadow: none;
+  }
+
+  // 12 格全部抽完后的“开启新一轮”按钮：换成青色，和抽奖区分开
+  &.is-reset {
+    color: #04202e;
+    text-shadow: none;
+    background: linear-gradient(135deg, #7fe6ff 0%, #2aa8e0 55%, #1b7fc4 100%);
+    box-shadow: 0 0 0 4px rgba(58, 214, 255, 0.14), 0 18px 34px -14px rgba(58, 214, 255, 0.8);
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 0 0 5px rgba(58, 214, 255, 0.18), 0 22px 38px -14px rgba(58, 214, 255, 0.9);
+    }
+  }
+}
+
+.lh-core-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lh-core-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-3);
+  background: rgba(8, 14, 28, 0.62);
+  border: 1px solid var(--line);
+
+  em {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  &.is-spent .lh-core-stat-num {
+    color: var(--cyan);
+  }
+}
+
+.lh-core-stat-num {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+// ---------- 右侧栏 ----------
+.lh-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lh-buy-panel {
+  .cf-panel();
+  padding: 14px 16px 14px;
+}
+
+.lh-info-panel {
+  .cf-panel();
+  padding: 14px 16px 16px;
+}
+
+.lh-side-title {
+  .cf-section-title();
+  font-size: 15px;
+}
+
+.lh-buy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.lh-buy-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 14, 28, 0.55);
+  border: 1px solid var(--line);
+
+  &.is-hot {
+    border-color: rgba(255, 197, 61, 0.38);
+    background: linear-gradient(135deg, rgba(255, 197, 61, 0.1), rgba(8, 14, 28, 0.6));
+  }
+
+  .ant-btn {
+    flex-shrink: 0;
+  }
+}
+
+.lh-buy-hot {
+  position: absolute;
+  top: -9px;
+  right: 12px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #1a1206;
+  background: linear-gradient(135deg, #ffe08a, #ffc53d);
+  box-shadow: 0 4px 10px -4px rgba(255, 197, 61, 0.8);
+}
+
+.lh-buy-info {
+  min-width: 0;
+}
+
+.lh-buy-main {
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+
+  b {
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--text-1);
+    margin-right: 2px;
+  }
+}
+
+.lh-buy-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.lh-buy-price {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--orange-2);
+
+  .qb-icon {
+    font-size: 14px;
+  }
+
+  b {
+    font-size: 14px;
+  }
+}
+
+.lh-buy-tip {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-3);
+
+  b {
+    margin: 0 2px;
+    font-size: 13px;
+    color: var(--orange-2);
+  }
+
+  .lh-buy-tip-split {
+    display: block;
+  }
+}
+
+.lh-progress {
+  margin-top: 14px;
+}
+
+.lh-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+
+  b {
+    margin: 0 2px;
+    font-size: 14px;
+    color: var(--orange-2);
+  }
+}
+
+.lh-progress-bar {
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(8, 14, 28, 0.7);
+  border: 1px solid var(--line);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--orange-2), var(--orange));
+    transition: width 0.35s ease;
+  }
+}
+
+.lh-info-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+// ---------- 记录弹窗里的奖品标签 ----------
+.lh-record-tag {
+  .cf-pill();
+  font-weight: 700;
+
+  &.is-weapon {
+    color: var(--gold);
+    background: rgba(255, 197, 61, 0.12);
+    border: 1px solid rgba(255, 197, 61, 0.34);
+  }
+
+  &.is-item {
+    color: var(--cyan);
+    background: rgba(58, 214, 255, 0.12);
+    border: 1px solid rgba(58, 214, 255, 0.32);
+  }
+}
+
+.lh-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+// ---------- 弹窗：消耗表 / 概率表 / 自选武器（rootClassName="lh-modal"） ----------
+.lh-modal {
+  .ant-modal-body {
+    padding-top: 4px;
+  }
+
+  .lh-info-note {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .lh-info-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    color: var(--text-2);
+
+    th {
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text-3);
+      background: rgba(8, 14, 28, 0.55);
+      border-bottom: 1px solid var(--line);
+
+      &:first-child {
+        border-radius: 8px 0 0 8px;
+      }
+
+      &:last-child {
+        border-radius: 0 8px 8px 0;
+      }
+
+      &.is-num {
+        text-align: right;
+      }
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(124, 158, 255, 0.08);
+
+      &:nth-child(n + 2) {
+        text-align: right;
+        white-space: nowrap;
+      }
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.is-current td {
+      font-weight: 700;
+      color: var(--orange-2);
+      background: rgba(255, 122, 26, 0.08);
+    }
+
+    tr.is-drawn td {
+      color: var(--text-3);
+    }
+  }
+
+  .lh-pick-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lh-pick-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-1);
+    background: rgba(8, 14, 28, 0.6);
+    border: 1px solid var(--line);
+    transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s, background 0.18s;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--orange-2);
+      box-shadow: 0 12px 26px -18px rgba(255, 122, 26, 0.75);
+    }
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    &.is-current {
+      border-color: var(--orange-2);
+      background: rgba(255, 122, 26, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(255, 179, 71, 0.4);
+    }
+  }
+
+  .lh-pick-pic {
+    display: block;
+    width: 100%;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+
+    &.is-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: var(--text-3);
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+    }
+  }
+
+  .lh-pick-name {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .lh-pick-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    color: #1a1006;
+    background: linear-gradient(135deg, #ffe08a, #ffc53d);
+  }
+}
+
+// ---------- 响应式 ----------
+@media (max-width: 960px) {
+  .lh-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lh-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .lh-side {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .lh-stage {
+    padding: 16px 14px 20px;
+  }
+
+  // 小屏格子太窄放不下武器图：棋盘横向滚动，格子保持可读宽度
+  .lh-board-scroll {
+    margin: 16px -6px 0;
+    padding: 6px 6px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lh-board {
+    min-width: 560px;
+  }
+
+  .lh-core {
+    padding: 12px;
+  }
+
+  .lh-draw-btn {
+    min-width: 160px;
+    height: 50px;
+    padding: 0 22px;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+}

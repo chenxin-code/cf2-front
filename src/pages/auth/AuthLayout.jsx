@@ -27,7 +27,7 @@ export default function AuthLayout({ badge, title, subtitle, children }) {
             焕新火线补给站
           </h2>
           <p className="auth-brand-desc">
-            老项目功能一个不少，界面彻底焕新：商城、占卜翻牌、刮刮乐、生财宝箱、聊天室一网打尽。
+            老项目功能一个不少，界面彻底焕新：商城、占卜翻牌、刮刮乐、生财宝箱、轮回抽奖、聊天室一网打尽。
           </p>
           <ul className="auth-features">
             <li>
@@ -42,7 +42,7 @@ export default function AuthLayout({ badge, title, subtitle, children }) {
             </li>
             <li>
               <TrophyOutlined />
-              <span>占卜翻牌 · 刮刮乐 · 生财宝箱</span>
+              <span>占卜翻牌 · 刮刮乐 · 生财宝箱 · 轮回抽奖</span>
             </li>
             <li>
               <CommentOutlined />

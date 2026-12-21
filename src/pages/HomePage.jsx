@@ -9,7 +9,7 @@
  * 2. 资产统计条：我的QB / 我的CF点 / 累计获得QB / 已点赞次数 / 全站点赞总数
  * 3. 首页公告（后台“公告设置”里可以改）
  * 4. 我的游戏仓库概览（道具种类、道具总件数），点“查看完整仓库”弹出已拥有的道具明细
- * 5. 活动快捷入口：商城、占卜翻牌、刮刮乐、生财宝箱、聊天室
+ * 5. 活动快捷入口：商城、占卜翻牌、刮刮乐、生财宝箱、轮回抽奖、聊天室
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -24,6 +24,7 @@ import {
   RightOutlined,
   ShopOutlined,
   SmileOutlined,
+  SyncOutlined,
   UserOutlined,
 } from '@ant-design/icons'
 import { api } from '../api'
@@ -72,6 +73,13 @@ const ENTRIES = [
     desc: '开箱抽 CF点，最高 88800 CF点 超级大奖',
     icon: <GiftOutlined />,
     tone: 'gold',
+  },
+  {
+    to: '/lunhui',
+    name: '轮回抽奖',
+    desc: '12 格奖池抽中即出池，钥匙消耗逐抽递增',
+    icon: <SyncOutlined />,
+    tone: 'red',
   },
   {
     to: '/chat',
