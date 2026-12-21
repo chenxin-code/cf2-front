@@ -2,7 +2,7 @@
  * 后台 - 控制台（数据概览）首页。
  *
  * 数据来自 GET /api/admin/dashboard，分三块展示：
- * 1. 三组统计数字：基础数据（用户/仓库道具/商品）、互动数据（点赞/聊天/购买）、活动数据（占卜/刮刮乐/宝箱/轮回）
+ * 1. 三组统计数字：基础数据（用户/仓库武器/商品）、互动数据（点赞/聊天/购买）、活动数据（占卜/刮刮乐/宝箱/轮回）
  * 2. 四张“最新中奖”公告面板（复用前台的 GonggaoPanel 组件，各展示最近 5 条全站公告）
  */
 import { useCallback, useEffect, useState } from 'react'
@@ -36,7 +36,7 @@ const STAT_GROUPS = [
     title: '基础数据',
     items: [
       { key: 'userCount', label: '注册用户', icon: <TeamOutlined />, tone: 'cyan', unit: '人' },
-      { key: 'depotCount', label: '仓库道具', icon: <DatabaseOutlined />, tone: 'blue', unit: '件' },
+      { key: 'depotCount', label: '仓库武器', icon: <DatabaseOutlined />, tone: 'blue', unit: '件' },
       { key: 'goodsCount', label: '商品种类', icon: <ShopOutlined />, tone: 'orange', unit: '种' },
       { key: 'goodsStock', label: '商品库存', icon: <AppstoreOutlined />, tone: 'gold', unit: '件' },
     ],

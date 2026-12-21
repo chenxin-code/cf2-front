@@ -24,12 +24,6 @@
       border-radius: 2px;
       background: linear-gradient(180deg, var(--orange-2), var(--orange));
     }
-
-    .warehouse-section-count {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-3);
-    }
   }
 
   .warehouse-empty {
@@ -41,14 +35,14 @@
     border-radius: var(--radius-md);
   }
 
-  // 一行 3 个道具格子
+  // 一行 3 个武器格子
   .warehouse-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
 
-  // 每件道具一张卡片：深色底 + 武器横图 + 底部名称
+  // 每件武器一张卡片：深色底 + 武器横图 + 底部名称
   .warehouse-card {
     display: flex;
     flex-direction: column;
@@ -64,7 +58,7 @@
     }
   }
 
-  // 道具图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
+  // 武器图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
   .warehouse-media {
     display: flex;
     align-items: center;
@@ -82,7 +76,7 @@
     }
   }
 
-  // 没有图片的道具（比如后台直接改库塞进去的）用文字占位
+  // 没有图片的武器（比如后台直接改库塞进去的）用文字占位
   .warehouse-noimg {
     padding: 0 8px;
     font-size: 13px;

@@ -34,7 +34,7 @@ import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './LunhuiPage.less'
 
-// 中奖记录里的奖品标签：带“×”的都是点券类道具（属性变更券×5），其余是武器
+// 中奖记录里的奖品标签：带“×”的都是点券类奖品（属性变更券×5），其余是武器
 function prizeTone(value) {
   return String(value).includes('×') ? 'is-item' : 'is-weapon'
 }

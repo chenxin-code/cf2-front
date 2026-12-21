@@ -2,9 +2,9 @@
  * 后台 - 仓库信息页。
  *
  * 功能：
- * 1. 按 用户名（模糊）、用户ID（精确）、道具名称（模糊，筛选拥有该道具的用户）筛选，分页每页 10 条
- * 2. 列表展示每个用户的道具种类数、道具总件数
- * 3. 点“查看游戏仓库”弹窗，展示该用户拥有的道具明细
+ * 1. 按 用户名（模糊）、用户ID（精确）、武器名称（模糊，筛选拥有该武器的用户）筛选，分页每页 10 条
+ * 2. 列表展示每个用户的武器总件数
+ * 3. 点“查看游戏仓库”弹窗，展示该用户拥有的武器明细
  *    （弹窗是共用的 WarehouseModal 组件，和前台“我的游戏仓库”是同一个）
  */
 import { useCallback, useEffect, useState } from 'react'
@@ -75,17 +75,7 @@ export default function DepotsPage() {
     { title: '用户ID', dataIndex: 'userid', render: (v) => <span className="admin-num num">{v}</span> },
     { title: '用户名', dataIndex: 'username', render: (v) => <span className="admin-username">{v}</span> },
     {
-      title: '道具种类',
-      dataIndex: 'kinds',
-      render: (v) => (
-        <span className="num admin-num-gold">
-          {v ?? 0}
-          <span className="admin-unit">种</span>
-        </span>
-      ),
-    },
-    {
-      title: '道具总数',
+      title: '武器总数',
       dataIndex: 'total',
       render: (v) => (
         <span className="num admin-num-purple">
@@ -130,7 +120,7 @@ export default function DepotsPage() {
             onChange={(event) => setFilterValue('userid', event.target.value)}
           />
         </FilterItem>
-        <FilterItem label="道具名称">
+        <FilterItem label="武器名称">
           <Input
             value={filters.item}
             placeholder="模糊搜索"
@@ -144,7 +134,7 @@ export default function DepotsPage() {
         <div className="admin-table-head">
           <div>
             <h2 className="admin-table-heading">仓库信息</h2>
-            <p className="admin-table-desc">所有玩家的仓库汇总 · 点击右侧按钮可以查看完整的道具明细</p>
+            <p className="admin-table-desc">所有玩家的仓库汇总 · 点击右侧按钮可以查看完整的武器明细</p>
           </div>
         </div>
 

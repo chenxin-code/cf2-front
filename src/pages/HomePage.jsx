@@ -8,7 +8,7 @@
  *    防止连点器狂点（后端 UserService.dianzan 也有同样的 60 秒校验兜底）
  * 2. 资产统计条：我的QB / 我的CF点 / 累计获得QB / 已点赞次数 / 全站点赞总数
  * 3. 首页公告（后台“公告设置”里可以改）
- * 4. 我的游戏仓库概览（道具种类、道具总件数），点“查看完整仓库”弹出已拥有的道具明细
+ * 4. 我的游戏仓库概览（武器总件数），点“查看完整仓库”弹出已拥有的武器明细
  * 5. 活动快捷入口：商城、占卜翻牌、刮刮乐、生财宝箱、轮回抽奖、聊天室
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -328,12 +328,8 @@ export default function HomePage() {
         </div>
 
         <div className="home-depot-stats">
-          <div className="home-depot-stat tone-blue">
-            <span className="home-depot-label">道具种类</span>
-            <span className="home-depot-value num">{toNumber(depot.kinds)}</span>
-          </div>
           <div className="home-depot-stat tone-gold">
-            <span className="home-depot-label">道具总数</span>
+            <span className="home-depot-label">武器总数</span>
             <span className="home-depot-value num">{toNumber(depot.total)}</span>
           </div>
         </div>

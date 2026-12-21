@@ -117,7 +117,7 @@ function renderCdkeyStatus(value) {
   )
 }
 
-/** 轮回抽奖奖品：带“×”的是点券类道具（青色），其余是武器（金色） */
+/** 轮回抽奖奖品：带“×”的是点券类奖品（青色），其余是武器（金色） */
 function renderLunhuiPrize(value) {
   const text = String(value)
   return <span className={`admin-pill ${text.includes('×') ? 'is-cf' : 'is-gold'}`}>{text}</span>
