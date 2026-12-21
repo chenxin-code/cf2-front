@@ -3,7 +3,7 @@
  *
  * 功能：
  * 1. 按 用户名（模糊）、用户ID（精确）、道具名称（模糊，筛选拥有该道具的用户）筛选，分页每页 10 条
- * 2. 列表展示每个用户的 CF点、道具种类数、道具总件数
+ * 2. 列表展示每个用户的道具种类数、道具总件数
  * 3. 点“查看游戏仓库”弹窗，展示该用户拥有的道具明细
  *    （弹窗是共用的 WarehouseModal 组件，和前台“我的游戏仓库”是同一个）
  */
@@ -74,16 +74,6 @@ export default function DepotsPage() {
   const columns = [
     { title: '用户ID', dataIndex: 'userid', render: (v) => <span className="admin-num num">{v}</span> },
     { title: '用户名', dataIndex: 'username', render: (v) => <span className="admin-username">{v}</span> },
-    {
-      title: 'CF点',
-      dataIndex: 'cfdian',
-      render: (v) => (
-        <span className="num admin-num-cyan">
-          {v ?? 0}
-          <span className="admin-unit">CF点</span>
-        </span>
-      ),
-    },
     {
       title: '道具种类',
       dataIndex: 'kinds',
