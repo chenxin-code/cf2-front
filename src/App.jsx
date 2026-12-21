@@ -3,13 +3,14 @@
  *
  * 三类路由：
  * 1. 公开页面：/login 登录、/register 注册、/admin/login 管理员登录
+ *    （已登录的用户 / 管理员再打开它们，会被守卫直接跳回首页 / 后台）
  * 2. 前台用户页面（需要普通用户登录）：外层包 <RequireUser> + <UserLayout>
  *    这里写的是“无路径的布局路由”：它本身不占地址，只负责包一层外壳，
  *    真正的页面地址写在里面的子路由 path 上，子页面会渲染到 <UserLayout> 的 <Outlet /> 里。
  * 3. 后台管理页面（需要管理员登录）：外层包 <RequireAdmin> + <AdminLayout>
  */
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { RequireAdmin, RequireUser } from './layouts/RequireAuth'
+import { RequireAdmin, RequireAdminGuest, RequireGuest, RequireUser } from './layouts/RequireAuth'
 import UserLayout from './layouts/UserLayout'
 import AdminLayout from './layouts/AdminLayout'
 
@@ -47,10 +48,10 @@ import NoticesPage from './pages/admin/NoticesPage'
 export default function App() {
   return (
     <Routes>
-      {/* ---------- 公开页面 ---------- */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/admin/login" element={<AdminLoginPage />} />
+      {/* ---------- 公开页面（已登录的话会被守卫直接跳走，不用再登录） ---------- */}
+      <Route path="/login" element={<RequireGuest><LoginPage /></RequireGuest>} />
+      <Route path="/register" element={<RequireGuest><RegisterPage /></RequireGuest>} />
+      <Route path="/admin/login" element={<RequireAdminGuest><AdminLoginPage /></RequireAdminGuest>} />
 
       {/* ---------- 前台用户页面（需要登录） ---------- */}
       <Route

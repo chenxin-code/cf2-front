@@ -6,10 +6,10 @@
  *   - 密码 6~16 位，两次输入必须一致
  * 另外提供一个“检查用户名”按钮：注册前可以先问后端这个用户名有没有被别人占用。
  * 注册成功后不会自动登录，而是跳到登录页，并把用户名带过去帮用户填好。
+ * 已经登录的用户会被路由守卫 RequireGuest 直接跳回首页，看不到这个页面。
  */
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useSelector } from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom'
 import { App, Button, Form, Input } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { api } from '../../api'
@@ -23,13 +23,8 @@ export default function RegisterPage() {
   // 检查用户名的结果：null 表示还没检查；{ ok: true/false, message: '提示文字' }
   const [checkResult, setCheckResult] = useState(null)
 
-  const user = useSelector((state) => state.auth.user)
   const navigate = useNavigate()
   const { message } = App.useApp()
-
-  if (user) {
-    return <Navigate to="/" replace />
-  }
 
   // 点击“检查用户名”按钮（或按回车）时触发
   const handleCheckUsername = async (value) => {

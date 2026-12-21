@@ -33,11 +33,13 @@ request.interceptors.response.use(
       return res
     }
 
-    // 未登录：跳转到对应的登录页（已经在登录页就不重复跳，避免死循环）
+    // 未登录：跳转到对应的登录页（登录 / 注册 / 后台登录页自己会处理 401，不跳，避免死循环）
     if (res.code === 401) {
-      const isAdminPage = window.location.pathname.startsWith('/admin')
+      const pathname = window.location.pathname
+      const isAdminPage = pathname.startsWith('/admin')
       const loginPath = isAdminPage ? '/admin/login' : '/login'
-      if (window.location.pathname !== loginPath) {
+      const isGuestPage = pathname === '/login' || pathname === '/register' || pathname === '/admin/login'
+      if (!isGuestPage) {
         window.location.href = loginPath
       }
       return Promise.reject(new Error(res.message || '你还没有登录!'))

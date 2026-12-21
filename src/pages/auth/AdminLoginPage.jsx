@@ -6,10 +6,11 @@
  *   - 成功后把管理员信息存进 Redux 的 admin（dispatch(setAdmin)），跳到 /admin 控制台
  * 管理员和普通用户的登录态是分开保存的（后端 session 里是两个不同的 key），
  * 同一个浏览器可以同时登录前台用户和后台管理员。
+ * 管理员已经登录时，路由守卫 RequireAdminGuest 会直接跳到 /admin，不用再登录。
  */
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
 import { App, Button, Form, Input } from 'antd'
 import { LockOutlined } from '@ant-design/icons'
 import { api } from '../../api'
@@ -21,15 +22,10 @@ export default function AdminLoginPage() {
   const [form] = Form.useForm()
   const [submitting, setSubmitting] = useState(false)
 
-  const admin = useSelector((state) => state.auth.admin)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const { message } = App.useApp()
-
-  if (admin) {
-    return <Navigate to="/admin" replace />
-  }
 
   const handleFinish = async (values) => {
     setSubmitting(true)

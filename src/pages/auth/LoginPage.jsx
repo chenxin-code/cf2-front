@@ -7,10 +7,12 @@
  * 3. 成功后把后端返回的用户信息存进 Redux（dispatch(setUser)），然后跳到首页
  *    （如果用户是从某个受保护页面被拦过来的，就跳回原来那个页面）
  * 4. 失败时弹出错误提示（比如“用户名或密码错误!”）
+ *
+ * 已经登录的用户会被路由守卫 RequireGuest 直接跳回首页，看不到这个页面。
  */
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
 import { App, Button, Form, Input } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { api } from '../../api'
@@ -22,16 +24,10 @@ export default function LoginPage() {
   const [form] = Form.useForm()
   const [submitting, setSubmitting] = useState(false)
 
-  const user = useSelector((state) => state.auth.user)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const { message } = App.useApp()
-
-  // 已经登录的用户直接回首页，不用再看登录页
-  if (user) {
-    return <Navigate to="/" replace />
-  }
 
   // 表单校验通过后执行：values 就是 { username, password }
   const handleFinish = async (values) => {

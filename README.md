@@ -32,7 +32,7 @@ cf2-front/
    │   ├─ index.js                 Redux store 入口
    │   └─ authSlice.js             登录态：普通用户 user / 管理员 admin
    ├─ layouts/
-   │   ├─ RequireAuth.jsx          路由守卫：没登录就跳登录页
+   │   ├─ RequireAuth.jsx          路由守卫：没登录就跳登录页；已登录再进登录/注册页就跳回首页
    │   ├─ UserLayout.jsx (+.less)  前台外壳：顶部导航 + 页脚
    │   └─ AdminLayout.jsx (+.less) 后台外壳：左侧菜单 + 顶栏
    ├─ components/                  可复用小组件（每个组件配一个同名 .less）
@@ -185,6 +185,8 @@ npm run preview    # 本地预览打包结果
 3. **登录态放在 Redux 里**（见 `src/store/authSlice.js`）
    页面刷新后 Redux 会清空，所以路由守卫 `RequireAuth.jsx` 会先调用 `loadUser()` / `loadAdmin()`
    向后端 `/auth/me` 问一次“我是谁”，确认已登录才放行，否则跳到登录页。
+   反过来，`/login`、`/register`、`/admin/login` 也会先确认一次：已经登录的用户 / 管理员
+   再打开它们，会被直接跳回首页 / 后台，不会出现“没退出登录还能重新登录”的情况。
 
 4. **antd 5 的主题**
    在 `src/main.jsx` 的 `themeConfig` 里统一配置了暗色算法和主色（橙色 `#ff7a1a`）。
