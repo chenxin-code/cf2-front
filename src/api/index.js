@@ -11,24 +11,19 @@ import request from './request'
 const get = (url, params) => request.get(url, { params })
 const post = (url, data) => request.post(url, data)
 
-/** 验证码图片地址（在地址后面加时间戳，保证每次都是新图片，不会被浏览器缓存） */
-export function captchaUrl() {
-  return `/api/captcha?t=${Date.now()}`
-}
-
 export const api = {
   // ===================== 认证（用户） =====================
-  /** 登录 { username, password, yzm } */
+  /** 登录 { username, password } */
   login: (data) => post('/auth/login', data),
   /** 注销当前登录用户 */
   logout: () => post('/auth/logout'),
   /** 获取当前登录用户信息（刷新页面后用它恢复登录态） */
   getMe: () => get('/auth/me'),
-  /** 注册 { username, password1, password2, yzm } */
+  /** 注册 { username, password1, password2 } */
   register: (data) => post('/auth/register', data),
   /** 检查用户名是否可用 */
   checkUsername: (username) => get('/auth/checkusername', { username }),
-  /** 修改密码 { password0, password1, password2, yzm } */
+  /** 修改密码 { password0, password1, password2 } */
   updatePassword: (data) => post('/auth/updatePassword', data),
   /** 上传头像（文件字段名必须是 file） */
   uploadAvatar: (file) => {
@@ -128,11 +123,11 @@ export const api = {
   getLunhuiGonggao: () => get('/lunhui/gonggao'),
 
   // ===================== CDKEY 兑换 =====================
-  /** 凭 CDKEY 兑换 QB { cdkey, yzm }（需要登录 + 图形验证码） */
+  /** 凭 CDKEY 兑换 QB { cdkey }（需要登录） */
   redeemCdkey: (data) => post('/cdkey/redeem', data),
 
   // ===================== 后台管理：登录 =====================
-  /** 管理员登录 { managername, password, yzm } */
+  /** 管理员登录 { managername, password } */
   adminLogin: (data) => post('/admin/login', data),
   /** 管理员注销 */
   adminLogout: () => post('/admin/logout'),

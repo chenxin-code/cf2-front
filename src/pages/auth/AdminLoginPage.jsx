@@ -16,12 +16,10 @@ import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import { setAdmin } from '../../store/authSlice'
 import AuthLayout from './AuthLayout'
-import CaptchaInput from '../../components/CaptchaInput'
 import './AuthPages.less'
 
 export default function AdminLoginPage() {
   const [form] = Form.useForm()
-  const [capSeed, setCapSeed] = useState(Date.now())
   const [submitting, setSubmitting] = useState(false)
 
   const admin = useSelector((state) => state.auth.admin)
@@ -34,11 +32,6 @@ export default function AdminLoginPage() {
     return <Navigate to="/admin" replace />
   }
 
-  const refreshCaptcha = () => {
-    setCapSeed(Date.now())
-    form.setFieldValue('yzm', '')
-  }
-
   const handleFinish = async (values) => {
     setSubmitting(true)
     try {
@@ -49,7 +42,6 @@ export default function AdminLoginPage() {
       navigate(from, { replace: true })
     } catch (error) {
       message.error(error.message)
-      refreshCaptcha()
     } finally {
       setSubmitting(false)
     }
@@ -86,13 +78,6 @@ export default function AdminLoginPage() {
             maxLength={16}
             autoComplete="current-password"
           />
-        </Form.Item>
-
-        <Form.Item
-          name="yzm"
-          rules={[{ required: true, message: '请输入验证码' }]}
-        >
-          <CaptchaInput seed={capSeed} onRefresh={refreshCaptcha} />
         </Form.Item>
 
         <Button type="primary" htmlType="submit" block loading={submitting} className="auth-submit">

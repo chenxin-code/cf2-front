@@ -28,7 +28,7 @@ request.interceptors.response.use(
   (response) => {
     const res = response.data
 
-    // 如果返回的不是统一结构（例如验证码图片），原样返回
+    // 如果返回的不是统一结构，原样返回
     if (res === null || typeof res !== 'object' || res.code === undefined) {
       return res
     }

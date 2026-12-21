@@ -43,8 +43,7 @@ cf2-front/
    │   ├─ NoticeBanner.jsx         顶部公告/活动说明条
    │   ├─ GonggaoPanel.jsx         中奖公告面板
    │   ├─ WarehouseModal.jsx       游戏仓库弹窗
-   │   ├─ RecordsModal.jsx         我的记录弹窗（带标签页 + 分页）
-   │   └─ CaptchaInput.jsx         验证码输入框（输入框 + 图片点击刷新）
+   │   └─ RecordsModal.jsx         我的记录弹窗（带标签页 + 分页）
    ├─ constants/
    │   └─ adminRecords.jsx         后台 13 种流水记录的筛选条件、表格列配置
    ├─ utils/format.js              时间戳格式化、图片地址转换等小工具
@@ -56,7 +55,7 @@ cf2-front/
       ├─ GuagualePage.jsx          刮刮乐
       ├─ BaoxiangPage.jsx          生财宝箱
       ├─ LunhuiPage.jsx            轮回抽奖（12 格奖池、自选武器、钥匙递增消耗）
-      ├─ CdkeyPage.jsx             CDKEY 兑换（输入 CDKEY + 验证码兑换 QB）
+      ├─ CdkeyPage.jsx             CDKEY 兑换（输入 CDKEY 兑换 QB）
       ├─ ChatPage.jsx              聊天室
       └─ admin/                    后台管理页面
          ├─ DashboardPage.jsx      控制台（数据概览）
@@ -91,7 +90,7 @@ cd D:/web/cf2-back
 "D:/Java/jdk1.8.0_191/bin/java" -Dfile.encoding=UTF-8 -jar target/cf2-back-1.0.0.jar
 ```
 
-看到 `Tomcat started on port(s): 8081` 即成功。可以访问 <http://127.0.0.1:8081/api/captcha> 确认。
+看到 `Tomcat started on port(s): 8081` 即成功。可以访问 <http://127.0.0.1:8081/api/auth/me> 确认（未登录时返回 `{"code":401,...}` 的 JSON）。
 
 ### 2. 再启动前端
 
@@ -131,17 +130,17 @@ npm run preview    # 本地预览打包结果
 | `/guaguale` | 刮刮乐 | 充值得 CF点 + 刮刮卡、刮卡、积分兑换武器、三类记录、中奖公告 |
 | `/shengcaibaoxiang` | 生财宝箱 | 买钥匙、开宝箱得 CF点（最高 88800）、开箱记录、购买记录、中奖公告 |
 | `/lunhui` | 轮回抽奖 | 买钥匙（10QB=1 把，100QB=11 把）、4×4 棋盘外圈 12 格抽中即出池、两个自选格先选武器（王者 / 传说）、每抽消耗钥匙按 1~233 把递增、奖品自动存入游戏仓库、12 格抽完开启新一轮、购买 / 中奖记录（含是否公告）、中奖公告（抽中王者 / 传说武器上榜） |
-| `/cdkey` | CDKEY兑换 | 输入站长在聊天室发放的 CDKEY + 图形验证码兑换 QB；每枚只能兑换一次，先到先得 |
+| `/cdkey` | CDKEY兑换 | 输入站长在聊天室发放的 CDKEY 兑换 QB；每枚只能兑换一次，先到先得 |
 | `/chat` | 聊天室 | 公共聊天（每 2 秒轮询新消息）、发言、点别人头像看 TA 的仓库 |
-| `/account/password` | 修改密码 | 原密码 + 新密码 + 验证码 |
+| `/account/password` | 修改密码 | 原密码 + 新密码 |
 | `/account/avatar` | 设置头像 | 选择图片上传，后端裁剪成正方形头像 |
 
 ### 公开页面
 
 | 地址 | 页面 |
 |---|---|
-| `/login` | 用户登录（用户名 + 密码 + 验证码） |
-| `/register` | 用户注册（检查用户名是否可用 + 验证码） |
+| `/login` | 用户登录（用户名 + 密码） |
+| `/register` | 用户注册（检查用户名是否可用） |
 | `/admin/login` | 管理员登录 |
 
 ### 后台（需要管理员登录，地址都以 `/admin` 开头）
@@ -200,7 +199,6 @@ npm run preview    # 本地预览打包结果
 ## 五、常见问题
 
 - **页面能打开但所有接口都报错 / 一直转圈**：先确认后端 8081 已启动、MySQL80 服务在运行。
-- **登录提示验证码错误**：验证码 3 位数字，点图片可以换一张；验证码存在 Session 里，刷新太快可能对不上。
 - **修改代码后页面没变化**：确认 `npm run dev` 还在运行，终端里有没有编译报错。
 - **端口 5173 被占用**：Vite 会自动换下一个端口（5174...），看终端输出的地址即可；
   或者把 `vite.config.js` 里的 `server.port` 改成别的。

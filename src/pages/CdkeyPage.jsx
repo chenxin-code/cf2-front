@@ -3,7 +3,7 @@
  *
  * 玩法流程：
  * 1. 站长在后台生成 CDKEY 后，会自动以站长身份发到聊天室，先到先得，手慢无
- * 2. 用户在本页输入 CDKEY 和图形验证码，点击“立即兑换”
+ * 2. 用户在本页输入 CDKEY，点击“立即兑换”
  * 3. 后端校验通过后：这枚 CDKEY 标记为已兑换（一枚只能兑换一次），QB 立即到账，
  *    同时自动以站长身份在聊天室通知兑换结果
  * 4. 兑换成功后把 Redux 里的 QB 余额同步成后端返回的最新值，顶部导航和资产条会立刻更新
@@ -25,13 +25,10 @@ import { toNumber } from '../utils/format'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
-import CaptchaInput from '../components/CaptchaInput'
 import './CdkeyPage.less'
 
 export default function CdkeyPage() {
   const [form] = Form.useForm()
-  // capSeed 是验证码图片地址后面的时间戳；每次换验证码就更新它，让浏览器重新请求新图片
-  const [capSeed, setCapSeed] = useState(Date.now())
   const [submitting, setSubmitting] = useState(false)
   // 最近一次兑换成功的结果 { cdkey, qb, myQb, leijiQb, redeemtime }
   const [result, setResult] = useState(null)
@@ -41,13 +38,7 @@ export default function CdkeyPage() {
   const navigate = useNavigate()
   const { message } = App.useApp()
 
-  // 换一张验证码，同时清空已经输入的验证码内容
-  const refreshCaptcha = () => {
-    setCapSeed(Date.now())
-    form.setFieldValue('yzm', '')
-  }
-
-  // 表单校验通过后执行：values 就是 { cdkey, yzm }
+  // 表单校验通过后执行：values 就是 { cdkey }
   const handleFinish = async (values) => {
     setSubmitting(true)
     setResult(null)
@@ -57,13 +48,10 @@ export default function CdkeyPage() {
       setResult(res.data)
       // 把最新余额和累计获得写回 Redux，顶部导航的 QB 数字和本页资产条会立刻更新
       dispatch(patchUser({ qb: res.data.myQb, leijihuode_qb: res.data.leijiQb }))
-      form.resetFields() // 清空 CDKEY 和验证码输入框
-      refreshCaptcha()
+      form.resetFields() // 清空 CDKEY 输入框
     } catch (error) {
-      // 例如“验证码错误!”“CDKEY不存在”“手慢了！这枚CDKEY已经被兑换过了!”
+      // 例如“CDKEY不存在”“手慢了！这枚CDKEY已经被兑换过了!”
       message.error(error.message)
-      // 验证码用一次就作废了，失败后必须换新的（CDKEY 输入内容保留，方便改了再提交）
-      refreshCaptcha()
     } finally {
       setSubmitting(false)
     }
@@ -89,7 +77,7 @@ export default function CdkeyPage() {
 
       <NoticeBanner
         title="兑换说明"
-        content="① 站长会在聊天室发放 CDKEY，先到先得，手慢无 ② 每枚 CDKEY 只能兑换一次，兑换时需要输入图形验证码 ③ 兑换成功后 QB 立即到账，并由站长在聊天室通知兑换结果"
+        content="① 站长会在聊天室发放 CDKEY，先到先得，手慢无 ② 每枚 CDKEY 只能兑换一次 ③ 兑换成功后 QB 立即到账，并由站长在聊天室通知兑换结果"
       />
 
       <AssetBar items={assetItems} />
@@ -120,10 +108,6 @@ export default function CdkeyPage() {
               autoComplete="off"
               spellCheck={false}
             />
-          </Form.Item>
-
-          <Form.Item name="yzm" rules={[{ required: true, message: '请输入验证码' }]}>
-            <CaptchaInput seed={capSeed} onRefresh={refreshCaptcha} />
           </Form.Item>
 
           <Button

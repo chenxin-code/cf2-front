@@ -1,7 +1,7 @@
 /*
  * 修改密码页（需要登录，嵌在 UserLayout 里）。
  *
- * 需要填：当前密码、新密码、确认新密码、验证码。
+ * 需要填：当前密码、新密码、确认新密码。
  * 规则：新密码 6~16 位，不能和旧密码相同，两次新密码要一致。
  * 修改成功后后端会让当前登录失效，所以前端要清空 Redux 里的用户信息并跳到登录页重新登录。
  */
@@ -13,22 +13,15 @@ import { KeyOutlined, LockOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import { clearUser } from '../../store/authSlice'
 import PageHeader from '../../components/PageHeader'
-import CaptchaInput from '../../components/CaptchaInput'
 import './AuthPages.less'
 
 export default function PasswordPage() {
   const [form] = Form.useForm()
-  const [capSeed, setCapSeed] = useState(Date.now())
   const [submitting, setSubmitting] = useState(false)
 
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { message } = App.useApp()
-
-  const refreshCaptcha = () => {
-    setCapSeed(Date.now())
-    form.setFieldValue('yzm', '')
-  }
 
   const handleFinish = async (values) => {
     setSubmitting(true)
@@ -40,7 +33,6 @@ export default function PasswordPage() {
       navigate('/login', { replace: true })
     } catch (error) {
       message.error(error.message)
-      refreshCaptcha()
     } finally {
       setSubmitting(false)
     }
@@ -120,13 +112,6 @@ export default function PasswordPage() {
               maxLength={16}
               autoComplete="new-password"
             />
-          </Form.Item>
-
-          <Form.Item
-            name="yzm"
-            rules={[{ required: true, message: '请输入验证码' }]}
-          >
-            <CaptchaInput seed={capSeed} onRefresh={refreshCaptcha} />
           </Form.Item>
 
           <Button type="primary" htmlType="submit" block loading={submitting}>

@@ -4,7 +4,6 @@
  * 注册规则（和后端一致）：
  *   - 用户名 2~40 个字符，不能包含敏感词
  *   - 密码 6~16 位，两次输入必须一致
- *   - 需要填写图形验证码
  * 另外提供一个“检查用户名”按钮：注册前可以先问后端这个用户名有没有被别人占用。
  * 注册成功后不会自动登录，而是跳到登录页，并把用户名带过去帮用户填好。
  */
@@ -15,12 +14,10 @@ import { App, Button, Form, Input } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import AuthLayout from './AuthLayout'
-import CaptchaInput from '../../components/CaptchaInput'
 import './AuthPages.less'
 
 export default function RegisterPage() {
   const [form] = Form.useForm()
-  const [capSeed, setCapSeed] = useState(Date.now())
   const [submitting, setSubmitting] = useState(false)
   const [checking, setChecking] = useState(false)
   // 检查用户名的结果：null 表示还没检查；{ ok: true/false, message: '提示文字' }
@@ -32,11 +29,6 @@ export default function RegisterPage() {
 
   if (user) {
     return <Navigate to="/" replace />
-  }
-
-  const refreshCaptcha = () => {
-    setCapSeed(Date.now())
-    form.setFieldValue('yzm', '')
   }
 
   // 点击“检查用户名”按钮（或按回车）时触发
@@ -71,7 +63,6 @@ export default function RegisterPage() {
       navigate('/login', { replace: true, state: { username: values.username } })
     } catch (error) {
       message.error(error.message)
-      refreshCaptcha()
     } finally {
       setSubmitting(false)
     }
@@ -150,13 +141,6 @@ export default function RegisterPage() {
             maxLength={16}
             autoComplete="new-password"
           />
-        </Form.Item>
-
-        <Form.Item
-          name="yzm"
-          rules={[{ required: true, message: '请输入验证码' }]}
-        >
-          <CaptchaInput seed={capSeed} onRefresh={refreshCaptcha} />
         </Form.Item>
 
         <Button type="primary" htmlType="submit" block loading={submitting} className="auth-submit">

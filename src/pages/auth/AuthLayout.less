@@ -191,6 +191,11 @@
     flex-wrap: wrap;
     gap: 8px;
     font-size: 13px;
+
+    // 只有一条链接时（比如登录页）也靠右对齐，和左右两条的页面保持一致
+    > :only-child {
+      margin-left: auto;
+    }
   }
 }
 
