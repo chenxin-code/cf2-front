@@ -189,6 +189,7 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
+  perspective: 1000px;
   transition: transform 0.2s;
 
   &:disabled {
@@ -205,6 +206,18 @@
   }
 }
 
+// 翻转容器：卡背和牌面背靠背叠放，出结果时绕 Y 轴转 180° 翻到牌面
+.zhanbu-card-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.zhanbu-card.is-revealed .zhanbu-card-inner {
+  animation: zb-card-flip 0.68s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
 .zhanbu-card-back,
 .zhanbu-card-front {
   position: absolute;
@@ -217,6 +230,8 @@
   border: 2px solid rgba(124, 158, 255, 0.25);
   box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.95);
   transition: border-color 0.18s, box-shadow 0.18s;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 // 卡背
@@ -264,9 +279,9 @@
   box-shadow: 0 0 0 3px rgba(255, 197, 61, 0.22), 0 18px 34px -16px rgba(255, 197, 61, 0.55);
 }
 
-// 牌面：图片 + 底部文字条
+// 牌面：图片 + 底部文字条（默认背对观众，随翻转容器转 180° 后才正面朝上）
 .zhanbu-card-front {
-  animation: zb-card-reveal 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform: rotateY(180deg);
 
   img {
     flex: 1;
@@ -285,14 +300,12 @@
   }
 }
 
-@keyframes zb-card-reveal {
+@keyframes zb-card-flip {
   from {
-    opacity: 0;
-    transform: rotateY(80deg) scale(0.9);
+    transform: rotateY(0deg);
   }
   to {
-    opacity: 1;
-    transform: rotateY(0deg) scale(1);
+    transform: rotateY(180deg);
   }
 }
 

@@ -305,32 +305,34 @@ export default function ZhanbuPage() {
                   disabled={!!result || flipping}
                   onClick={() => setSelectedCard(cardNo)}
                 >
-                  {revealed ? (
-                    // 已翻开：展示牌面（武器牌或 CF点牌）
-                    <span
-                      className={`zhanbu-card-front is-${card.type}`}
-                      style={{ animationDelay: `${index * 0.16}s` }}
-                    >
-                      <img src={card.image} alt={card.type === 'weapon' ? card.name : `${card.amount}CF点`} />
-                      <span className={`zhanbu-card-label ${card.type === 'weapon' ? 'is-weapon' : 'is-cfdian'}`}>
-                        {card.type === 'weapon' ? card.name : `${card.amount} CF点`}
-                      </span>
-                      {isChosen ? <span className="zhanbu-card-badge is-chosen">你翻的</span> : null}
-                      {isWeaponCard && result.win ? (
-                        <span className="zhanbu-card-badge is-weapon">中奖</span>
-                      ) : null}
-                      {isWeaponCard && !result.win ? (
-                        <span className="zhanbu-card-badge is-weapon">目标在这</span>
-                      ) : null}
-                    </span>
-                  ) : (
-                    // 未翻开：展示卡背
+                  {/* 翻转容器：卡背和牌面背靠背叠在一起，出结果时整张牌 3D 翻过来 */}
+                  <span
+                    className={`zhanbu-card-inner ${revealed ? 'is-flipped' : ''}`}
+                    style={{ animationDelay: `${index * 0.16}s` }}
+                  >
+                    {/* 卡背 */}
                     <span className="zhanbu-card-back">
                       <img src={`/images/zhanbu/${cardNo}.jpg`} alt={`卡牌${cardNo}`} />
                       <span className="zhanbu-card-no">卡牌 {cardNo}</span>
                       {isChosen ? <span className="zhanbu-card-badge is-chosen">已选中</span> : null}
                     </span>
-                  )}
+                    {/* 牌面：翻过来后展示（武器牌或 CF点牌） */}
+                    {revealed ? (
+                      <span className={`zhanbu-card-front is-${card.type}`}>
+                        <img src={card.image} alt={card.type === 'weapon' ? card.name : `${card.amount}CF点`} />
+                        <span className={`zhanbu-card-label ${card.type === 'weapon' ? 'is-weapon' : 'is-cfdian'}`}>
+                          {card.type === 'weapon' ? card.name : `${card.amount} CF点`}
+                        </span>
+                        {isChosen ? <span className="zhanbu-card-badge is-chosen">你翻的</span> : null}
+                        {isWeaponCard && result.win ? (
+                          <span className="zhanbu-card-badge is-weapon">中奖</span>
+                        ) : null}
+                        {isWeaponCard && !result.win ? (
+                          <span className="zhanbu-card-badge is-weapon">目标在这</span>
+                        ) : null}
+                      </span>
+                    ) : null}
+                  </span>
                 </button>
               )
             })}
