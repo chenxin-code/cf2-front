@@ -124,6 +124,8 @@ export const api = {
   getLunhuiGoumai: (page = 1) => get('/lunhui/records/goumai', { page }),
   /** 我的轮回中奖记录 */
   getLunhuiChoujiang: (page = 1) => get('/lunhui/records/choujiang', { page }),
+  /** 轮回中奖公告 */
+  getLunhuiGonggao: () => get('/lunhui/gonggao'),
 
   // ===================== CDKEY 兑换 =====================
   /** 凭 CDKEY 兑换 QB { cdkey, yzm }（需要登录 + 图形验证码） */

@@ -6,6 +6,7 @@
  * 2. 4×4 棋盘外圈 12 格奖池，抽中即出池不重复；最后两格是自选格（王者武器 / 传说武器），开抽前必须先选好武器
  * 3. 每抽消耗的钥匙按斐波那契递增：1、2、3、5、8、13、21、34、55、89、144、233 把
  * 4. 抽中的奖品由后端直接存入游戏仓库；12 格全部抽完后可以开启新一轮
+ * 5. 抽中王者武器或传说武器（两个自选格）会登上全站中奖公告
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
@@ -28,6 +29,7 @@ import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
 import QbIcon from '../components/QbIcon'
+import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './LunhuiPage.less'
@@ -54,6 +56,7 @@ function mergeView(prev, view) {
 
 export default function LunhuiPage() {
   const [data, setData] = useState(null) // /api/lunhui 整包数据
+  const [gonggao, setGonggao] = useState([]) // 轮回中奖公告
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false) // 是否正在抽奖（请求 + 跑马灯动画）
   const [sweepIndex, setSweepIndex] = useState(-1) // 跑马灯当前亮起的格子下标（-1 表示没在转）
@@ -106,9 +109,20 @@ export default function LunhuiPage() {
     }
   }, [dispatch, message])
 
+  // 拉取中奖公告
+  const loadGonggao = useCallback(async () => {
+    try {
+      const res = await api.getLunhuiGonggao()
+      setGonggao(res.data || [])
+    } catch (error) {
+      // 公告失败不影响主流程
+    }
+  }, [])
+
   useEffect(() => {
     loadData()
-  }, [loadData])
+    loadGonggao()
+  }, [loadData, loadGonggao])
 
   // 提示统一走 modal.info，返回 Promise；链式提示靠它等上一个框关掉再弹
   const tip = (content, title) =>
@@ -218,11 +232,12 @@ export default function LunhuiPage() {
         setData((prev) => (prev ? mergeView(prev, d) : prev))
         setLastWonId(d.winner.id)
         dispatch(patchUser({ qb: d.myQb, cfdian: d.myCfdian }))
+        loadGonggao() // 抽中王者武器或传说武器会上公告
         // 停格后半秒再弹框，这段时间 busy 不落下来，免得连点把中奖框盖掉
         later(() => {
           busyRef.current = false
           setBusy(false)
-          tip(`抽中「${d.winner.name}」，已存入游戏仓库`, '恭喜中奖').then(() => {
+          tip(`抽中「${d.winner.name}」，已存入游戏仓库`, d.gonggao ? '恭喜中奖 · 已上公告' : '恭喜中奖').then(() => {
             if (d.finished) {
               tip(`本轮 ${d.total} 个奖品已全部抽完，点击「开启新一轮」可以重新开始`, '本轮已抽完')
             }
@@ -348,6 +363,16 @@ export default function LunhuiPage() {
       title: '消耗钥匙',
       dataIndex: 'cost',
       render: (value) => <span className="num">{toNumber(value)} 把</span>,
+    },
+    {
+      title: '是否公告',
+      dataIndex: 'is_gonggao',
+      render: (value) =>
+        Number(value) === 1 ? (
+          <span className="lh-record-gonggao">公告</span>
+        ) : (
+          <span className="lh-record-none">—</span>
+        ),
     },
     {
       title: '抽奖时间',
@@ -492,7 +517,7 @@ export default function LunhuiPage() {
           </div>
         </section>
 
-        {/* ---------- 右侧：购买钥匙 + 奖池信息 ---------- */}
+        {/* ---------- 右侧：购买钥匙 + 奖池信息 + 中奖公告 ---------- */}
         <aside className="lh-side">
           <div className="lh-buy-panel">
             <div className="lh-side-title">购买钥匙</div>
@@ -570,6 +595,13 @@ export default function LunhuiPage() {
               </Button>
             </div>
           </div>
+
+          <GonggaoPanel
+            items={gonggao}
+            timeField="choujiangtime"
+            formatText={(item) => `恭喜用户「${item.username}」抽中了${item.prize}`}
+            title="轮回中奖公告"
+          />
         </aside>
       </div>
 

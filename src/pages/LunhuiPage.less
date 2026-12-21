@@ -606,6 +606,17 @@
   }
 }
 
+.lh-record-gonggao {
+  .cf-pill();
+  color: #ffb3ba;
+  background: rgba(255, 93, 108, 0.16);
+  border: 1px solid rgba(255, 93, 108, 0.36);
+}
+
+.lh-record-none {
+  color: var(--text-3);
+}
+
 .lh-empty {
   padding: 60px 20px;
   text-align: center;
@@ -769,6 +780,11 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  // 公告面板占满整行，避免在 2 列网格里只占半行
+  .lh-side > .gonggao-panel {
+    grid-column: 1 / -1;
   }
 }
 
