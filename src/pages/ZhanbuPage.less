@@ -292,11 +292,36 @@
     background: #eef2fb;
   }
 
-  // 武器牌：透明底横图，完整放进竖版卡面（CF点牌是竖版整图，仍铺满裁切）
+  // 武器牌：透明底横图，完整放进竖版卡面
   &.is-weapon img {
     object-fit: contain;
     padding: 12px 6px;
     background: radial-gradient(120% 85% at 50% 48%, #1a2a4a, #0a1224 76%);
+  }
+}
+
+// CF点牌面：和轮回抽奖的 CF点 奖品一样，用 CF点 图标 + 白色面额展示（不用原图，也不加边框）
+.zhanbu-card-cfdian {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  background: radial-gradient(120% 85% at 50% 48%, #1a2a4a, #0a1224 76%);
+
+  .cf-icon {
+    font-size: 46px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+  }
+
+  b {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 18px rgba(58, 214, 255, 0.6);
   }
 }
 
@@ -325,8 +350,8 @@
   }
 
   &.is-cfdian {
-    color: var(--cyan);
-    background: rgba(58, 214, 255, 0.1);
+    color: #fff;
+    background: rgba(58, 214, 255, 0.12);
   }
 }
 

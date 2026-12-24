@@ -28,6 +28,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import CfIcon from '../components/CfIcon'
 import QbIcon from '../components/QbIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
@@ -316,10 +317,17 @@ export default function ZhanbuPage() {
                       <span className="zhanbu-card-no">卡牌 {cardNo}</span>
                       {isChosen ? <span className="zhanbu-card-badge is-chosen">已选中</span> : null}
                     </span>
-                    {/* 牌面：翻过来后展示（武器牌或 CF点牌） */}
+                    {/* 牌面：翻过来后展示（武器牌用图片，CF点牌和轮回抽奖一样用 CF点 图标 + 面额） */}
                     {revealed ? (
                       <span className={`zhanbu-card-front is-${card.type}`}>
-                        <img src={card.image} alt={card.type === 'weapon' ? card.name : `${card.amount}CF点`} />
+                        {card.type === 'weapon' ? (
+                          <img src={card.image} alt={card.name} />
+                        ) : (
+                          <span className="zhanbu-card-cfdian">
+                            <CfIcon />
+                            <b className="num">{card.amount}</b>
+                          </span>
+                        )}
                         <span className={`zhanbu-card-label ${card.type === 'weapon' ? 'is-weapon' : 'is-cfdian'}`}>
                           {card.type === 'weapon' ? card.name : `${card.amount} CF点`}
                         </span>
