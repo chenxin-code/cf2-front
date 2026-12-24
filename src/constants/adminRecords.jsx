@@ -117,10 +117,10 @@ function renderCdkeyStatus(value) {
   )
 }
 
-/** 轮回抽奖奖品：带“×”的是点券类奖品（青色），其余是武器（金色） */
+/** 轮回抽奖奖品：CF点 和旧版点券类奖品（带“×”）是青色，其余是武器（金色） */
 function renderLunhuiPrize(value) {
   const text = String(value)
-  return <span className={`admin-pill ${text.includes('×') ? 'is-cf' : 'is-gold'}`}>{text}</span>
+  return <span className={`admin-pill ${text.includes('CF点') || text.includes('×') ? 'is-cf' : 'is-gold'}`}>{text}</span>
 }
 
 /** 钥匙数量：金色数字 + 灰色“把”单位 */
@@ -508,7 +508,7 @@ export const ADMIN_RECORDS = {
   // 13. 轮回抽奖中奖记录（表 cf2_lunhui_choujiang）
   lunhuiChoujiang: {
     title: '轮回抽奖中奖记录',
-    subtitle: '用户每次抽奖抽中的奖品和消耗的钥匙数量（奖品自动存入游戏仓库）',
+    subtitle: '用户每次抽奖抽中的奖品和消耗的钥匙数量（武器存入游戏仓库，CF点直充账户）',
     filters: [
       ID_FILTER,
       USERNAME_FILTER,

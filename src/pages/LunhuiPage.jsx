@@ -5,7 +5,7 @@
  * 1. 先花 QB 买钥匙：10QB = 1 把，100QB = 11 把（多送 1 把）
  * 2. 4×4 棋盘外圈 12 格奖池，抽中即出池不重复；最后两格是自选格（王者武器 / 传说武器），开抽前必须先选好武器
  * 3. 每抽消耗的钥匙按斐波那契递增：1、2、3、5、8、13、21、34、55、89、144、233 把
- * 4. 抽中的奖品由后端直接存入游戏仓库；12 格全部抽完后可以开启新一轮
+ * 4. 抽中的武器由后端存入游戏仓库，CF点直接充入账户余额；12 格全部抽完后可以开启新一轮
  * 5. 抽中王者武器或传说武器（两个自选格）会登上全站中奖公告
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -28,15 +28,17 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import CfIcon from '../components/CfIcon'
 import QbIcon from '../components/QbIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
 import WarehouseModal from '../components/WarehouseModal'
 import RecordsModal from '../components/RecordsModal'
 import './LunhuiPage.less'
 
-// 中奖记录里的奖品标签：带“×”的都是点券类奖品（属性变更券×5），其余是武器
+// 中奖记录里的奖品标签：CF点 和旧版点券类奖品（带“×”）都是青色，其余是武器
 function prizeTone(value) {
-  return String(value).includes('×') ? 'is-item' : 'is-weapon'
+  const text = String(value)
+  return text.includes('CF点') || text.includes('×') ? 'is-cfdian' : 'is-weapon'
 }
 
 // 把后端返回的查看数据合并回页面数据（自选、抽奖、开启新一轮都会返回同样结构的整包数据）
@@ -237,7 +239,9 @@ export default function LunhuiPage() {
         later(() => {
           busyRef.current = false
           setBusy(false)
-          tip(`抽中「${d.winner.name}」，已存入游戏仓库`, d.gonggao ? '恭喜中奖 · 已上公告' : '恭喜中奖').then(() => {
+          // 武器直接进游戏仓库，CF点直接充进账户余额
+          const savedText = toNumber(d.winner.cfdian) > 0 ? '已充入CF点余额' : '已存入游戏仓库'
+          tip(`抽中「${d.winner.name}」，${savedText}`, d.gonggao ? '恭喜中奖 · 已上公告' : '恭喜中奖').then(() => {
             if (d.finished) {
               tip(`本轮 ${d.total} 个奖品已全部抽完，点击「开启新一轮」可以重新开始`, '本轮已抽完')
             }
@@ -252,12 +256,12 @@ export default function LunhuiPage() {
     }
   }
 
-  // 开启新一轮：12 格全部抽完后可用（已抽到的奖品保留在游戏仓库）
+  // 开启新一轮：12 格全部抽完后可用（已抽到的奖品不会收回）
   const handleReset = () => {
     if (busyRef.current) return
     modal.confirm({
       title: '确定要开启新一轮吗?',
-      content: '12 个奖品格会全部重置，两个自选格需要重新选择武器；已抽到的奖品会保留在游戏仓库。',
+      content: '12 个奖品格会全部重置，两个自选格需要重新选择武器；已抽到的武器保留在仓库，CF点已充入账户。',
       okText: '开启新一轮',
       cancelText: '再想想',
       onOk: async () => {
@@ -396,7 +400,7 @@ export default function LunhuiPage() {
       <PageHeader
         icon={<SyncOutlined />}
         title="轮回抽奖"
-        subtitle="外圈 12 格奖池抽中即出池 · 钥匙消耗逐抽递增 · 奖品直存游戏仓库"
+        subtitle="外圈 12 格奖池抽中即出池 · 钥匙消耗逐抽递增 · 武器存仓库 CF点直充账户"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
@@ -430,7 +434,9 @@ export default function LunhuiPage() {
             <div className="lh-board">
               {cells.map((cell, i) => {
                 const cls = ['lh-cell']
+                const isCfdian = toNumber(cell.cfdian) > 0
                 if (cell.selectable) cls.push(cell.slot === 1 ? 'is-royal' : 'is-legend')
+                if (isCfdian) cls.push('is-cfdian')
                 if (sweepIndex === i) cls.push('is-active')
                 if (cell.drawn && lastWonId === cell.id) cls.push('is-win')
                 if (cell.drawn && lastWonId !== cell.id) cls.push('is-drawn')
@@ -442,7 +448,12 @@ export default function LunhuiPage() {
                     style={{ gridRow: Number(cell.row) + 1, gridColumn: Number(cell.col) + 1 }}
                   >
                     <div className="lh-cell-inner">
-                      {hasPic ? (
+                      {isCfdian ? (
+                        <div className="lh-cell-pic is-cfdian">
+                          <CfIcon />
+                          <b className="num">{toNumber(cell.cfdian)}</b>
+                        </div>
+                      ) : hasPic ? (
                         <img
                           className="lh-cell-pic"
                           src={cell.image}

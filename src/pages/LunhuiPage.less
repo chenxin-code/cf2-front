@@ -193,6 +193,29 @@
     border-radius: 10px;
     font-style: normal;
   }
+
+  // CF点奖品：没有武器图片，直接展示 CF点 徽章 + 白色面额（不加边框和底板，和其它奖品一致）
+  &.is-cfdian {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    filter: none;
+    color: #fff;
+
+    .cf-icon {
+      font-size: 32px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    b {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 16px rgba(58, 214, 255, 0.6);
+    }
+  }
 }
 
 .lh-cell-name {
@@ -599,7 +622,7 @@
     border: 1px solid rgba(255, 197, 61, 0.34);
   }
 
-  &.is-item {
+  &.is-cfdian {
     color: var(--cyan);
     background: rgba(58, 214, 255, 0.12);
     border: 1px solid rgba(58, 214, 255, 0.32);
