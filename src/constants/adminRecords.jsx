@@ -67,7 +67,7 @@ function renderFanpai(value) {
 }
 
 /** 刮刮乐武器名（用来判断刮卡结果是不是中了武器） */
-const GUA_WEAPONS = ['M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '王者之心']
+const GUA_WEAPONS = ['M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '传说幽瞳']
 
 /** 刮刮乐刮卡结果：以武器名开头的是中奖（金色）/ “无”（灰色）/ 其余积分（青色） */
 function renderGuaka(value) {
@@ -294,7 +294,7 @@ export const ADMIN_RECORDS = {
         field: 'guakaobj',
         label: '刮的武器',
         type: 'select',
-        options: ['全部', 'M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '王者之心'],
+        options: ['全部', 'M4A1-死神', 'AK47-无影', 'AWM-天龙', '屠龙', '沙鹰-修罗', '传说幽瞳'],
       },
       GONGGAO_FILTER,
       { field: 'guakatime1', label: '刮卡开始日期', type: 'date' },
