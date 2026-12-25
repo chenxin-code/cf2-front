@@ -10,6 +10,7 @@
  * 每个菜单项的 key 就是它要跳转的路由地址，点击时 navigate(key) 即可。
  * 小屏幕下 Sider 会自动收起（breakpoint="lg" collapsedWidth="0"）。
  */
+import { useRef } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { App, Button, Layout, Menu } from 'antd'
@@ -33,6 +34,7 @@ import {
   UnorderedListOutlined,
 } from '@ant-design/icons'
 import { logoutAdmin } from '../store/authSlice'
+import useMessageTop from '../hooks/useMessageTop'
 import './AdminLayout.less'
 
 const { Sider, Header, Content } = Layout
@@ -118,6 +120,9 @@ export default function AdminLayout() {
   const navigate = useNavigate()
   const location = useLocation()
   const { message, modal } = App.useApp()
+  // 实测后台顶栏高度并写到 --msg-top，让消息提示落在顶栏下方
+  const headerRef = useRef(null)
+  useMessageTop(headerRef)
 
   const pageTitle = TITLE_MAP[location.pathname] || '后台管理'
 
@@ -155,7 +160,7 @@ export default function AdminLayout() {
       </Sider>
 
       <Layout className="admin-main">
-        <Header className="admin-header">
+        <Header className="admin-header" ref={headerRef}>
           <div className="admin-page-title">{pageTitle}</div>
           <div className="admin-header-right">
             <span className="admin-user">

@@ -123,7 +123,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <Provider store={store}>
       <ConfigProvider locale={zhCN} theme={themeConfig}>
-        <AntdApp>
+        {/* message 的 top 读 CSS 变量 --msg-top：布局组件会把吸顶导航的高度 + 12px 写进去，避免提示挡住顶部菜单；无导航页面回退 8px */}
+        <AntdApp message={{ top: 'var(--msg-top, 8px)' }}>
           <BrowserRouter>
             <App />
           </BrowserRouter>

@@ -7,6 +7,7 @@
  * 所有需要登录的前台页面都嵌套在这个布局里（见 App.jsx 的路由配置）。
  * 切换页面时只是中间的 <Outlet /> 变化，顶部导航不会重新渲染。
  */
+import { useRef } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { App, Dropdown } from 'antd'
@@ -17,6 +18,7 @@ import {
   PictureOutlined,
 } from '@ant-design/icons'
 import { logoutUser } from '../store/authSlice'
+import useMessageTop from '../hooks/useMessageTop'
 import UserAvatar from '../components/UserAvatar'
 import QbIcon from '../components/QbIcon'
 import CfIcon from '../components/CfIcon'
@@ -40,6 +42,9 @@ export default function UserLayout() {
   const navigate = useNavigate()
   // App.useApp() 可以拿到带主题样式的 message / modal（antd v5 推荐用法）
   const { message, modal } = App.useApp()
+  // 顶部导航的高度会随换行变化，实测后写到 --msg-top，让消息提示落在导航下方
+  const headerRef = useRef(null)
+  useMessageTop(headerRef)
 
   // 点击头像下拉菜单
   const handleMenuClick = ({ key }) => {
@@ -68,7 +73,7 @@ export default function UserLayout() {
 
   return (
     <div className="user-layout">
-      <header className="user-header">
+      <header className="user-header" ref={headerRef}>
         <div className="user-header-inner">
           {/* 品牌 Logo：点击回首页 */}
           <Link to="/" className="brand">
