@@ -4,7 +4,7 @@
  * 玩法规则全部由后端判定并持久化，前端只负责展示和动画：
  * 1. 先花 QB 买钥匙：10QB = 1 把，100QB = 11 把（多送 1 把）
  * 2. 5×5 棋盘外圈 16 格奖池，抽中即出池不重复；最后两格是自选格（王者武器 / 传说武器），开抽前必须先选好武器
- * 3. 每抽消耗的钥匙按斐波那契递增：1、2、3、5、8、13、21、34、55、89、144、233、377、610、987、1597 把
+ * 3. 每抽消耗的钥匙参考 CF 通行证轮回的档位递增：2、2、4、6、12、18、26、42、68、88、112、158、198、266、326、400 把
  * 4. 抽中的武器由后端存入游戏仓库，CF点直接充入账户余额；16 格全部抽完后可以开启新一轮
  * 5. 抽中王者武器或传说武器（两个自选格）会登上全站中奖公告
  */
@@ -328,7 +328,7 @@ export default function LunhuiPage() {
   const oddsText = (cell) => {
     if (cell.drawn || !totalWeight) return '0%'
     const self = pool.find((c) => c.id === cell.id)
-    return self ? ((toNumber(self.weight) / totalWeight) * 100).toFixed(1) + '%' : '0%'
+    return self ? ((toNumber(self.weight) / totalWeight) * 100).toFixed(2) + '%' : '0%'
   }
 
   // 消耗表：第 n 抽 / 本抽消耗 / 累计消耗
@@ -629,7 +629,7 @@ export default function LunhuiPage() {
         {infoMode === 'cost' ? (
           <>
             <p className="lh-info-note">
-              钥匙消耗按斐波那契递增，后一抽等于前两抽之和，全清 {total} 格共 {costRows[costRows.length - 1]?.total ?? 0} 把。
+              钥匙消耗参考 CF 通行证轮回的档位递增，全清 {total} 格共 {costRows[costRows.length - 1]?.total ?? 0} 把。
             </p>
             <table className="lh-info-table">
               <thead>
