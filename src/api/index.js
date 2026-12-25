@@ -113,7 +113,7 @@ export const api = {
   pickLunhui: (slot, pickId) => post('/lunhui/pick', { slot, pickId }),
   /** 抽奖（消耗钥匙，奖品由后端直接存入游戏仓库） */
   drawLunhui: () => post('/lunhui/draw'),
-  /** 12 格全部抽完后开启新一轮 */
+  /** 16 格全部抽完后开启新一轮 */
   resetLunhui: () => post('/lunhui/reset'),
   /** 我的购买钥匙记录 */
   getLunhuiGoumai: (page = 1) => get('/lunhui/records/goumai', { page }),

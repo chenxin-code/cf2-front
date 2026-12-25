@@ -73,7 +73,7 @@ export default function LunhuiUsersPage() {
         <span className="num admin-pair" title="本轮已抽次数 / 每轮格子总数">
           <b className="is-win">{record.draw_count ?? 0}</b>
           <span className="admin-pair-sep">/</span>
-          <b className="is-total">12</b>
+          <b className="is-total">16</b>
           <em>次</em>
         </span>
       ),
@@ -82,7 +82,7 @@ export default function LunhuiUsersPage() {
       title: '本轮状态',
       key: 'status',
       render: (_, record) =>
-        Number(record.draw_count ?? 0) >= 12 ? (
+        Number(record.draw_count ?? 0) >= 16 ? (
           <span className="admin-pill is-permit">已抽完</span>
         ) : (
           <span className="admin-pill is-fire">进行中</span>

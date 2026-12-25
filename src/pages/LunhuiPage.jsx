@@ -3,9 +3,9 @@
  *
  * 玩法规则全部由后端判定并持久化，前端只负责展示和动画：
  * 1. 先花 QB 买钥匙：10QB = 1 把，100QB = 11 把（多送 1 把）
- * 2. 4×4 棋盘外圈 12 格奖池，抽中即出池不重复；最后两格是自选格（王者武器 / 传说武器），开抽前必须先选好武器
- * 3. 每抽消耗的钥匙按斐波那契递增：1、2、3、5、8、13、21、34、55、89、144、233 把
- * 4. 抽中的武器由后端存入游戏仓库，CF点直接充入账户余额；12 格全部抽完后可以开启新一轮
+ * 2. 5×5 棋盘外圈 16 格奖池，抽中即出池不重复；最后两格是自选格（王者武器 / 传说武器），开抽前必须先选好武器
+ * 3. 每抽消耗的钥匙按斐波那契递增：1、2、3、5、8、13、21、34、55、89、144、233、377、610、987、1597 把
+ * 4. 抽中的武器由后端存入游戏仓库，CF点直接充入账户余额；16 格全部抽完后可以开启新一轮
  * 5. 抽中王者武器或传说武器（两个自选格）会登上全站中奖公告
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -190,7 +190,7 @@ export default function LunhuiPage() {
   // 跑马灯：从上次停下的格子接着转，随机连转 1~4 圈落到目标格；
   // 前面匀速，最后随机 5~8 步逐级拉开间隔做“减速停格”
   const sweepTo = (targetIndex, done) => {
-    const ringLen = data?.cells?.length || 12
+    const ringLen = data?.cells?.length || 16
     const laps = 1 + Math.floor(Math.random() * 4)
     const from = sweepPosRef.current < 0 ? 0 : sweepPosRef.current
     const dist = (targetIndex - from + ringLen) % ringLen
@@ -256,12 +256,12 @@ export default function LunhuiPage() {
     }
   }
 
-  // 开启新一轮：12 格全部抽完后可用（已抽到的奖品不会收回）
+  // 开启新一轮：16 格全部抽完后可用（已抽到的奖品不会收回）
   const handleReset = () => {
     if (busyRef.current) return
     modal.confirm({
       title: '确定要开启新一轮吗?',
-      content: '12 个奖品格会全部重置，两个自选格需要重新选择武器；已抽到的武器保留在仓库，CF点已充入账户。',
+      content: '16 个奖品格会全部重置，两个自选格需要重新选择武器；已抽到的武器保留在仓库，CF点已充入账户。',
       okText: '开启新一轮',
       cancelText: '再想想',
       onOk: async () => {
@@ -400,7 +400,7 @@ export default function LunhuiPage() {
       <PageHeader
         icon={<SyncOutlined />}
         title="轮回抽奖"
-        subtitle="外圈 12 格奖池抽中即出池 · 钥匙消耗逐抽递增 · 武器存仓库 CF点直充账户"
+        subtitle="外圈 16 格奖池抽中即出池 · 钥匙消耗逐抽递增 · 武器存仓库 CF点直充账户"
         extra={
           <>
             <Button icon={<DatabaseOutlined />} onClick={handleOpenWarehouse}>
@@ -492,7 +492,7 @@ export default function LunhuiPage() {
                 )
               })}
 
-              {/* 中央抽奖区（占内部 2×2 格） */}
+              {/* 中央抽奖区（占内部 3×3 格） */}
               <div className="lh-core">
                 <div className="lh-core-inner">
                   {finished ? (

@@ -77,7 +77,7 @@ const ENTRIES = [
   {
     to: '/lunhui',
     name: '轮回抽奖',
-    desc: '12 格奖池抽中即出池，钥匙消耗逐抽递增',
+    desc: '16 格奖池抽中即出池，钥匙消耗逐抽递增',
     icon: <SyncOutlined />,
     tone: 'red',
   },

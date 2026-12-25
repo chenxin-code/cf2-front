@@ -13,7 +13,7 @@
   align-items: start;
 }
 
-// ---------- 主舞台：4×4 奖池棋盘 ----------
+// ---------- 主舞台：5×5 奖池棋盘 ----------
 .lh-stage {
   .cf-panel();
   padding: 20px 22px 24px;
@@ -68,7 +68,7 @@
 
 .lh-board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -314,11 +314,11 @@
   }
 }
 
-// ---------- 棋盘中央：抽奖核心区（占内部 2×2 格） ----------
+// ---------- 棋盘中央：抽奖核心区（占内部 3×3 格） ----------
 .lh-core {
   position: relative;
-  grid-row: 2 / 4;
-  grid-column: 2 / 4;
+  grid-row: 2 / 5;
+  grid-column: 2 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -399,7 +399,7 @@
     box-shadow: none;
   }
 
-  // 12 格全部抽完后的“开启新一轮”按钮：换成青色，和抽奖区分开
+  // 16 格全部抽完后的“开启新一轮”按钮：换成青色，和抽奖区分开
   &.is-reset {
     color: #04202e;
     text-shadow: none;
@@ -830,7 +830,7 @@
   }
 
   .lh-board {
-    min-width: 560px;
+    min-width: 680px;
   }
 
   .lh-core {
