@@ -210,18 +210,17 @@ export default function HomePage() {
 
   // 点赞按钮文案：请求中 / 冷却倒计时 / 正常可点
   const cooling = cooldown > 0
-  // “点赞领”后面的 QB 用金币 logo 图标展示
+  // 正常可点时是“点赞领 [金币]”；冷却时把剩余秒数放在同一行（完整规则在 Tooltip 里）
   let likeText = (
     <>
-      点赞领 <QbIcon className="like-btn-text-icon" />
+      点赞领
+      <QbIcon className="like-btn-text-icon" />
     </>
   )
-  let likeSub = '每分钟可点 1 次'
   if (liking) {
     likeText = '点赞中...'
   } else if (cooling) {
-    likeText = '冷却中'
-    likeSub = `${cooldown} 秒后可再点赞`
+    likeText = `冷却中 ${cooldown}s`
   }
 
   const assetItems = [
@@ -301,7 +300,6 @@ export default function HomePage() {
             >
               <HeartIcon className="like-btn-icon" />
               <span className="like-btn-text">{likeText}</span>
-              <span className="like-btn-sub">{likeSub}</span>
             </button>
           </Tooltip>
         </div>

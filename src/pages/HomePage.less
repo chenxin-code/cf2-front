@@ -166,7 +166,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 6px;
   width: 132px;
   height: 132px;
   border: none;
@@ -197,24 +197,22 @@
   }
 
   .like-btn-icon {
-    font-size: 36px;
+    font-size: 42px;
     filter: drop-shadow(0 2px 6px rgba(120, 30, 0, 0.45));
   }
 
   .like-btn-text {
-    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 19px; // 汉字墨迹高度约等于字号，和 20px 金币的可见直径（18.75px）对齐
     font-weight: 800;
     letter-spacing: 1px;
   }
 
-  // “点赞领”后面的 QB 金币：比文字略大一点，默认基线位置已由 .qb-icon 的 vertical-align 对齐
+  // “点赞领”后面的 QB 金币：和文字一样高，间距由 .like-btn-text 的 gap 控制
   .like-btn-text-icon {
-    font-size: 16px;
-  }
-
-  .like-btn-sub {
-    font-size: 11px;
-    opacity: 0.85;
+    font-size: 20px;
   }
 }
 
@@ -442,11 +440,16 @@
     height: 112px;
 
     .like-btn-icon {
-      font-size: 28px;
+      font-size: 32px;
     }
 
     .like-btn-text {
-      font-size: 14px;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+    }
+
+    .like-btn-text-icon {
+      font-size: 18px;
     }
   }
 }
