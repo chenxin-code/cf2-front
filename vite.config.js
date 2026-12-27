@@ -10,10 +10,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // 监听 IPv4 回环 127.0.0.1：花生壳引擎拨的是 127.0.0.1:5173（默认只监听 [::1] 会连不上）
-    host: '127.0.0.1',
-    // 放行花生壳公网域名（Vite 默认只认 localhost 等本机 Host，陌生域名会返回 Blocked request）
-    allowedHosts: ['.eicp.fun'],
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8081',

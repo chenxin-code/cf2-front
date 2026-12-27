@@ -15,7 +15,7 @@
 ```
 cf2-front/
 ├─ index.html                      页面模板（只有一个 <div id="root">，React 把页面渲染进去）
-├─ vite.config.js                  Vite 配置：React 插件 + 5173 端口（监听 127.0.0.1）+ /api 代理到后端 8081 + 放行花生壳域名
+├─ vite.config.js                  Vite 配置：React 插件 + 5173 端口 + /api 代理到后端 8081
 ├─ package.json                    依赖清单（相当于后端的 pom.xml）
 ├─ public/
 │   └─ images/                     静态图片：logo、占卜/刮刮乐/宝箱的图片素材、默认头像等
@@ -109,25 +109,6 @@ npm run build      # 产物输出到 dist/ 目录（静态文件，交给 Nginx 
 npm run preview    # 本地预览打包结果
 ```
 
-### 4. 公网访问（可选，花生壳内网穿透）
-
-家里宽带没有公网 IP，所以用花生壳（hsk-cli）把本机 5173 端口映射到公网，长期映射：
-
-- 公网地址：<https://741a58c8d6e8.eicp.fun> → 本机 `127.0.0.1:5173`（公网 https，内网 http）
-- 映射由花生壳引擎提供（Windows 服务，开机自启）：`hsk-cli engine mapping list --format json` 查看，
-  `hsk-cli engine mapping delete 1798376493720713` 删除
-- 要让公网能打开，本机的 MySQL、后端 8081、前端 5173 都得在运行，缺一个都不行
-- 只映射了 5173，MySQL 3306 没有暴露到公网
-
-`vite.config.js` 里为此加了两项配置：
-
-| 配置 | 为什么需要 |
-|---|---|
-| `server.host: '127.0.0.1'` | 强制监听 IPv4 回环。Vite 默认只监听 `[::1]`（IPv6），而花生壳引擎拨的是 `127.0.0.1:5173`，不设会连不上（引擎日志报 `dial target tcp://127.0.0.1:5173 failed`）。设了以后本机 `http://localhost:5173` 照常能开 |
-| `server.allowedHosts: ['.eicp.fun']` | 放行花生壳域名。Vite 6 默认只认 localhost 等本机 Host，陌生域名请求会直接返回 `Blocked request. This host is not allowed.`，`.eicp.fun` 表示放行所有 `*.eicp.fun` 子域名 |
-
-以后换了花生壳域名，把 `.eicp.fun` 改成新域名的后缀即可。
-
 本地测试账号（来自本机 `cf2` 库）：
 
 | 身份 | 账号 | 密码 | 入口 |
@@ -144,7 +125,7 @@ npm run preview    # 本地预览打包结果
 | 地址 | 页面 | 主要功能 |
 |---|---|---|
 | `/` | 首页 | 站长公告、点赞领 QB、仓库概览、中奖公告、我的宝箱/仓库入口、点赞记录 |
-| `/shop` | 游戏商城 | 商品列表（QB / CF点 两种支付、折扣实时显示）、购买、我的购买记录 |
+| `/shop` | 游戏商城 | 商品列表（按价值从高到低排序，QB / CF点 两种支付、折扣实时显示）、购买、我的购买记录 |
 | `/zhanbu` | 占卜翻牌 | 买占卜球、选武器翻牌（3 张卡）、仓库、我的翻牌 / 购买记录、中奖公告 |
 | `/guaguale` | 刮刮乐 | 充值得 CF点 + 刮刮卡、刮卡、积分兑换武器、三类记录、中奖公告 |
 | `/shengcaibaoxiang` | 生财宝箱 | 买钥匙、开宝箱得 CF点（最高 88800）、开箱记录、购买记录、中奖公告 |
