@@ -53,15 +53,27 @@
     gap: 10px;
   }
 
-  // 每件武器一张卡片：深色底 + 武器横图 + 底部名称
+  // 每件武器一张卡片：深色底 + 武器横图 + 底部名称；有图时是按钮，点击看大图
   .warehouse-card {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     padding: 10px;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: rgba(8, 14, 28, 0.55);
+    color: inherit;
+    font: inherit;
     transition: transform 0.18s, border-color 0.18s;
+
+    &.is-previewable {
+      cursor: zoom-in;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 122, 26, 0.7);
+      outline-offset: 2px;
+    }
 
     &:hover {
       transform: translateY(-2px);
@@ -106,6 +118,27 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+// 大图预览弹窗：和武器卡片一样的深色渐变底，把图片放大展示
+.warehouse-preview-root {
+  .warehouse-preview-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 675 / 300;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
   }
 }
 
