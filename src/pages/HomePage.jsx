@@ -95,10 +95,16 @@ export default function HomePage() {
   const [home, setHome] = useState(null)
   const [loading, setLoading] = useState(true)
   const [liking, setLiking] = useState(false)
-  // 点赞冷却剩余秒数：> 0 时按钮禁用并显示倒计时，冷却中点击不会发请求
-  const [cooldown, setCooldown] = useState(0)
+  // 点赞冷却结束的时间戳（毫秒）：剩余秒数每次都用“结束时间 - 当前时间”现算，不靠每秒减 1。
+  // 切到后台标签页时浏览器会降频甚至暂停定时器，这样切回来数字依然准确
+  const [cooldownEnd, setCooldownEnd] = useState(0)
+  // 冷却期间每秒（以及切回前台时）自增一下，触发重新渲染来刷新剩余秒数
+  const [, setClockTick] = useState(0)
   const [warehouseOpen, setWarehouseOpen] = useState(false)
   const [recordsOpen, setRecordsOpen] = useState(false)
+
+  const cooling = cooldownEnd > Date.now()
+  const cooldown = cooling ? Math.ceil((cooldownEnd - Date.now()) / 1000) : 0
 
   // 用 ref 同步记下“请求进行中”：state 要等重新渲染才生效，ref 能挡住同一瞬间的连续点击
   const likingRef = useRef(false)
@@ -127,7 +133,7 @@ export default function HomePage() {
       const last = toNumber(res.data?.user?.lastdianzantime)
       const now = toNumber(res.data?.serverTime) || Math.floor(Date.now() / 1000)
       const left = last > 0 ? DIANZAN_COOLDOWN - (now - last) : 0
-      setCooldown(left > 0 ? Math.ceil(left) : 0)
+      setCooldownEnd(left > 0 ? Date.now() + left * 1000 : 0)
     } catch (error) {
       if (!silent) message.error(error.message)
     } finally {
@@ -140,12 +146,28 @@ export default function HomePage() {
     loadHome()
   }, [loadHome])
 
-  // 冷却倒计时：每秒减 1，减到 0 后定时器自动停掉、按钮恢复可点
+  // 冷却倒计时：定时器只负责触发重新渲染，剩余秒数始终按 cooldownEnd 现算。
+  // 切到后台时浏览器会降频/暂停定时器，所以切回前台时立刻刷新一次，避免倒计时卡住
   useEffect(() => {
-    if (cooldown <= 0) return undefined
-    const timer = setTimeout(() => setCooldown(cooldown - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [cooldown])
+    if (!cooling) return undefined
+    let timer = 0
+    const schedule = () => {
+      // 对齐到下一个整秒，让秒数刚好在整秒边界跳变
+      timer = setTimeout(() => {
+        setClockTick((n) => n + 1)
+        if (Date.now() < cooldownEnd) schedule()
+      }, Math.max(50, 1000 - (Date.now() % 1000)))
+    }
+    schedule()
+    const onVisible = () => {
+      if (!document.hidden) setClockTick((n) => n + 1)
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [cooling, cooldownEnd])
 
   // 点击“点赞领 QB”
   const handleDianzan = async () => {
@@ -158,7 +180,7 @@ export default function HomePage() {
       // res.data = { message: '点赞成功!获得xxqb', qbGained: 本次获得, qb: 最新余额 }
       const { message: tip, qbGained, qb } = res.data
       message.success(tip)
-      setCooldown(DIANZAN_COOLDOWN) // 点赞成功，进入 60 秒冷却
+      setCooldownEnd(Date.now() + DIANZAN_COOLDOWN * 1000) // 点赞成功，进入 60 秒冷却
 
       // 首页本地数据和 Redux 用同一组新值，保证两处“累计获得QB”一致
       const curUser = home?.user || {}
@@ -209,7 +231,6 @@ export default function HomePage() {
   const depot = home.depot || {}
 
   // 点赞按钮文案：请求中 / 冷却倒计时 / 正常可点
-  const cooling = cooldown > 0
   // 正常可点时是“点赞领 [金币]”；冷却时把剩余秒数放在同一行（完整规则在 Tooltip 里）
   let likeText = (
     <>
