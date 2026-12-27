@@ -8,7 +8,7 @@
  *    每次请求结束后才排下一次，切到后台标签页时暂停，切回来立即补拉
  * 3. 发送消息：不能为空、不能纯空格、最多 3000 字节（UTF-8）；后端会把敏感词替换成 **
  * 4. 站长（管理员）的消息特殊显示：[站长] 红色标记 + 站长头像
- * 5. 点击普通用户的头像，可以弹出 TA 的游戏仓库
+ * 5. 点击其他玩家的头像，可以弹出 TA 的游戏仓库；自己发的消息头像不可点
  */
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -100,6 +100,8 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, onViewDepot }) {
     <div className={`chat-msg ${admin ? 'is-admin' : ''} ${self ? 'is-self' : ''}`}>
       {admin ? (
         <UserAvatar head="/images/head/zhanzhang.jpg" size={38} alt="站长" loading="lazy" />
+      ) : self ? (
+        <UserAvatar head={msg.head} size={38} loading="lazy" />
       ) : (
         <Tooltip title="点击查看 TA 的游戏仓库">
           <button type="button" className="chat-avatar-btn" onClick={() => onViewDepot(msg)}>
