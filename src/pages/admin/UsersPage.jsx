@@ -252,7 +252,7 @@ export default function UsersPage() {
         <div className="admin-table-head">
           <div>
             <h2 className="admin-table-heading">用户信息</h2>
-            <p className="admin-table-desc">按注册时间从早到晚排列 · 可以查看密码、切换登录 / 点赞 / 聊天权限</p>
+            <p className="admin-table-desc">按注册时间从新到旧排列 · 可以查看密码、切换登录 / 点赞 / 聊天权限</p>
           </div>
         </div>
 
