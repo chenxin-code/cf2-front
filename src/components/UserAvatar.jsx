@@ -8,7 +8,7 @@
 import { resolveAvatar } from '../utils/format'
 import './UserAvatar.less'
 
-export default function UserAvatar({ head, size = 40, className = '', alt = '头像' }) {
+export default function UserAvatar({ head, size = 40, className = '', alt = '头像', loading }) {
   return (
     <img
       className={`user-avatar ${className}`}
@@ -16,6 +16,7 @@ export default function UserAvatar({ head, size = 40, className = '', alt = '头
       alt={alt}
       width={size}
       height={size}
+      loading={loading}
       style={{ width: size, height: size }}
     />
   )

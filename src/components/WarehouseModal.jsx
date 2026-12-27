@@ -9,10 +9,11 @@
  *   open    是否显示
  *   onClose 关闭回调
  *   depot   仓库对象 { cfdian, total, items: [{ item, count, image }] }；没加载完时传 null 也没关系
+ *   loading 是否正在加载（加载中显示 loading 占位，避免误显示“仓库空空如也”）
  *   title   弹窗标题
  */
 import { useState } from 'react'
-import { Modal } from 'antd'
+import { Modal, Spin } from 'antd'
 import AssetBar from './AssetBar'
 import { toNumber } from '../utils/format'
 import './WarehouseModal.less'
@@ -26,7 +27,7 @@ function WarehouseMedia({ item, image }) {
   return <img src={image} alt={item} loading="lazy" onError={() => setFailed(true)} />
 }
 
-export default function WarehouseModal({ open, onClose, depot, title = '我的游戏仓库' }) {
+export default function WarehouseModal({ open, onClose, depot, title = '我的游戏仓库', loading = false }) {
   const data = depot || {}
   const items = Array.isArray(data.items) ? data.items : []
 
@@ -52,22 +53,31 @@ export default function WarehouseModal({ open, onClose, depot, title = '我的�
       rootClassName="warehouse-modal-root"
     >
       <div className="warehouse-body">
-        <AssetBar items={summary} />
-
-        <div className="warehouse-section-title">已拥有的武器</div>
-        {tiles.length === 0 ? (
-          <div className="warehouse-empty">仓库里还空空如也，去商城或活动里搞点好装备吧</div>
-        ) : (
-          <div className="warehouse-grid">
-            {tiles.map((row) => (
-              <div className="warehouse-card" key={row.copyKey} title={row.item}>
-                <div className="warehouse-media">
-                  <WarehouseMedia item={row.item} image={row.image} />
-                </div>
-                <span className="warehouse-name">{row.item}</span>
-              </div>
-            ))}
+        {loading ? (
+          <div className="warehouse-loading">
+            <Spin />
+            <span>正在加载仓库...</span>
           </div>
+        ) : (
+          <>
+            <AssetBar items={summary} />
+
+            <div className="warehouse-section-title">已拥有的武器</div>
+            {tiles.length === 0 ? (
+              <div className="warehouse-empty">仓库里还空空如也，去商城或活动里搞点好装备吧</div>
+            ) : (
+              <div className="warehouse-grid">
+                {tiles.map((row) => (
+                  <div className="warehouse-card" key={row.copyKey} title={row.item}>
+                    <div className="warehouse-media">
+                      <WarehouseMedia item={row.item} image={row.image} />
+                    </div>
+                    <span className="warehouse-name">{row.item}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </Modal>
