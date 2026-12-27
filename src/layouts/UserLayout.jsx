@@ -5,17 +5,19 @@
  *   └──────────────────────────── 页脚 ─────────────────────────────────────────────┘
  *
  * 所有需要登录的前台页面都嵌套在这个布局里（见 App.jsx 的路由配置）。
- * 切换页面时只是中间的 <Outlet /> 变化，顶部导航不会重新渲染。
+ * 切换页面时只是中间的 <Outlet /> 变化，顶部导航不会重新挂载。
  */
-import { useRef } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { App, Dropdown } from 'antd'
 import {
   DownOutlined,
   KeyOutlined,
+  LeftOutlined,
   LogoutOutlined,
   PictureOutlined,
+  RightOutlined,
 } from '@ant-design/icons'
 import { logoutUser } from '../store/authSlice'
 import useMessageTop from '../hooks/useMessageTop'
@@ -40,11 +42,71 @@ export default function UserLayout() {
   const user = useSelector((state) => state.auth.user)
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   // App.useApp() 可以拿到带主题样式的 message / modal（antd v5 推荐用法）
   const { message, modal } = App.useApp()
   // 顶部导航的高度会随换行变化，实测后写到 --msg-top，让消息提示落在导航下方
   const headerRef = useRef(null)
   useMessageTop(headerRef)
+
+  // 导航菜单放不下时（窗口变窄）显示左右箭头，点击滚动菜单，做法同 build-react 的 demo 导航
+  const navWrapRef = useRef(null)
+  const navRef = useRef(null)
+  const [showArrows, setShowArrows] = useState(false)
+
+  useEffect(() => {
+    const wrap = navWrapRef.current
+    const nav = navRef.current
+    if (!wrap || !nav) return undefined
+    const checkOverflow = () => {
+      // 和 wrap 的总宽度比，而不是 nav.clientWidth：箭头出现后会占掉 nav 的宽度，拿它比较会来回抖动
+      setShowArrows(nav.scrollWidth > wrap.clientWidth)
+    }
+    checkOverflow()
+    // 窗口缩放、右侧余额位数变多都会改变导航可用宽度，用 ResizeObserver 统一监听
+    const observer = new ResizeObserver(checkOverflow)
+    observer.observe(wrap)
+    return () => observer.disconnect()
+  }, [])
+
+  // 路由变化（点页面里的卡片、浏览器后退、直接打开深层链接）或箭头刚出现时，
+  // 把高亮的当前菜单滚进可见区域，避免当前页被滚出视野
+  useEffect(() => {
+    const nav = navRef.current
+    const active = nav?.querySelector('.nav-link.is-active')
+    if (!active) return
+    const left = active.offsetLeft
+    const right = left + active.offsetWidth
+    if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollTo({ left: Math.max(left - 20, 0), behavior: 'smooth' })
+    }
+  }, [pathname, showArrows])
+
+  // 左箭头：滚到当前被左边缘遮住的那一项；已经在最左就回到 0
+  const scrollNavLeft = () => {
+    const nav = navRef.current
+    if (!nav) return
+    let target = null
+    nav.querySelectorAll('.nav-link').forEach((link) => {
+      if (link.offsetLeft < nav.scrollLeft) target = link
+    })
+    nav.scrollTo({ left: target ? Math.max(target.offsetLeft - 20, 0) : 0, behavior: 'smooth' })
+  }
+
+  // 右箭头：滚到当前被右边缘遮住的那一项，最多滚到最右端
+  const scrollNavRight = () => {
+    const nav = navRef.current
+    if (!nav) return
+    const rightEdge = nav.scrollLeft + nav.clientWidth
+    let left = nav.scrollWidth
+    for (const link of nav.querySelectorAll('.nav-link')) {
+      if (link.offsetLeft + link.offsetWidth > rightEdge) {
+        left = link.offsetLeft - 20
+        break
+      }
+    }
+    nav.scrollTo({ left: Math.min(left, nav.scrollWidth - nav.clientWidth), behavior: 'smooth' })
+  }
 
   // 点击头像下拉菜单
   const handleMenuClick = ({ key }) => {
@@ -84,19 +146,31 @@ export default function UserLayout() {
             </div>
           </Link>
 
-          {/* 导航菜单：点击切换页面；当前页高亮 */}
-          <nav className="user-nav">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+          {/* 导航菜单：点击切换页面；当前页高亮；放不下时出现左右箭头滚动 */}
+          <div className="nav-wrap" ref={navWrapRef}>
+            {showArrows && (
+              <button type="button" className="nav-arrow" aria-label="向左滚动菜单" onClick={scrollNavLeft}>
+                <LeftOutlined />
+              </button>
+            )}
+            <nav className="user-nav" ref={navRef}>
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+            {showArrows && (
+              <button type="button" className="nav-arrow" aria-label="向右滚动菜单" onClick={scrollNavRight}>
+                <RightOutlined />
+              </button>
+            )}
+          </div>
 
           <div className="user-header-right">
             {/* QB / CF点 余额：来自 Redux 里的用户信息 */}

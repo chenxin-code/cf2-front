@@ -62,7 +62,40 @@
     }
   }
 
+  .nav-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  // 左右滚动箭头：只在菜单放不下时出现（见 UserLayout.jsx 的 showArrows）
+  .nav-arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-3);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      color: var(--text-1);
+      background: rgba(124, 158, 255, 0.09);
+    }
+  }
+
   .user-nav {
+    // 需要定位，links 的 offsetLeft 才是相对滚动容器算的
+    position: relative;
     flex: 1;
     min-width: 0;
     display: flex;
@@ -190,7 +223,7 @@
       gap: 10px 12px;
     }
 
-    .user-nav {
+    .nav-wrap {
       order: 3;
       flex-basis: 100%;
     }
