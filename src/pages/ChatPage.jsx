@@ -10,10 +10,10 @@
  * 4. 站长（管理员）的消息特殊显示：[站长] 红色标记 + 站长头像
  * 5. 点击其他玩家的头像，可以弹出 TA 的游戏仓库；自己发的消息头像不可点
  */
-import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { App, Button, Input, Spin, Tooltip } from 'antd'
+import { App, Button, Input, Spin } from 'antd'
 import {
   CommentOutlined,
   DatabaseOutlined,
@@ -24,107 +24,18 @@ import {
   WarningOutlined,
 } from '@ant-design/icons'
 import { api } from '../api'
+import ChatMessage from '../components/ChatMessage'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import UserAvatar from '../components/UserAvatar'
 import WarehouseModal from '../components/WarehouseModal'
+import {
+  MSG_COUNT_CONFIG,
+  POLL_INTERVAL,
+  formatChatDay,
+  isAdminMessage,
+} from '../utils/chat'
 import './ChatPage.less'
-
-// 与后端保持一致：聊天内容最多 3000 个 UTF-8 字节（一个汉字占 3 字节）
-const MAX_MSG_BYTES = 3000
-// 轮询间隔：2 秒问一次后端有没有新消息
-const POLL_INTERVAL = 2000
-
-const encoder = new TextEncoder()
-
-/** 按 UTF-8 字节数统计长度（和后端校验规则一致，不能直接用 JS 的字符数） */
-function utf8Bytes(text) {
-  return encoder.encode(text).length
-}
-
-/** 超出字节上限时按字符截断到刚好不超过上限 */
-function clampByBytes(text, maxBytes) {
-  if (utf8Bytes(text) <= maxBytes) return text
-  let used = 0
-  let result = ''
-  for (const ch of text) {
-    const code = ch.codePointAt(0)
-    const size = code <= 0x7f ? 1 : code <= 0x7ff ? 2 : code <= 0xffff ? 3 : 4
-    if (used + size > maxBytes) break
-    used += size
-    result += ch
-  }
-  return result
-}
-
-// TextArea 的计数/截断配置：showCount 按字节统计，超长粘贴自动截断（和旧的 maxLength=1000 字符不同）
-const MSG_COUNT_CONFIG = {
-  show: ({ count, maxLength }) => `${count} / ${maxLength} 字节`,
-  max: MAX_MSG_BYTES,
-  strategy: utf8Bytes,
-  exceedFormatter: (value, { max }) => clampByBytes(value, max),
-}
-
-/** 判断一条消息是不是站长发的（userid = -1 或者 is_zhanzhang = 1） */
-function isAdminMessage(msg) {
-  return Number(msg.userid) === -1 || Number(msg.is_zhanzhang) === 1
-}
-
-const pad2 = (n) => String(n).padStart(2, '0')
-
-/** 聊天时间：今天只显示“时:分”，今年显示“月-日 时:分”，跨年再带上年份 */
-function formatChatTime(seconds) {
-  if (!seconds) return '—'
-  const d = new Date(Number(seconds) * 1000)
-  const now = new Date()
-  const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`
-  if (d.toDateString() === now.toDateString()) return hm
-  const md = `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${hm}`
-  return d.getFullYear() === now.getFullYear() ? md : `${d.getFullYear()}-${md}`
-}
-
-/** 日期分隔线用的日期文字，如 2026-12-27 */
-function formatChatDay(seconds) {
-  const d = new Date(Number(seconds) * 1000)
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
-}
-
-/*
- * 单条消息组件。
- * 用 React.memo 包一层：轮询到新消息只追加新节点，历史消息的 props 没变就不会重新渲染（消息多时省性能）。
- */
-const ChatMessage = memo(function ChatMessage({ msg, myId, onViewDepot }) {
-  const admin = isAdminMessage(msg)
-  const self = !admin && myId != null && Number(msg.userid) === Number(myId)
-  return (
-    <div className={`chat-msg ${admin ? 'is-admin' : ''} ${self ? 'is-self' : ''}`}>
-      {admin ? (
-        <UserAvatar head="/images/head/zhanzhang.jpg" size={38} alt="站长" loading="lazy" />
-      ) : self ? (
-        <UserAvatar head={msg.head} size={38} loading="lazy" />
-      ) : (
-        <Tooltip title="点击查看 TA 的游戏仓库">
-          <button type="button" className="chat-avatar-btn" onClick={() => onViewDepot(msg)}>
-            <UserAvatar head={msg.head} size={38} loading="lazy" />
-          </button>
-        </Tooltip>
-      )}
-
-      <div className="chat-msg-body">
-        <div className="chat-msg-meta">
-          <span className="chat-msg-user">{msg.username}</span>
-          {/* 后端给站长消息返回的用户名本来就是“站长”，这里就不重复再挂一个「站长」标记 */}
-          {admin && msg.username !== '站长' ? (
-            <span className="chat-tag is-admin">站长</span>
-          ) : null}
-          {self ? <span className="chat-tag is-self">我</span> : null}
-          <span className="chat-msg-time num">{formatChatTime(msg.sendtime)}</span>
-        </div>
-        <div className="chat-msg-bubble">{msg.message}</div>
-      </div>
-    </div>
-  )
-})
 
 export default function ChatPage() {
   const [info, setInfo] = useState(null) // 聊天室说明 { notice }
