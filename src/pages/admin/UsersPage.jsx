@@ -5,7 +5,7 @@
  * 1. 按 用户名（模糊）、用户ID、登录/点赞/聊天权限、注册时间段 筛选用户（分页，每页 10 条）
  * 2. 点击用户头像可查看 TA 的游戏仓库（复用聊天室、中奖公告共用的 WarehouseModal）
  * 3. 查看用户密码：默认圆点遮住，点眼睛图标切换显示 / 隐藏（对应 cf2_user.showpassword 字段）
- * 4. 「累计获得QB」「点赞次数」点表头走后端排序（sortBy / sortOrder），默认按注册时间倒序
+ * 4. 「武器总数」「累计获得QB」「点赞次数」点表头走后端排序（sortBy / sortOrder），默认按注册时间倒序
  * 5. 一键修改用户的三种权限：登录权限 loginroot、点赞权限 dianzanroot、聊天权限 chatroot
  *    （后端会把 1 改成 0、0 改成 1，也就是“允许 ⇄ 禁止”来回切换）
  */
@@ -194,6 +194,18 @@ export default function UsersPage() {
       },
     },
     {
+      title: '武器总数',
+      dataIndex: 'total',
+      sorter: true,
+      sortOrder: query.sortBy === 'total' ? (query.sortOrder === 'asc' ? 'ascend' : 'descend') : null,
+      render: (value) => (
+        <span className="num admin-num-purple">
+          {value ?? 0}
+          <span className="admin-unit">件</span>
+        </span>
+      ),
+    },
+    {
       title: 'QB',
       dataIndex: 'qb',
       render: (value) => <span className="num admin-num-orange">{value ?? 0}</span>,
@@ -313,7 +325,7 @@ export default function UsersPage() {
           <div>
             <h2 className="admin-table-heading">用户信息</h2>
             <p className="admin-table-desc">
-              默认按注册时间从新到旧排列 · 点头像查看仓库、点眼睛看密码，累计获得QB / 点赞次数可点表头排序
+              默认按注册时间从新到旧排列 · 点头像查看仓库、点眼睛看密码，武器总数 / 累计获得QB / 点赞次数可点表头排序
             </p>
           </div>
         </div>
