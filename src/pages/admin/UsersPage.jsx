@@ -3,16 +3,20 @@
  *
  * 功能：
  * 1. 按 用户名（模糊）、用户ID、登录/点赞/聊天权限、注册时间段 筛选用户（分页，每页 10 条）
- * 2. 查看用户密码：默认显示圆点遮住，点“显示 / 隐藏”切换（对应 cf2_user.showpassword 字段）
- * 3. 一键修改用户的三种权限：登录权限 loginroot、点赞权限 dianzanroot、聊天权限 chatroot
+ * 2. 点击用户头像可查看 TA 的游戏仓库（复用聊天室、中奖公告共用的 WarehouseModal）
+ * 3. 查看用户密码：默认圆点遮住，点眼睛图标切换显示 / 隐藏（对应 cf2_user.showpassword 字段）
+ * 4. 「累计获得QB」「点赞次数」点表头走后端排序（sortBy / sortOrder），默认按注册时间倒序
+ * 5. 一键修改用户的三种权限：登录权限 loginroot、点赞权限 dianzanroot、聊天权限 chatroot
  *    （后端会把 1 改成 0、0 改成 1，也就是“允许 ⇄ 禁止”来回切换）
  */
-import { useCallback, useEffect, useState } from 'react'
-import { App, Button, DatePicker, Input, Pagination, Select, Spin, Table } from 'antd'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { App, Button, DatePicker, Input, Pagination, Select, Spin, Table, Tooltip } from 'antd'
+import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
 import { api } from '../../api'
 import { formatTime } from '../../utils/format'
 import UserAvatar from '../../components/UserAvatar'
+import WarehouseModal from '../../components/WarehouseModal'
 import AdminFilterBar, { FilterItem } from './AdminFilterBar'
 import './AdminPages.less'
 
@@ -45,6 +49,10 @@ export default function UsersPage() {
   const [loading, setLoading] = useState(false)
   const [shownPasswords, setShownPasswords] = useState({}) // 哪些行的密码正被“显示”：{ [userid]: true }
   const [togglingKey, setTogglingKey] = useState('') // 正在修改权限的按钮：`${userid}-${field}`
+  // 仓库弹窗：{ open, title, depot, loading }
+  const [depotModal, setDepotModal] = useState({ open: false, title: '', depot: null, loading: false })
+  // 查看仓库的请求序号：连续点不同头像时只认最后一次请求的结果
+  const depotReqRef = useRef(0)
   const { message, modal } = App.useApp()
 
   const fetchData = useCallback(async () => {
@@ -82,10 +90,41 @@ export default function UsersPage() {
 
   const handlePageChange = (nextPage) => setQuery((prev) => ({ ...prev, page: nextPage }))
 
+  // 表头排序：把 antd 的 ascend/descend 翻译成后端认识的 asc/desc，并回到第 1 页
+  const handleTableChange = (_, __, sorter) => {
+    const sortBy = sorter.order ? sorter.field : ''
+    const sortOrder = sorter.order === 'ascend' ? 'asc' : sorter.order === 'descend' ? 'desc' : ''
+    setQuery((prev) => ({ ...prev, page: 1, sortBy, sortOrder }))
+  }
+
   // 切换某一行密码的“显示 / 隐藏”
   const togglePassword = (userid) => {
     setShownPasswords((prev) => ({ ...prev, [userid]: !prev[userid] }))
   }
+
+  // 点击用户头像 → 查看 TA 的游戏仓库（和聊天室、中奖公告口径一致）
+  const handleViewDepot = useCallback(
+    async (record) => {
+      const reqId = ++depotReqRef.current
+      setDepotModal({ open: true, title: `「${record.username}」的游戏仓库`, depot: null, loading: true })
+      try {
+        const res = await api.adminDepot(record.userid)
+        if (reqId !== depotReqRef.current) return
+        setDepotModal((prev) => ({ ...prev, depot: res.data, loading: false }))
+      } catch (error) {
+        if (reqId !== depotReqRef.current) return
+        setDepotModal((prev) => ({ ...prev, open: false, loading: false }))
+        message.error(error.message)
+      }
+    },
+    [message]
+  )
+
+  // 关闭仓库弹窗：请求序号加一，关掉后才回来的请求结果就直接丢弃
+  const closeDepotModal = useCallback(() => {
+    depotReqRef.current += 1
+    setDepotModal((prev) => ({ ...prev, open: false }))
+  }, [])
 
   // 修改权限：弹窗确认 → 调接口（后端自动翻转）→ 刷新当前页
   const handleToggleRoot = (record, field, label, allowed) => {
@@ -121,7 +160,11 @@ export default function UsersPage() {
       dataIndex: 'username',
       render: (value, record) => (
         <span className="admin-user-cell">
-          <UserAvatar head={record.head} size={26} />
+          <Tooltip title="点击查看 TA 的游戏仓库">
+            <button type="button" className="admin-avatar-btn" onClick={() => handleViewDepot(record)}>
+              <UserAvatar head={record.head} size={26} loading="lazy" />
+            </button>
+          </Tooltip>
           <span className="admin-username">{value}</span>
         </span>
       ),
@@ -136,9 +179,16 @@ export default function UsersPage() {
             <span className={`users-password-text num ${visible ? 'is-visible' : ''}`}>
               {visible ? value || '—' : '••••••••'}
             </span>
-            <Button type="link" size="small" onClick={() => togglePassword(record.userid)}>
-              {visible ? '隐藏' : '显示'}
-            </Button>
+            <Tooltip title={visible ? '隐藏密码' : '显示密码'}>
+              <Button
+                type="text"
+                size="small"
+                className="users-eye-btn"
+                icon={visible ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+                aria-label={visible ? '隐藏密码' : '显示密码'}
+                onClick={() => togglePassword(record.userid)}
+              />
+            </Tooltip>
           </span>
         )
       },
@@ -149,13 +199,23 @@ export default function UsersPage() {
       render: (value) => <span className="num admin-num-orange">{value ?? 0}</span>,
     },
     {
+      title: 'CF点',
+      dataIndex: 'cfdian',
+      render: (value) => <span className="num admin-num-cyan">{value ?? 0}</span>,
+    },
+    {
       title: '累计获得QB',
       dataIndex: 'leijihuode_qb',
+      sorter: true,
+      sortOrder:
+        query.sortBy === 'leijihuode_qb' ? (query.sortOrder === 'asc' ? 'ascend' : 'descend') : null,
       render: (value) => <span className="num admin-num-gold">{value ?? 0}</span>,
     },
     {
       title: '点赞次数',
       dataIndex: 'dianzancount',
+      sorter: true,
+      sortOrder: query.sortBy === 'dianzancount' ? (query.sortOrder === 'asc' ? 'ascend' : 'descend') : null,
       render: (value) => <span className="num admin-num-purple">{value ?? 0}</span>,
     },
     {
@@ -252,7 +312,9 @@ export default function UsersPage() {
         <div className="admin-table-head">
           <div>
             <h2 className="admin-table-heading">用户信息</h2>
-            <p className="admin-table-desc">按注册时间从新到旧排列 · 可以查看密码、切换登录 / 点赞 / 聊天权限</p>
+            <p className="admin-table-desc">
+              默认按注册时间从新到旧排列 · 点头像查看仓库、点眼睛看密码，累计获得QB / 点赞次数可点表头排序
+            </p>
           </div>
         </div>
 
@@ -263,6 +325,7 @@ export default function UsersPage() {
             rowKey="userid"
             columns={columns}
             dataSource={result.list || []}
+            onChange={handleTableChange}
             pagination={false}
             scroll={{ x: 'max-content' }}
             locale={{ emptyText: '没有符合条件的用户' }}
@@ -282,6 +345,15 @@ export default function UsersPage() {
             onChange={handlePageChange}
           />
         </div>
+
+        {/* 查看用户仓库弹窗（与聊天室、中奖公告共用） */}
+        <WarehouseModal
+          open={depotModal.open}
+          onClose={closeDepotModal}
+          depot={depotModal.depot}
+          title={depotModal.title || '游戏仓库'}
+          loading={depotModal.loading}
+        />
       </section>
     </div>
   )
