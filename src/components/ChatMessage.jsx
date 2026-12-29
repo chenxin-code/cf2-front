@@ -19,6 +19,8 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
   const admin = isAdminMessage(msg)
   // 前台：自己发的普通消息靠右；后台站长视角：站长自己发的消息靠右
   const self = adminView ? admin : !admin && myId != null && Number(msg.userid) === Number(myId)
+  // 站长发放的 CDKEY 是否已被兑换（后端 messages 接口关联 cf2_cdkey 返回 cdkey / redeemtime）
+  const redeemedCdkey = isRedeemedCdkeyMessage(msg)
   return (
     <div className={`chat-msg ${admin ? 'is-admin' : ''} ${self ? 'is-self' : ''}`}>
       {admin ? (
@@ -39,15 +41,17 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
           {/* 后端给站长消息返回的用户名本来就是“站长”，这里就不重复再挂一个「站长」标记 */}
           {admin && msg.username !== '站长' ? <span className="chat-tag is-admin">站长</span> : null}
           {self ? <span className="chat-tag is-self">我</span> : null}
-          {/* 站长发放的 CDKEY 若已被兑换，给这条消息挂「已兑换」标记，悬停可见兑换人和具体 CDKEY */}
-          {isRedeemedCdkeyMessage(msg) ? (
+          <span className="chat-msg-time num">{formatChatTime(msg.sendtime)}</span>
+        </div>
+        {/* 已兑换的发放消息：把「已兑换」印章贴在消息框右上角，悬停可见兑换人和具体 CDKEY */}
+        <div className={`chat-msg-bubble ${redeemedCdkey ? 'is-redeemed' : ''}`}>
+          {redeemedCdkey ? (
             <Tooltip title={`玩家「${msg.redeemed_by || '未知'}」已兑换 ${msg.cdkey}`}>
               <span className="chat-tag is-redeemed">已兑换</span>
             </Tooltip>
           ) : null}
-          <span className="chat-msg-time num">{formatChatTime(msg.sendtime)}</span>
+          {msg.message}
         </div>
-        <div className="chat-msg-bubble">{msg.message}</div>
       </div>
     </div>
   )
