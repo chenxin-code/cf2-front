@@ -43,7 +43,7 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
           {self ? <span className="chat-tag is-self">我</span> : null}
           <span className="chat-msg-time num">{formatChatTime(msg.sendtime)}</span>
         </div>
-        {/* 已兑换的发放消息：把「已兑换」印章贴在消息框右上角，悬停可见兑换人和具体 CDKEY */}
+        {/* 已兑换的发放消息：气泡内嵌一个「已兑换」印章（样式参照轮回抽奖的「已抽中」印章），悬停显示兑换人和具体 CDKEY */}
         <div className={`chat-msg-bubble ${redeemedCdkey ? 'is-redeemed' : ''}`}>
           {redeemedCdkey ? (
             <Tooltip title={`玩家「${msg.redeemed_by || '未知'}」已兑换 ${msg.cdkey}`}>
