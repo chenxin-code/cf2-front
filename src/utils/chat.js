@@ -44,6 +44,16 @@ export function isAdminMessage(msg) {
   return Number(msg.userid) === -1 || Number(msg.is_zhanzhang) === 1
 }
 
+/** 判断是不是「玩家成功兑换 CDKEY」的站长通知：收到它时要刷新已加载消息里的「已兑换」标记 */
+export function isCdkeyRedeemNotice(msg) {
+  return isAdminMessage(msg) && typeof msg.message === 'string' && msg.message.includes('【CDKEY兑换】')
+}
+
+/** 判断一条站长发放 CDKEY 的消息是否已被兑换（后端 messages 接口关联 cf2_cdkey 返回 cdkey / redeemtime） */
+export function isRedeemedCdkeyMessage(msg) {
+  return isAdminMessage(msg) && typeof msg.cdkey === 'string' && msg.redeemtime != null
+}
+
 const pad2 = (n) => String(n).padStart(2, '0')
 
 /** 聊天时间：今天只显示“时:分”，今年显示“月-日 时:分”，跨年再带上年份 */

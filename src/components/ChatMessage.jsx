@@ -13,7 +13,7 @@
 import { memo } from 'react'
 import { Tooltip } from 'antd'
 import UserAvatar from './UserAvatar'
-import { formatChatTime, isAdminMessage } from '../utils/chat'
+import { formatChatTime, isAdminMessage, isRedeemedCdkeyMessage } from '../utils/chat'
 
 const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, onViewDepot }) {
   const admin = isAdminMessage(msg)
@@ -39,6 +39,12 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
           {/* 后端给站长消息返回的用户名本来就是“站长”，这里就不重复再挂一个「站长」标记 */}
           {admin && msg.username !== '站长' ? <span className="chat-tag is-admin">站长</span> : null}
           {self ? <span className="chat-tag is-self">我</span> : null}
+          {/* 站长发放的 CDKEY 若已被兑换，给这条消息挂「已兑换」标记，悬停可见兑换人和具体 CDKEY */}
+          {isRedeemedCdkeyMessage(msg) ? (
+            <Tooltip title={`玩家「${msg.redeemed_by || '未知'}」已兑换 ${msg.cdkey}`}>
+              <span className="chat-tag is-redeemed">已兑换</span>
+            </Tooltip>
+          ) : null}
           <span className="chat-msg-time num">{formatChatTime(msg.sendtime)}</span>
         </div>
         <div className="chat-msg-bubble">{msg.message}</div>

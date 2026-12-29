@@ -21,6 +21,7 @@ import {
   POLL_INTERVAL,
   formatChatDay,
   isAdminMessage,
+  isCdkeyRedeemNotice,
 } from '../../utils/chat'
 import '../ChatPage.less'
 import './AdminChatPage.less'
@@ -55,12 +56,24 @@ export default function AdminChatPage() {
     maxIdRef.current = Number(list[list.length - 1].id)
     // 按 id 去重，防止发送后立即拉取与定时轮询同时返回同一条消息
     const fresh = list.filter((item) => !seenIdsRef.current.has(item.id))
-    if (fresh.length === 0) return
-    fresh.forEach((item) => seenIdsRef.current.add(item.id))
-    setMessages((prev) => [...prev, ...fresh])
-    // 用户正在往上翻历史消息时，不强行滚动，只累计“有新消息”的条数
-    if (!stickRef.current) {
-      setUnreadCount((count) => count + fresh.length)
+    if (fresh.length > 0) {
+      fresh.forEach((item) => seenIdsRef.current.add(item.id))
+      setMessages((prev) => [...prev, ...fresh])
+      // 用户正在往上翻历史消息时，不强行滚动，只累计“有新消息”的条数
+      if (!stickRef.current) {
+        setUnreadCount((count) => count + fresh.length)
+      }
+    }
+    // 与前台聊天室一致：收到 CDKEY 兑换通知时重拉全量，给之前已加载的「站长发放」消息补上「已兑换」标记。
+    // 用 list（而不是去重后的 fresh）判断，避免并发拉取导致这次刷新被跳过。
+    if (list.some(isCdkeyRedeemNotice)) {
+      const full = await api.adminChatMessages(0)
+      const all = full.data || []
+      all.forEach((item) => seenIdsRef.current.add(item.id))
+      if (all.length > 0) {
+        maxIdRef.current = Math.max(maxIdRef.current, Number(all[all.length - 1].id))
+      }
+      setMessages(all)
     }
   }, [])
 
