@@ -7,7 +7,7 @@
  *   timeField 时间字段名，例如 'fanpaitime'
  *   formatText 函数：把一条公告转成展示文字，例如 (item) => "恭喜用户「xx」获得了AK47-火麒麟"
  *   title     面板标题，默认“中奖公告”
- *   adminView 是否站在站长视角（后台首页为 true：没有“我”的概念，点头像走后台仓库接口）
+ *   adminView 是否站在站长视角（后台首页为 true：没有“我”的概念，点头像走后台仓库接口，空态文案也不带引流话术）
  *
  * 头像交互与聊天室保持一致：
  *   - 自己的中奖记录：头像不可点，并标注「我」（与聊天室“自己发的消息头像不可点”口径一致）
@@ -81,7 +81,9 @@ export default function GonggaoPanel({ items = [], timeField, formatText, title 
       </div>
       <div className="gonggao-list">
         {items.length === 0 ? (
-          <div className="gonggao-empty">暂时还没有人中奖上榜，快来试试手气吧</div>
+          <div className="gonggao-empty">
+            {adminView ? '暂时还没有人中奖上榜' : '暂时还没有人中奖上榜，快来试试手气吧'}
+          </div>
         ) : (
           items.map((item) => {
             // 前台按 userid 判断是不是自己；后台站长视角不套用“我”（站长不会出现在用户中奖榜里）

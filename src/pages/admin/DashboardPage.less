@@ -31,15 +31,26 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 13px 14px;
   border-radius: 12px;
   background: rgba(8, 14, 28, 0.55);
   border: 1px solid var(--line);
-  transition: transform 0.18s, border-color 0.18s;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
 
   &:hover {
     transform: translateY(-2px);
-    border-color: var(--line-strong);
+    border-color: var(--tone);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+
+    .dash-card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+      color: var(--tone);
+    }
   }
 
   &.tone-cyan {
@@ -115,6 +126,17 @@
   color: var(--text-2);
   letter-spacing: 0.4px;
   white-space: nowrap;
+}
+
+// 可点击卡片右侧的跳转小箭头：平时淡出，悬停时滑入提示“这里能点”
+.dash-card-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-3);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 0.18s, transform 0.18s, color 0.18s;
 }
 
 // ---------- 最新中奖面板 ----------
