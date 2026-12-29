@@ -61,6 +61,50 @@
     color: var(--gold);
   }
 
+  /* 与聊天室 .chat-avatar-btn 保持一致的头像按钮样式 */
+  .gonggao-avatar-btn {
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 0;
+    transition: box-shadow 0.18s, transform 0.18s;
+
+    .user-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 2px rgba(58, 214, 255, 0.55);
+    }
+  }
+
+  /* 自己的头像不可点：青色描边做区分，避免误以为可以点开 */
+  .gonggao-avatar-self {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 0;
+
+    .user-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px rgba(58, 214, 255, 0.55);
+    }
+  }
+
+  /* 与聊天室 .chat-tag.is-self 保持一致的「我」标签 */
+  .gonggao-self-tag {
+    .cf-pill();
+    margin: 0 4px;
+    color: var(--cyan);
+    background: rgba(58, 214, 255, 0.12);
+    border: 1px solid rgba(58, 214, 255, 0.32);
+  }
+
   .gonggao-time {
     flex-shrink: 0;
     font-size: 11px;

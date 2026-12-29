@@ -156,6 +156,7 @@ export default function DashboardPage() {
             timeField={panel.timeField}
             formatText={panel.formatText}
             title={panel.title}
+            adminView
           />
         ))}
       </div>
