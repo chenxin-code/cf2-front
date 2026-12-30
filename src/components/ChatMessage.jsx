@@ -148,6 +148,13 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
               overlayClassName="chat-redeem-popover"
             >
               <span className="chat-tag is-redeemed" tabIndex={0}>
+                {/* 已兑换标签前的兑换人头像：尺寸很小，统一只做展示，不支持点击查看仓库 */}
+                <UserAvatar
+                  head={msg.redeemed_head}
+                  size={16}
+                  className="chat-redeem-badge-avatar"
+                  loading="lazy"
+                />
                 已兑换
               </span>
             </Popover>
