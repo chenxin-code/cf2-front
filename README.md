@@ -35,41 +35,54 @@ cf2-front/
    │   ├─ RequireAuth.jsx          路由守卫：没登录就跳登录页；已登录再进登录/注册页就跳回首页
    │   ├─ UserLayout.jsx (+.less)  前台外壳：顶部导航 + 页脚
    │   └─ AdminLayout.jsx (+.less) 后台外壳：左侧菜单 + 顶栏
-   ├─ components/                  可复用小组件（每个组件配一个同名 .less）
-   │   ├─ PageHeader.jsx           页面顶部标题区
-   │   ├─ PageLoading.jsx          全屏加载中
-   │   ├─ UserAvatar.jsx           用户头像（没有头像时显示默认图）
-   │   ├─ AssetBar.jsx             资产数字条（QB / CF点 / 钥匙 ...）
-   │   ├─ NoticeBanner.jsx         顶部公告/活动说明条
-   │   ├─ GonggaoPanel.jsx         中奖公告面板
-   │   ├─ WarehouseModal.jsx       游戏仓库弹窗
-   │   └─ RecordsModal.jsx         我的记录弹窗（带标签页 + 分页）
+   ├─ components/                  可复用小组件（除 ChatMessage 复用 ChatPage.less 外，每个组件配一个同名 .less）
+   │   ├─ PageHeader.jsx (+.less)  页面顶部标题区
+   │   ├─ PageLoading.jsx (+.less) 全屏加载中
+   │   ├─ UserAvatar.jsx (+.less)  用户头像（没有头像时显示默认图）
+   │   ├─ AssetBar.jsx (+.less)    资产数字条（QB / CF点 / 钥匙 ...）
+   │   ├─ NoticeBanner.jsx (+.less) 顶部公告/活动说明条
+   │   ├─ GonggaoPanel.jsx (+.less) 中奖公告面板
+   │   ├─ WarehouseModal.jsx (+.less) 游戏仓库弹窗
+   │   ├─ RecordsModal.jsx (+.less) 我的记录弹窗（带标签页 + 分页）
+   │   ├─ ChatMessage.jsx          聊天室单条消息（前台与后台站长聊天室共用，消息气泡样式在 ChatPage.less）
+   │   ├─ CfIcon.jsx (+.less)      CF点 图标（青色六边形徽章）
+   │   ├─ HeartIcon.jsx (+.less)   点赞爱心图标
+   │   └─ QbIcon.jsx (+.less)      QB 金币图标
    ├─ constants/
    │   └─ adminRecords.jsx         后台 13 种流水记录的筛选条件、表格列配置
-   ├─ utils/format.js              时间戳格式化、图片地址转换等小工具
+   ├─ utils/
+   │   ├─ format.js                时间戳格式化、图片地址转换等小工具
+   │   └─ chat.js                  聊天室前后台共用工具（字节长度限制、轮询间隔、站长/已兑换消息判定等）
    └─ pages/
       ├─ auth/                     登录 / 注册 / 管理员登录 / 改密码 / 设置头像
-      ├─ HomePage.jsx              首页（点赞、仓库概览、公告、中奖公告）
-      ├─ ShopPage.jsx              游戏商城
-      ├─ ZhanbuPage.jsx            占卜翻牌
-      ├─ GuagualePage.jsx          刮刮乐
-      ├─ BaoxiangPage.jsx          生财宝箱
-      ├─ LunhuiPage.jsx            轮回抽奖（16 格奖池、自选武器、钥匙递增消耗）
-      ├─ CdkeyPage.jsx             CDKEY 兑换（输入 CDKEY 兑换 QB）
-      ├─ ChatPage.jsx              聊天室
+      │   ├─ AuthLayout.jsx (+.less) 登录注册页共用外壳
+      │   ├─ AuthPages.less        登录 / 注册 / 改密码等表单页共用样式
+      │   ├─ LoginPage.jsx         普通用户登录
+      │   ├─ RegisterPage.jsx      用户注册
+      │   ├─ AdminLoginPage.jsx    管理员登录（只需密码）
+      │   ├─ PasswordPage.jsx      修改密码
+      │   └─ AvatarPage.jsx        设置头像
+      ├─ HomePage.jsx (+.less)     首页（点赞、仓库概览、公告、中奖公告）
+      ├─ ShopPage.jsx (+.less)     游戏商城
+      ├─ ZhanbuPage.jsx (+.less)   占卜翻牌
+      ├─ GuagualePage.jsx (+.less) 刮刮乐
+      ├─ BaoxiangPage.jsx (+.less) 生财宝箱
+      ├─ LunhuiPage.jsx (+.less)   轮回抽奖（16 格奖池、自选武器、钥匙递增消耗）
+      ├─ CdkeyPage.jsx (+.less)    CDKEY 兑换（输入 CDKEY 兑换 QB）
+      ├─ ChatPage.jsx (+.less)     聊天室
       └─ admin/                    后台管理页面
-         ├─ DashboardPage.jsx      控制台（数据概览）
+         ├─ DashboardPage.jsx (+.less) 控制台（数据概览）
          ├─ UsersPage.jsx          用户信息（看密码、改权限）
          ├─ DepotsPage.jsx         仓库信息
          ├─ ZhanbuUsersPage.jsx    占卜信息
          ├─ GuagualeUsersPage.jsx  刮刮乐信息
          ├─ BaoxiangUsersPage.jsx  生财宝箱信息
          ├─ LunhuiUsersPage.jsx    轮回抽奖信息
-         ├─ GoodsPage.jsx          商品信息（商品增删改查、改折扣、进货）
+         ├─ GoodsPage.jsx (+.less) 商品信息（商品增删改查、改折扣、进货）
          ├─ CdkeyPage.jsx (+.less) 生成 CDKEY（选面额，生成后自动发聊天室）
          ├─ RecordsPage.jsx        13 种流水记录通用页（配合 constants/adminRecords.jsx）
-         ├─ NoticesPage.jsx        公告设置
-         ├─ AdminChatPage.jsx      站长聊天室
+         ├─ NoticesPage.jsx (+.less) 公告设置
+         ├─ AdminChatPage.jsx (+.less) 站长聊天室
          ├─ AdminFilterBar.jsx     后台筛选栏小组件
          └─ AdminPages.less        后台列表页共用样式
 ```
@@ -147,8 +160,8 @@ npm run preview    # 本地预览打包结果
 
 | 地址 | 页面 | 主要功能 |
 |---|---|---|
-| `/admin` | 控制台 | 统计数字 + 四张最新中奖公告 |
-| `/admin/users` | 用户信息 | 筛选、查看密码、切换登录/点赞/聊天权限 |
+| `/admin` | 控制台 | 统计数字（卡片可点击跳转到对应菜单页，活动数据不含「占卜中奖」）+ 四张最新中奖公告（不可跳转） |
+| `/admin/users` | 用户信息 | 筛选、查看密码（眼睛图标切换显示/隐藏）、显示 CF点 与武器总数、按累计获得QB/点赞次数/武器总数排序、切换登录/点赞/聊天权限 |
 | `/admin/depots` | 仓库信息 | 筛选用户名 / 用户ID / 武器名称，查看任意用户仓库（武器总件数） |
 | `/admin/zhanbu` | 占卜信息 | 占卜球、中奖次数、累计消费 |
 | `/admin/guaguale` | 刮刮乐信息 | 积分、刮刮卡、刮卡次数、累计花费 |
