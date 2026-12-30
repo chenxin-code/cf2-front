@@ -25,14 +25,17 @@ import {
  * 「已兑换」悬浮卡片：参考钉钉回复的引用卡片样式。
  * 不再是 antd 默认的纯文字小气泡，而是“标题栏 + 引用块”的结构：
  *   1. 顶部：绿色对勾 + 标题 + 兑换时间
- *   2. 中间：带左侧绿色竖条的引用块，完整展示【CDKEY兑换】通知文案
- *   3. CDKEY 用等宽字体高亮，长串不会被拆得难看
- * 卡片内容仍然只包含完整的兑换通知，不再往聊天室发消息。
+ *   2. 引用块：兑换人头像（可点击查看仓库）+ 昵称（本人标注「我」）+ 兑换结果文案
+ * 不显示具体 CDKEY 和「【CDKEY兑换】」前缀，详情文案里也不重复昵称。
  */
-const RedeemDetailCard = memo(function RedeemDetailCard({ msg }) {
-  const notice = formatCdkeyRedeemNotice(msg)
-  // 把 CDKEY 从整句里拆出来单独高亮，textContent 仍然保持完整通知文案不变
-  const parts = msg.cdkey ? notice.split(msg.cdkey) : [notice]
+const RedeemDetailCard = memo(function RedeemDetailCard({ msg, myId, adminView, onViewDepot }) {
+  const redeemerId = msg.redeemed_userid
+  const redeemerName = msg.redeemed_by || '未知玩家'
+  // 只有前台普通用户视角才判断“是不是本人”；站长视角下站长不是兑换人，不需要挂「我」
+  const isSelf =
+    !adminView && myId != null && redeemerId != null && Number(redeemerId) === Number(myId)
+  const canViewDepot = redeemerId != null && typeof onViewDepot === 'function'
+  const avatar = <UserAvatar head={msg.redeemed_head} size={34} loading="lazy" />
   return (
     <div className="chat-redeem-card">
       <div className="chat-redeem-card-head">
@@ -45,18 +48,55 @@ const RedeemDetailCard = memo(function RedeemDetailCard({ msg }) {
         ) : null}
       </div>
       <div className="chat-redeem-card-quote">
-        {parts.map((part, index) => (
-          <Fragment key={index}>
-            {part}
-            {index < parts.length - 1 ? (
-              <code className="chat-redeem-card-code">{msg.cdkey}</code>
-            ) : null}
-          </Fragment>
-        ))}
+        <div className="chat-redeem-card-user">
+          {canViewDepot ? (
+            <button
+              type="button"
+              className="chat-avatar-btn chat-redeem-card-avatar"
+              title={isSelf ? '点击查看我的游戏仓库' : '点击查看 TA 的游戏仓库'}
+              onClick={() =>
+                onViewDepot({
+                  userid: redeemerId,
+                  username: redeemerName,
+                  head: msg.redeemed_head,
+                  is_zhanzhang: 0,
+                })
+              }
+            >
+              {avatar}
+            </button>
+          ) : (
+            <span className="chat-redeem-card-avatar">{avatar}</span>
+          )}
+          <div className="chat-redeem-card-userinfo">
+            <div className="chat-redeem-card-name">
+              <span>{redeemerName}</span>
+              {isSelf ? <span className="chat-tag is-self chat-redeem-card-self">我</span> : null}
+            </div>
+            <div className="chat-redeem-card-text">{formatCdkeyRedeemNotice(msg)}</div>
+          </div>
+        </div>
       </div>
     </div>
   )
 })
+
+/**
+ * 消息气泡里的 CDKEY 用和悬浮卡片相同的绿色等宽代码样式高亮。
+ * 用后端的 msg.cdkey 来拆分文本，没有 CDKEY 的消息原样返回。
+ */
+function renderMessageContent(msg) {
+  const cdkey = msg.cdkey
+  if (!cdkey || typeof msg.message !== 'string') return msg.message
+  const parts = msg.message.split(cdkey)
+  if (parts.length < 2) return msg.message
+  return parts.map((part, index) => (
+    <Fragment key={index}>
+      {part}
+      {index < parts.length - 1 ? <code className="chat-cdkey-code">{cdkey}</code> : null}
+    </Fragment>
+  ))
+}
 
 const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, onViewDepot }) {
   const admin = isAdminMessage(msg)
@@ -90,7 +130,14 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
         <div className={`chat-msg-bubble ${redeemedCdkey ? 'is-redeemed' : ''}`}>
           {redeemedCdkey ? (
             <Popover
-              content={<RedeemDetailCard msg={msg} />}
+              content={
+                <RedeemDetailCard
+                  msg={msg}
+                  myId={myId}
+                  adminView={adminView}
+                  onViewDepot={onViewDepot}
+                />
+              }
               placement="top"
               arrow={{ pointAtCenter: true }}
               trigger={['hover', 'click']}
@@ -103,7 +150,7 @@ const ChatMessage = memo(function ChatMessage({ msg, myId, adminView = false, on
               </span>
             </Popover>
           ) : null}
-          {msg.message}
+          {renderMessageContent(msg)}
         </div>
       </div>
     </div>

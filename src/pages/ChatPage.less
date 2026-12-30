@@ -374,7 +374,54 @@
   }
 }
 
-.chat-redeem-card-code {
+// 兑换人信息行：头像可点击查看仓库
+.chat-redeem-card-user {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chat-redeem-card-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  line-height: 0;
+
+  .user-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.chat-redeem-card-userinfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-redeem-card-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.chat-redeem-card-self {
+  padding: 0 7px;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.chat-redeem-card-text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+// CDKEY 样式：悬浮卡片与聊天主体消息共用同一套（绿色底纹 + 等宽字体）
+.chat-cdkey-code {
+  display: inline-block;
   padding: 1px 6px;
   border-radius: 5px;
   background: rgba(20, 83, 45, 0.72);
@@ -382,6 +429,7 @@
   color: #86efac;
   font-family: 'Bahnschrift', 'Consolas', 'SFMono-Regular', monospace;
   font-size: 12.5px;
+  line-height: 1.5;
   letter-spacing: 0.4px;
   word-break: break-all;
 }
