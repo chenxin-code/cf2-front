@@ -47,6 +47,8 @@ export const api = {
   getChatInfo: () => get('/chat/info'),
   /** 拉取 id 大于 maxId 的聊天消息 */
   getChatMessages: (maxId = 0) => get('/chat/messages', { maxId }),
+  /** 已兑换的 CDKEY 状态（聊天室轮询同步「已兑换」标记） */
+  getChatCdkeyStatus: () => get('/chat/cdkey-status'),
   /** 发送聊天消息 */
   sendChatMessage: (msg) => post('/chat/send', { msg }),
 
@@ -187,6 +189,8 @@ export const api = {
   // ===================== 后台管理：聊天室 / 公告 =====================
   /** 后台拉取聊天消息 */
   adminChatMessages: (maxId = 0) => get('/admin/chat/messages', { maxId }),
+  /** 后台已兑换的 CDKEY 状态（同步「已兑换」标记） */
+  adminChatCdkeyStatus: () => get('/admin/chat/cdkey-status'),
   /** 站长发送聊天消息 */
   adminSendChat: (msg) => post('/admin/chat/send', { msg }),
   /** 公告列表 */

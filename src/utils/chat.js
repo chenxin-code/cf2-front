@@ -44,14 +44,44 @@ export function isAdminMessage(msg) {
   return Number(msg.userid) === -1 || Number(msg.is_zhanzhang) === 1
 }
 
-/** 判断是不是「玩家成功兑换 CDKEY」的站长通知：收到它时要刷新已加载消息里的「已兑换」标记 */
-export function isCdkeyRedeemNotice(msg) {
-  return isAdminMessage(msg) && typeof msg.message === 'string' && msg.message.includes('【CDKEY兑换】')
-}
-
 /** 判断一条站长发放 CDKEY 的消息是否已被兑换（后端 messages 接口关联 cf2_cdkey 返回 cdkey / redeemtime） */
 export function isRedeemedCdkeyMessage(msg) {
   return isAdminMessage(msg) && typeof msg.cdkey === 'string' && msg.redeemtime != null
+}
+
+/**
+ * 鼠标悬浮在「已兑换」标记上时显示的兑换详情。
+ * 以前这条内容是以站长通知消息的形式发到聊天室里的，现在不再发消息，只放在悬浮提示里显示。
+ */
+export function formatCdkeyRedeemNotice(msg) {
+  const qb =
+    msg.redeemed_qb != null
+      ? msg.redeemed_qb
+      : (String(msg.message || '').match(/发放\s*(\d+)QB/) || [])[1] || ''
+  return `【CDKEY兑换】玩家「${msg.redeemed_by || '未知'}」成功兑换 ${qb}QB CDKEY：${msg.cdkey}，QB已到账！`
+}
+
+/**
+ * 把后端返回的已兑换 CDKEY 状态合并进当前消息列表：
+ * 只更新之前已加载、还没带「已兑换」标记的发放消息；没有变化时返回原数组（避免整列表重渲染）。
+ */
+export function mergeRedeemedCdkeys(messages, statuses) {
+  if (!statuses || statuses.length === 0) return messages
+  const statusByCdkey = new Map(statuses.map((item) => [item.cdkey, item]))
+  let changed = false
+  const next = messages.map((msg) => {
+    if (!msg.cdkey || msg.redeemtime != null) return msg
+    const status = statusByCdkey.get(msg.cdkey)
+    if (!status || status.redeemtime == null) return msg
+    changed = true
+    return {
+      ...msg,
+      redeemed_by: status.redeemed_by,
+      redeemed_qb: status.redeemed_qb,
+      redeemtime: status.redeemtime,
+    }
+  })
+  return changed ? next : messages
 }
 
 const pad2 = (n) => String(n).padStart(2, '0')
