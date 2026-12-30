@@ -34,7 +34,9 @@ const RedeemDetailCard = memo(function RedeemDetailCard({ msg, myId, adminView, 
   // 只有前台普通用户视角才判断“是不是本人”；站长视角下站长不是兑换人，不需要挂「我」
   const isSelf =
     !adminView && myId != null && redeemerId != null && Number(redeemerId) === Number(myId)
-  const canViewDepot = redeemerId != null && typeof onViewDepot === 'function'
+  // 和聊天消息头像规则保持一致：本人的头像不可点击查看仓库，只能看别人的仓库
+  const canViewDepot =
+    !isSelf && redeemerId != null && typeof onViewDepot === 'function'
   const avatar = <UserAvatar head={msg.redeemed_head} size={34} loading="lazy" />
   return (
     <div className="chat-redeem-card">
