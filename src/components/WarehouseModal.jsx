@@ -6,31 +6,41 @@
  * items 的顺序后端已按价值（获取成本折算成 QB）从高到低排好，这里直接照顺序展开。
  * 首页、商城、占卜、刮刮乐、生财宝箱、聊天室（点别人头像）、后台仓库页都会用它。
  *
+ * 品级背景色：每件武器后端会返回 grade（普通 / 英雄 / 王者 / 传说），卡片用 grade-xxx 类名区分：
+ * 普通保持原来的深色底不变，英雄玫瑰红、王者亮金、传说琥珀金；卡片左上角同时显示品级小标签。
+ * 点击卡片打开的大图预览弹窗也按同一品级加 grade-xxx 类名，弹窗背景与图片区底色和卡片同步；
+ * 大图中的品级标签同样浮在武器图片左上角，武器名和卡片一致放在图片正下方居中显示。
+ *
  * props：
  *   open    是否显示
  *   onClose 关闭回调
- *   depot   仓库对象 { cfdian, total, items: [{ item, count, image }] }；没加载完时传 null 也没关系
+ *   depot   仓库对象 { cfdian, total, items: [{ item, count, image, grade }] }；没加载完时传 null 也没关系
  *   loading 是否正在加载（加载中显示 loading 占位，避免误显示“仓库空空如也”）
  *   title   弹窗标题
  */
 import { useEffect, useState } from 'react'
 import { Modal, Spin } from 'antd'
 import AssetBar from './AssetBar'
+import GradeTag from './GradeTag'
 import { toNumber } from '../utils/format'
+import { gradeKey, normalizeGrade } from '../utils/grade'
 import './WarehouseModal.less'
 
 /** 武器卡片：有图时点击可看大图；没图或图片加载失败（比如后台填的图片链接失效）时用文字占位 */
 function WarehouseCard({ row, onPreview }) {
   const [failed, setFailed] = useState(false)
   const hasImage = Boolean(row.image) && !failed
+  // 品级兜底为“英雄”；gradeKey 得到 normal / hero / king / legend 用来拼接背景色类名
+  const grade = normalizeGrade(row.grade)
   return (
     <button
       type="button"
-      className={`warehouse-card ${hasImage ? 'is-previewable' : ''}`}
-      title={row.item}
+      className={`warehouse-card grade-${gradeKey(grade)} ${hasImage ? 'is-previewable' : ''}`}
       onClick={hasImage ? () => onPreview(row) : undefined}
     >
       <div className="warehouse-media">
+        {/* 卡片左上角的品级小标签 */}
+        <GradeTag grade={grade} className="warehouse-grade" />
         {hasImage ? (
           <img src={row.image} alt={row.item} loading="lazy" onError={() => setFailed(true)} />
         ) : (
@@ -70,6 +80,9 @@ export default function WarehouseModal({ open, onClose, depot, title = '我的�
     setPreview(row)
     setPreviewOpen(true)
   }
+
+  // 大图预览弹窗的品级：空值兜底为“英雄”；gradeKey 得到 normal / hero / king / legend
+  const previewGrade = normalizeGrade(preview?.grade)
 
   return (
     <>
@@ -114,14 +127,18 @@ export default function WarehouseModal({ open, onClose, depot, title = '我的�
         footer={null}
         width={860}
         centered
-        title={preview?.item}
-        rootClassName="warehouse-preview-root"
+        title={null}
+        rootClassName={`warehouse-preview-root grade-${gradeKey(previewGrade)}`}
       >
         {preview?.image ? (
           <div className="warehouse-preview-media">
+            {/* 品级标签和仓库卡片一致，浮在武器图片左上角 */}
+            <GradeTag grade={previewGrade} className="warehouse-preview-grade" />
             <img src={preview.image} alt={preview.item} />
           </div>
         ) : null}
+        {/* 武器名和仓库卡片一致，放在图片正下方居中显示 */}
+        {preview ? <div className="warehouse-preview-name">{preview.item}</div> : null}
       </Modal>
     </>
   )

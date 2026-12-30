@@ -28,6 +28,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import GradeTag from '../components/GradeTag'
 import CfIcon from '../components/CfIcon'
 import QbIcon from '../components/QbIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
@@ -265,6 +266,8 @@ export default function ZhanbuPage() {
                   onClick={() => setSelectedWeapon(weapon.key)}
                 >
                   <span className="zhanbu-weapon-media">
+                    {/* 占卜翻牌武器统一为“英雄”品级 */}
+                    <GradeTag grade={weapon.grade} className="zhanbu-weapon-grade" />
                     <img src={weapon.image} alt={weapon.name} loading="lazy" />
                   </span>
                   <span className="zhanbu-weapon-name">{weapon.name}</span>

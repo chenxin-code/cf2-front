@@ -133,6 +133,7 @@
 
 // 武器图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
 .zhanbu-weapon-media {
+  position: relative;
   display: block;
   aspect-ratio: 675 / 300;
   background: radial-gradient(120% 130% at 50% 45%, #16233f, #0a1224 72%);
@@ -143,6 +144,14 @@
     height: 100%;
     object-fit: contain;
   }
+}
+
+// 武器缩略图左上角的品级标签
+.zhanbu-weapon-grade {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
 }
 
 .zhanbu-weapon-name {

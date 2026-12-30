@@ -29,6 +29,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import GradeTag from '../components/GradeTag'
 import QbIcon from '../components/QbIcon'
 import CfIcon from '../components/CfIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
@@ -305,6 +306,8 @@ export default function GuagualePage() {
                     }}
                   >
                     <span className="gl-weapon-media">
+                      {/* 传说幽瞳为“传说”，其余刮刮乐武器为“英雄” */}
+                      <GradeTag grade={weapon.grade} className="gl-weapon-grade" />
                       <img src={weapon.image} alt={weapon.name} loading="lazy" />
                     </span>
                     <span className="gl-weapon-name">{weapon.name}</span>
@@ -430,6 +433,7 @@ export default function GuagualePage() {
                     className={`gl-exchange-card ${can ? '' : 'is-disabled'}`}
                   >
                     <div className="gl-exchange-media">
+                      <GradeTag grade={weapon.grade} className="gl-exchange-grade" />
                       <img src={weapon.image} alt={weapon.name} loading="lazy" />
                     </div>
                     <div className="gl-exchange-name">{weapon.name}</div>

@@ -54,6 +54,7 @@
   }
 
   // 每件武器一张卡片：深色底 + 武器横图 + 底部名称；有图时是按钮，点击看大图
+  // 基础样式就是“普通”品级的背景，保持现状不变；其它品级在下面用 grade-xxx 覆盖
   .warehouse-card {
     display: flex;
     flex-direction: column;
@@ -64,7 +65,7 @@
     background: rgba(8, 14, 28, 0.55);
     color: inherit;
     font: inherit;
-    transition: transform 0.18s, border-color 0.18s;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
 
     &.is-previewable {
       cursor: zoom-in;
@@ -79,10 +80,56 @@
       transform: translateY(-2px);
       border-color: var(--line-strong);
     }
+
+    // 英雄：玫瑰红背景（色调更浅更柔和，和深色底搭配更轻盈）
+    &.grade-hero {
+      background: linear-gradient(160deg, rgba(198, 84, 110, 0.62), rgba(66, 28, 40, 0.76));
+      border-color: rgba(253, 146, 168, 0.52);
+
+      &:hover {
+        border-color: rgba(255, 200, 212, 0.92);
+        box-shadow: 0 10px 24px -14px rgba(244, 114, 142, 0.76);
+      }
+
+      .warehouse-media {
+        background: radial-gradient(120% 130% at 50% 45%, #81344a, #361724 72%);
+      }
+    }
+
+    // 王者：亮金/香槟金色背景（比传说的琥珀金更明亮偏黄，两者可明显区分）
+    &.grade-king {
+      background: linear-gradient(160deg, rgba(204, 158, 30, 0.66), rgba(46, 34, 6, 0.84));
+      border-color: rgba(253, 224, 110, 0.56);
+
+      &:hover {
+        border-color: rgba(255, 243, 180, 0.92);
+        box-shadow: 0 10px 24px -14px rgba(250, 204, 21, 0.8);
+      }
+
+      .warehouse-media {
+        background: radial-gradient(120% 130% at 50% 45%, #7d6417, #302507 72%);
+      }
+    }
+
+    // 传说：琥珀金/暗金色背景（沿用原来的金色，颜色更深偏橙）
+    &.grade-legend {
+      background: linear-gradient(160deg, rgba(133, 77, 14, 0.66), rgba(24, 14, 6, 0.78));
+      border-color: rgba(251, 191, 36, 0.55);
+
+      &:hover {
+        border-color: rgba(253, 224, 136, 0.9);
+        box-shadow: 0 10px 26px -12px rgba(251, 191, 36, 0.8);
+      }
+
+      .warehouse-media {
+        background: radial-gradient(120% 130% at 50% 45%, #5a3a12, #241406 72%);
+      }
+    }
   }
 
   // 武器图片是腾讯 CDN 的透明底横图（675×300），用和商城商品卡一致的深色底完整显示
   .warehouse-media {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -97,6 +144,15 @@
       height: 100%;
       object-fit: contain;
     }
+  }
+
+  // 卡片左上角的品级标签：浮在武器图片上，不占卡片布局空间
+  .warehouse-grade {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    backdrop-filter: blur(4px);
   }
 
   // 没有图片的武器（比如后台直接改库塞进去的）用文字占位
@@ -121,9 +177,16 @@
   }
 }
 
-// 大图预览弹窗：和武器卡片一样的深色渐变底，把图片放大展示
+// 大图预览弹窗：和武器卡片一样按品级展示背景，把图片放大展示
+// 基础样式就是“普通”品级的原样式（深色弹窗 + 深色图片区），其它品级在下面用 grade-xxx 覆盖
 .warehouse-preview-root {
+  // 弹窗顶部预留关闭按钮的空间，避免右上角关闭按钮压到武器大图
+  .ant-modal-body {
+    padding-top: 32px;
+  }
+
   .warehouse-preview-media {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -138,6 +201,72 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+    }
+  }
+
+  // 大图里的品级标签：位置和仓库卡片一致，浮在图片区左上角；尺寸按大图放大一档
+  .warehouse-preview-grade {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    backdrop-filter: blur(4px);
+  }
+
+  // 大图里的武器名：和仓库卡片一致，放在图片正下方居中显示
+  .warehouse-preview-name {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-1);
+    word-break: break-all;
+  }
+
+  // 英雄：浅玫瑰红背景，和英雄卡片配色保持一致
+  &.grade-hero {
+    .ant-modal-content {
+      background: linear-gradient(160deg, rgba(198, 84, 110, 0.96), rgba(66, 28, 40, 0.98));
+      border: 1px solid rgba(253, 146, 168, 0.58);
+      box-shadow: 0 24px 60px -28px rgba(244, 114, 142, 0.8);
+    }
+
+    .warehouse-preview-media {
+      border-color: rgba(253, 146, 168, 0.48);
+      background: radial-gradient(120% 130% at 50% 45%, #81344a, #361724 72%);
+    }
+  }
+
+  // 王者：亮金/香槟金色背景，和卡片配色保持一致
+  &.grade-king {
+    .ant-modal-content {
+      background: linear-gradient(160deg, rgba(204, 158, 30, 0.96), rgba(46, 34, 6, 0.98));
+      border: 1px solid rgba(253, 224, 110, 0.6);
+      box-shadow: 0 24px 60px -28px rgba(250, 204, 21, 0.84);
+    }
+
+    .warehouse-preview-media {
+      border-color: rgba(253, 224, 110, 0.46);
+      background: radial-gradient(120% 130% at 50% 45%, #7d6417, #302507 72%);
+    }
+  }
+
+  // 传说：琥珀金/暗金色背景
+  &.grade-legend {
+    .ant-modal-content {
+      background: linear-gradient(160deg, rgba(133, 77, 14, 0.96), rgba(24, 14, 6, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 24px 60px -28px rgba(251, 191, 36, 0.8);
+    }
+
+    .warehouse-preview-media {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: radial-gradient(120% 130% at 50% 45%, #5a3a12, #241406 72%);
     }
   }
 }

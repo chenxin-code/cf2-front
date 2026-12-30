@@ -26,6 +26,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import GradeTag from '../components/GradeTag'
 import QbIcon from '../components/QbIcon'
 import CfIcon from '../components/CfIcon'
 import WarehouseModal from '../components/WarehouseModal'
@@ -216,7 +217,11 @@ export default function ShopPage() {
 
                 {/* 商品信息区 */}
                 <div className="goods-body">
-                  <h3 className="goods-name" title={goods.goodsname}>{goods.goodsname}</h3>
+                  {/* 商品名称 + 品级标签 */}
+                  <div className="goods-name-row">
+                    <h3 className="goods-name" title={goods.goodsname}>{goods.goodsname}</h3>
+                    <GradeTag grade={goods.grade} />
+                  </div>
                   <p className="goods-desc" title={goods.desc}>{goods.desc}</p>
 
                   <div className="goods-prices">

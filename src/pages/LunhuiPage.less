@@ -218,6 +218,16 @@
   }
 }
 
+// 格子左上角的品级标签
+.lh-cell-grade {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
 .lh-cell-name {
   width: 100%;
   font-size: 12.5px;
@@ -775,6 +785,15 @@
     font-weight: 600;
     line-height: 1.4;
     text-align: center;
+  }
+
+  // 候选武器卡片左上角的品级标签
+  .lh-pick-grade {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    transform: scale(0.9);
+    transform-origin: top left;
   }
 
   .lh-pick-check {

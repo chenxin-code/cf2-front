@@ -28,6 +28,7 @@ import PageLoading from '../components/PageLoading'
 import PageHeader from '../components/PageHeader'
 import NoticeBanner from '../components/NoticeBanner'
 import AssetBar from '../components/AssetBar'
+import GradeTag from '../components/GradeTag'
 import CfIcon from '../components/CfIcon'
 import QbIcon from '../components/QbIcon'
 import GonggaoPanel from '../components/GonggaoPanel'
@@ -448,6 +449,8 @@ export default function LunhuiPage() {
                     style={{ gridRow: Number(cell.row) + 1, gridColumn: Number(cell.col) + 1 }}
                   >
                     <div className="lh-cell-inner">
+                      {/* 武器格子左上角显示品级（普通/英雄/王者/传说），CF点格子没有品级不显示 */}
+                      {cell.grade ? <GradeTag grade={cell.grade} className="lh-cell-grade" /> : null}
                       {isCfdian ? (
                         <div className="lh-cell-pic is-cfdian">
                           <CfIcon />
@@ -711,6 +714,8 @@ export default function LunhuiPage() {
                       <CrownOutlined />
                     </span>
                   )}
+                  {/* 自选弹窗里的候选武器也标出品级（王者组统一王者，传说组统一传说） */}
+                  <GradeTag grade={opt.grade} className="lh-pick-grade" />
                   <span className="lh-pick-name">{opt.name}</span>
                   {opt.id === pickCell.pickId ? <CheckOutlined className="lh-pick-check" /> : null}
                 </button>

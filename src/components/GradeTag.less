@@ -1,0 +1,46 @@
+// 武器品级标签：四种品级各一套配色
+// 普通 = 灰蓝（低调）、英雄 = 玫瑰红、王者 = 亮金、传说 = 琥珀金
+.grade-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &.is-normal {
+    color: #cbd5e1;
+    background: rgba(71, 85, 105, 0.42);
+    border-color: rgba(148, 163, 184, 0.4);
+  }
+
+  // 英雄：浅玫瑰红标签
+  &.is-hero {
+    color: #ffe4e6;
+    background: rgba(244, 63, 94, 0.28);
+    border-color: rgba(253, 164, 175, 0.74);
+  }
+
+  // 王者：亮金色标签（比传说的琥珀金更浅更亮）
+  &.is-king {
+    color: #fff7cc;
+    background: rgba(217, 169, 26, 0.36);
+    border-color: rgba(253, 224, 110, 0.72);
+  }
+
+  // 传说：琥珀金标签（颜色更深偏橙，带金色微光）
+  &.is-legend {
+    color: #ffe08a;
+    background: rgba(180, 83, 9, 0.5);
+    border-color: rgba(251, 191, 36, 0.68);
+    box-shadow: 0 0 10px -3px rgba(251, 191, 36, 0.7);
+  }
+}

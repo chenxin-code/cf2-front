@@ -3,10 +3,11 @@
  *
  * 功能：
  * 1. 商品增删改查：列表展示全部商品（可按名称搜索），右上角“新增商品”，每行“编辑 / 删除”
- *    - 新增 / 编辑用弹窗表单：商品名称、QB 价格、CF点 价格、折扣、库存、图片链接、描述
+ *    - 新增 / 编辑用弹窗表单：商品名称、品级、QB 价格、CF点 价格、折扣、库存、图片链接、描述
  *    - 图片链接就是前台商城卡片里显示的图（http(s):// 外链或 /images/... 站内路径），表单里带预览
  *    - 购买后发放的仓库武器就是商品名称本身（商品叫“AK47-火麒麟”，买家仓库里就多一件“AK47-火麒麟”），
  *      所以商品名称可以随便起，不再限制必须包含武器名
+ *    - 品级：普通 / 英雄 / 王者 / 传说（默认英雄），会决定仓库卡片的背景色；同名商品的仓库武器以这里设置的品级为准
  * 2. 调整折扣：点“原价 / 9折 / 8折”按钮，调用接口修改（当前折扣的按钮会高亮并禁用）
  * 3. 进货：点 +1 / +2 / +5 / +10，先查商品名称并弹窗确认，确认后增加库存
  *    成功后会提示“xx×N件进货成功！当前xx库存量：M件”
@@ -17,7 +18,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { App, Button, Form, Input, InputNumber, Modal, Select, Spin, Table } from 'antd'
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons'
 import { api } from '../../api'
+import GradeTag from '../../components/GradeTag'
 import { resolveGoodsImage } from '../../utils/format'
+import { DEFAULT_GRADE, GRADE_OPTIONS, normalizeGrade } from '../../utils/grade'
 import './AdminPages.less'
 import './GoodsPage.less'
 
@@ -74,6 +77,7 @@ export default function GoodsPage() {
       const record = editor.record
       form.setFieldsValue({
         goodsname: record.goodsname,
+        grade: normalizeGrade(record.grade),
         qb: Number(record.qb),
         cfdian: Number(record.cfdian),
         zhekou: Number(record.zhekou),
@@ -83,7 +87,8 @@ export default function GoodsPage() {
       })
     } else {
       form.resetFields()
-      form.setFieldsValue({ zhekou: 10 })
+      // 新增商品默认折扣原价、默认品级“英雄”
+      form.setFieldsValue({ zhekou: 10, grade: DEFAULT_GRADE })
     }
   }, [editor, form])
 
@@ -216,6 +221,11 @@ export default function GoodsPage() {
       render: (value) => <span className="goods-admin-name">{value}</span>,
     },
     {
+      title: '品级',
+      dataIndex: 'grade',
+      render: (value) => <GradeTag grade={value} />,
+    },
+    {
       title: 'QB 价格',
       dataIndex: 'qb',
       render: (value) => (
@@ -342,7 +352,7 @@ export default function GoodsPage() {
           <div>
             <h2 className="admin-table-heading">商品信息</h2>
             <p className="admin-table-desc">
-              新增 / 编辑 / 删除商品会立刻同步到前台商城 · 调整折扣、进货会立刻影响价格和库存 · 库存为 0 时前台显示“已下架”
+              新增 / 编辑 / 删除商品会立刻同步到前台商城 · 调整折扣、进货会立刻影响价格和库存 · 品级决定仓库武器卡片背景色 · 库存为 0 时前台显示“已下架”
             </p>
           </div>
           <div className="goods-admin-tools">
@@ -406,6 +416,15 @@ export default function GoodsPage() {
             ]}
           >
             <Input placeholder="例如：火麒麟" maxLength={30} showCount />
+          </Form.Item>
+
+          <Form.Item
+            label="品级"
+            name="grade"
+            extra="决定游戏仓库里该武器卡片的背景色：普通保持默认深色，英雄玫瑰红、王者亮金、传说琥珀金；同名商品的仓库武器以这里为准"
+            rules={[{ required: true, message: '请选择品级' }]}
+          >
+            <Select options={GRADE_OPTIONS} />
           </Form.Item>
 
           <div className="goods-form-row">
