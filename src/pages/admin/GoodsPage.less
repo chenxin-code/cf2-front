@@ -58,6 +58,18 @@
   }
 }
 
+// 品级单选：紧凑横排，避免占满整行
+.goods-grade-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+
+  .ant-radio-wrapper {
+    margin-inline-end: 0;
+    font-size: 13px;
+  }
+}
+
 // 两列并排的短字段：QB 价格 / CF点 价格、折扣 / 库存
 .goods-form-row {
   display: grid;

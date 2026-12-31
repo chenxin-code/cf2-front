@@ -15,7 +15,7 @@
  * 折扣在数据库里是数字：10 = 原价、9 = 9折、8 = 8折。
  */
 import { useCallback, useEffect, useState } from 'react'
-import { App, Button, Form, Input, InputNumber, Modal, Select, Spin, Table } from 'antd'
+import { App, Button, Form, Input, InputNumber, Modal, Radio, Select, Spin, Table } from 'antd'
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons'
 import { api } from '../../api'
 import GradeTag from '../../components/GradeTag'
@@ -424,7 +424,7 @@ export default function GoodsPage() {
             extra="决定游戏仓库里该武器卡片的背景色：普通保持默认深色，英雄玫瑰红、王者亮金、传说琥珀金；同名商品的仓库武器以这里为准"
             rules={[{ required: true, message: '请选择品级' }]}
           >
-            <Select options={GRADE_OPTIONS} />
+            <Radio.Group className="goods-grade-radio" options={GRADE_OPTIONS} />
           </Form.Item>
 
           <div className="goods-form-row">
