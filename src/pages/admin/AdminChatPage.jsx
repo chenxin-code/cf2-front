@@ -320,6 +320,7 @@ export default function AdminChatPage() {
         depot={depotModal.depot}
         title={depotModal.title || '游戏仓库'}
         loading={depotModal.loading}
+        emptyText="该玩家仓库暂无武器"
       />
     </div>
   )

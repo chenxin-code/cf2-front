@@ -172,6 +172,7 @@ export default function DepotsPage() {
         onClose={() => setWarehouse((prev) => ({ ...prev, open: false }))}
         depot={warehouse.depot}
         title={warehouse.title || '游戏仓库'}
+        emptyText="该玩家仓库暂无武器"
       />
     </div>
   )

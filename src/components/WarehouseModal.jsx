@@ -17,6 +17,7 @@
  *   depot   仓库对象 { cfdian, total, items: [{ item, count, image, grade }] }；没加载完时传 null 也没关系
  *   loading 是否正在加载（加载中显示 loading 占位，避免误显示“仓库空空如也”）
  *   title   弹窗标题
+ *   emptyText 仓库为空时的提示文案（后台查看玩家仓库时传入不带引流话术的文案）
  */
 import { useEffect, useState } from 'react'
 import { Modal, Spin } from 'antd'
@@ -52,7 +53,14 @@ function WarehouseCard({ row, onPreview }) {
   )
 }
 
-export default function WarehouseModal({ open, onClose, depot, title = '我的游戏仓库', loading = false }) {
+export default function WarehouseModal({
+  open,
+  onClose,
+  depot,
+  title = '我的游戏仓库',
+  loading = false,
+  emptyText = '仓库里还空空如也，去商城或活动里搞点好装备吧',
+}) {
   const data = depot || {}
   const items = Array.isArray(data.items) ? data.items : []
   // 大图预览：preview 是正在看的武器，previewOpen 单独控制显隐。
@@ -107,7 +115,7 @@ export default function WarehouseModal({ open, onClose, depot, title = '我的�
 
               <div className="warehouse-section-title">已拥有的武器</div>
               {tiles.length === 0 ? (
-                <div className="warehouse-empty">仓库里还空空如也，去商城或活动里搞点好装备吧</div>
+                <div className="warehouse-empty">{emptyText}</div>
               ) : (
                 <div className="warehouse-grid">
                   {tiles.map((row) => (
